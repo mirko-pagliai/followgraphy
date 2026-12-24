@@ -47,5 +47,11 @@ export default defineConfig([
             globals: { ...globals.node, JSZip: 'readonly' }
         },
         rules: { strict: ['error', 'global'] }
+    },
+    {
+        // Parts of these run inside the page. Fixtures without dependencies need an empty pattern.
+        files: ['tests/ui/**/*.js'],
+        languageOptions: { globals: globals.browser },
+        rules: { 'no-empty-pattern': ['error', { allowObjectPatternsAsParameters: true }] }
     }
 ]);

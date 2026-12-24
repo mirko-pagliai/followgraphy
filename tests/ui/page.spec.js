@@ -1,0 +1,88 @@
+'use strict';
+
+const { test, expect } = require('./app.js');
+
+test('changes language and remembers it', async ({ app, page }) => {
+    await app.addSnapshots();
+    await page.getByLabel('Language').selectOption('Italiano');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+    await expect(page.getByRole('button', { name: 'Carica cartella' })).toBeVisible();
+    await app.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+    await page.locator('#language').selectOption('auto');
+    await expect(page.getByRole('button', { name: 'Load folder' })).toBeVisible();
+});
+
+test.describe('in an Italian browser', () => {
+    test.use({ locale: 'it-IT' });
+
+    test('starts in Italian', async ({ page, app }) => {
+        await expect(app.main).not.toBeEmpty();
+        await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+        await expect(page.locator('#language')).toHaveValue('auto');
+    });
+});
+
+test('follows the theme of the system until one is chosen', async ({ app, page }) => {
+    const theme = (name) => expect(page.locator('html')).toHaveAttribute('data-bs-theme', name);
+
+    await theme('light');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await theme('dark');
+    await page.getByRole('button', { name: 'Switch to light theme' }).click();
+    await theme('light');
+    await app.reload();
+    await theme('light');
+    await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible();
+});
+
+test('Back and Forward move between the lists', async ({ app, page }) => {
+    await app.addSnapshots();
+    await app.show('Mutuals');
+    await app.show('Markers');
+
+    await page.goBack();
+    await expect(app.main.getByRole('heading', { name: 'Mutuals' })).toBeVisible();
+    await page.goForward();
+    await expect(app.main.getByRole('heading', { name: 'Markers' })).toBeVisible();
+    await page.getByRole('link', { name: 'FollowGraphy' }).click();
+    await expect(app.main.getByRole('heading', { name: '@demo.account' })).toBeVisible();
+});
+
+test.describe('on a small screen', () => {
+    test.use({ viewport: { width: 320, height: 640 } });
+
+    test('the menu opens on request and closes after a choice', async ({ app, page }) => {
+        const toggle = page.getByRole('button', { name: 'Lists and snapshots' });
+
+        await app.addSnapshots();
+        await expect(app.nav).toBeHidden();
+        await toggle.click();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        await app.show('Mutuals');
+        await expect(app.nav).toBeHidden();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        await expect(app.names).toHaveText(['@anna.demo']);
+    });
+
+    test('no page is wider than the screen', async ({ app, page }) => {
+        await app.addSnapshots();
+
+        const headings = {
+            overview: '@demo.account',
+            notFollowingBack: 'Not following back',
+            markers: 'Markers',
+            renames: 'Username changes',
+            snapshots: 'Snapshots'
+        };
+
+        for (const [view, heading] of Object.entries(headings)) {
+            await page.evaluate((name) => {
+                window.location.hash = name;
+            }, view);
+            await expect(app.main.getByRole('heading', { name: heading })).toBeVisible();
+            expect(await page.evaluate(() => document.documentElement.scrollWidth), view).toBeLessThanOrEqual(320);
+        }
+    });
+});

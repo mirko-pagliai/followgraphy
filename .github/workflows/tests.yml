@@ -9,6 +9,7 @@ on:
       - 'eslint.config.mjs'
       - 'package.json'
       - 'package-lock.json'
+      - 'playwright.config.mjs'
       - 'tsconfig.json'
       - 'index.html'
       - 'css/**'
@@ -52,3 +53,17 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run types
+
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:ui

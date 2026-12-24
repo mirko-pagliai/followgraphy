@@ -1,0 +1,62 @@
+'use strict';
+
+const { exportFile, follower, followed, htmlPage, htmlFollower, htmlFollowed } = require('../helpers.js');
+
+const seconds = (date) => Date.parse(date + 'T10:00:00Z') / 1000;
+
+/** A file as Playwright wants it. */
+const upload = (name, content) => ({ name: name, mimeType: 'application/octet-stream', buffer: Buffer.from(content) });
+
+/** A JSON export. `followers`, `following` and `pending` map usernames to dates. */
+async function jsonExport(account, date, { followers, following, pending = {} }) {
+    const entries = (list, build) => Object.entries(list).map(([username, day]) => build(username, seconds(day)));
+    const file = await exportFile('instagram-' + account + '-' + date + '-demo.zip', {
+        'followers_1.json': entries(followers, follower),
+        'following.json': { relationships_following: entries(following, followed) },
+        'pending_follow_requests.json': { relationships_follow_requests_sent: entries(pending, follower) }
+    }, new Date(date + 'T10:00:00Z'));
+
+    return upload(file.name, await file.arrayBuffer());
+}
+
+const FOLLOWING = {
+    'anna.demo': '2026-03-01',
+    'carla.demo': '2026-03-02',
+    'dora.demo': '2026-03-03',
+    'elio.demo': '2026-03-04',
+    'fabio.demo': '2026-03-05'
+};
+
+const earlier = () => jsonExport('demo.account', '2026-09-05', {
+    followers: { 'anna.demo': '2026-04-01', 'bruno.demo': '2026-04-02', 'carla.demo': '2026-04-03', 'old.name': '2026-04-04' },
+    following: FOLLOWING
+});
+
+/** Since the earlier one: carla.demo left, hugo.demo arrived, old.name became new.name, gina.demo was followed. */
+const later = () => jsonExport('demo.account', '2026-09-20', {
+    followers: { 'anna.demo': '2026-04-01', 'bruno.demo': '2026-04-02', 'new.name': '2026-04-04', 'hugo.demo': '2026-09-15' },
+    following: { ...FOLLOWING, 'gina.demo': '2026-09-18' },
+    pending: { 'piero.demo': '2026-09-19' }
+});
+
+const otherAccount = () => jsonExport('other.account', '2026-08-01', {
+    followers: { 'anna.demo': '2026-04-01' },
+    following: { 'zeno.demo': '2026-04-01' }
+});
+
+/** More accounts than a list shows at once: user000.demo, user001.demo... */
+const longList = (count) => jsonExport('long.account', '2026-09-20', {
+    followers: { 'anna.demo': '2026-04-01' },
+    following: Object.fromEntries(Array.from({ length: count }, (_, i) => ['user' + String(i).padStart(3, '0') + '.demo', '2026-03-01']))
+});
+
+async function htmlExport() {
+    const file = await exportFile('instagram-demo.account-2026-10-01-demo.zip', {
+        'followers_1.html': htmlPage([htmlFollower('anna.demo', 'apr 01, 2026 3:00 am')]),
+        'following.html': htmlPage([htmlFollowed('anna.demo', 'mar 01, 2026 2:00 am'), htmlFollowed('dora.demo', 'mar 03, 2026 2:00 am')])
+    }, new Date('2026-10-01T10:00:00Z'));
+
+    return upload(file.name, await file.arrayBuffer());
+}
+
+module.exports = { upload, earlier, later, otherAccount, longList, htmlExport };

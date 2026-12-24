@@ -1,0 +1,128 @@
+'use strict';
+
+const fs = require('node:fs/promises');
+const { test, expect } = require('./app.js');
+const data = require('./data.js');
+
+const total = (app, title) => app.main.locator('.totals .card').filter({ hasText: title });
+
+test('without data it explains how to start', async ({ app }) => {
+    await expect(app.main.getByRole('heading', { name: 'Load your first snapshot' })).toBeVisible();
+    await expect(app.nav).toBeHidden();
+});
+
+test('loads JSON zips and compares them', async ({ app }) => {
+    await app.addSnapshots();
+
+    await expect(app.main).toContainText('Snapshot of 20/09/2026, compared with 05/09/2026.');
+    await expect(total(app, 'Followers')).toContainText('4unchanged');
+    await expect(total(app, 'Following')).toContainText('6+1');
+    await expect(total(app, 'Mutuals')).toContainText('1−1');
+    await expect(app.main.getByRole('button', { name: '1 account unfollowed you' })).toBeVisible();
+});
+
+test('loads an HTML zip together with JSON ones', async ({ app }) => {
+    await app.add(await data.later(), await data.htmlExport());
+
+    await expect(app.main).toContainText('Snapshot of 01/10/2026, compared with 20/09/2026.');
+    await app.show('Mutuals');
+    await expect(app.names).toHaveText(['@anna.demo']);
+    await expect(app.rows).toContainText('Followed since 01/03/2026');
+    await app.show('Snapshots');
+    await expect(app.main.locator('tbody tr')).toHaveText([/01\/10\/2026.*HTML/, /20\/09\/2026.*JSON/]);
+});
+
+test('loads a folder, ignoring what is not an export', async ({ app, page }, testInfo) => {
+    const folder = testInfo.outputPath('snapshots');
+    const zip = await data.later();
+
+    await fs.mkdir(folder, { recursive: true });
+    await Promise.all([zip, data.upload('holidays.zip', 'x'), data.upload('other.json', '{}'), data.upload('.gitkeep', '')]
+        .map((file) => fs.writeFile(folder + '/' + file.name, file.buffer)));
+
+    const chooser = page.waitForEvent('filechooser');
+
+    await page.getByRole('banner').getByRole('button', { name: 'Load folder' }).click();
+    await (await chooser).setFiles(folder);
+
+    await expect(app.notice.locator('p')).toHaveText([
+        '1 new snapshot loaded.',
+        '1 zip ignored because its name does not start with "instagram-".'
+    ]);
+    await expect(app.main).toContainText('Snapshot of 20/09/2026.');
+});
+
+test('loads files dropped on the page', async ({ app, page }) => {
+    const zip = await data.later();
+    const transfer = await page.evaluateHandle(({ name, bytes }) => {
+        const result = new DataTransfer();
+
+        result.items.add(new File([new Uint8Array(bytes)], name));
+
+        return result;
+    }, { name: zip.name, bytes: [...zip.buffer] });
+
+    await app.main.dispatchEvent('drop', { dataTransfer: transfer });
+    await expect(app.notice).toContainText('1 new snapshot loaded.');
+});
+
+test('explains what is wrong with a file', async ({ app, errors }) => {
+    await app.add(
+        data.upload('instagram-demo.account-2026-01-01-x.zip', 'not a zip'),
+        data.upload('other.json', '{}'),
+        data.upload('notes.txt', 'x')
+    );
+
+    await expect(app.notice.locator('p')).toHaveText([
+        'instagram-demo.account-2026-01-01-x.zip is not a readable zip: try downloading it again.',
+        'other.json is not a markers file. For exports, load the zip itself.',
+        'notes.txt is neither a zip nor a markers file.'
+    ]);
+    // The app writes the reason in the console too.
+    expect(errors.splice(0)).toHaveLength(1);
+});
+
+test('keeps the snapshots after a reload and does not load them twice', async ({ app }) => {
+    await app.addSnapshots();
+    await app.reload();
+
+    await expect(app.main).toContainText('Snapshot of 20/09/2026, compared with 05/09/2026.');
+    await app.add(await data.later());
+    await expect(app.notice).toContainText('1 snapshot was already loaded.');
+    await expect(app.menuItem('Snapshots')).toHaveText(/2$/);
+});
+
+test('changes snapshot, comparison and account', async ({ app, page }) => {
+    await app.add(await data.earlier(), await data.later(), await data.htmlExport(), await data.otherAccount());
+
+    // The newest snapshot is open: its account has three.
+    await expect(app.main).toContainText('Snapshot of 01/10/2026, compared with 20/09/2026.');
+    await page.getByLabel('Compare with').selectOption('05/09/2026 (json)');
+    await expect(app.main).toContainText('Snapshot of 01/10/2026, compared with 05/09/2026.');
+    await page.getByLabel('Snapshot', { exact: true }).selectOption('05/09/2026 (json)');
+    await expect(app.main).toContainText('Snapshot of 05/09/2026.');
+    await expect(page.getByLabel('Compare with')).toBeDisabled();
+    await expect(app.menuItem('Unfollowed you')).toHaveCount(0);
+
+    await page.getByLabel('Account', { exact: true }).selectOption('@other.account');
+    await expect(app.main.getByRole('heading', { name: '@other.account' })).toBeVisible();
+    await app.show('Not following back');
+    await expect(app.names).toHaveText(['@zeno.demo']);
+});
+
+test('removes a snapshot only after a confirmation', async ({ app, page }) => {
+    await app.addSnapshots();
+    await app.show('Snapshots');
+
+    const remove = page.getByRole('button', { name: 'Remove the snapshot of 20/09/2026' });
+
+    page.once('dialog', (dialog) => dialog.dismiss());
+    await remove.click();
+    await expect(app.main.locator('tbody tr')).toHaveCount(2);
+
+    page.once('dialog', (dialog) => dialog.accept());
+    await remove.click();
+    await expect(app.notice).toContainText('Snapshot of 20/09/2026 removed.');
+    await app.reload();
+    await expect(app.main.locator('tbody tr')).toHaveText([/05\/09\/2026/]);
+});

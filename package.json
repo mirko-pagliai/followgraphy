@@ -7,10 +7,12 @@
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",
     "types": "tsc",
-    "test": "node --test"
+    "test": "node --test",
+    "test:ui": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@stylistic/eslint-plugin": "^6.1.1",
     "@types/jquery": "^4.0.1",
     "eslint": "^10.17.0",

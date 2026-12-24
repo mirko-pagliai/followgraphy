@@ -28,7 +28,7 @@ Edit the files and reload `index.html`: there is nothing to build, except for th
 node --test
 ```
 
-[ESLint](https://eslint.org) finds mistakes and keeps the style consistent, [TypeScript](https://www.typescriptlang.org) checks the types. They are the only things to install, with npm, and only if you change the code (Node.js 22.13 or later in the 22 series, or 24 and later):
+[ESLint](https://eslint.org) finds mistakes and keeps the style consistent, [TypeScript](https://www.typescriptlang.org) checks the types. They are installed with npm, and you need them only if you change the code (Node.js 22.13 or later in the 22 series, or 24 and later):
 
 ```
 npm ci
@@ -40,13 +40,27 @@ npm run types
 
 The code stays plain JavaScript: types are written in [JSDoc comments](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html), and TypeScript only reads them. The ones shared by several files, such as `Snapshot` and `Marker`, are in `types/app.d.ts`, together with the functions each script offers to the others.
 
-GitHub runs the tests, ESLint and the type check on pull requests and on `main`, when the files they read change.
+The interface tests, in `tests/ui`, use the app as a person would: [Playwright](https://playwright.dev) opens `index.html` from the disk in Chromium, with invented data. Run them when you change the interface. The first time, after `npm ci`, install the browser (on Linux it asks for the administrator password, to add the system libraries):
+
+```
+npx playwright install --with-deps chromium
+```
+
+Then:
+
+```
+npm run test:ui
+```
+
+`npm run test:ui -- --headed` shows the browser while they run. After a new version of Playwright, install the browser again.
+
+GitHub runs all the tests, ESLint and the type check on pull requests and on `main`, when the files they read change.
 
 | Path | Content |
 |---|---|
 | `VERSION` | Current version, the same as in `js/config.js` |
 | `CHANGELOG.md` | What changed in each version |
-| `package.json`, `eslint.config.mjs`, `tsconfig.json` | Development tools: the app does not use them |
+| `package.json`, `eslint.config.mjs`, `tsconfig.json`, `playwright.config.mjs` | Development tools: the app does not use them |
 | `types/app.d.ts` | Types shared by the scripts, only for the type check and the editors |
 | `js/config.js` | App name and version |
 | `locales/` | Translations, one JSON file per language |
@@ -71,6 +85,8 @@ GitHub runs the tests, ESLint and the type check on pull requests and on `main`,
 | `js/ui/pages.js` | Welcome, overview, markers, username changes and snapshots |
 | `js/ui/layout.js` | Menus and drawing of the whole page |
 | `js/theme.js` | Light or dark theme |
+| `tests/` | Tests of the logic, run by Node.js |
+| `tests/ui/` | Tests of the interface, run by Playwright |
 
 ## Translations
 
