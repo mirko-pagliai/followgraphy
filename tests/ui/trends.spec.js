@@ -14,7 +14,7 @@ test.describe('with enough accounts', () => {
     test('shows how long accounts take to follow back', async ({ app }) => {
         const table = app.main.getByRole('table', { name: 'How long they take to follow back' });
 
-        await expect(table.locator('tbody tr')).toHaveText([/^Day 13\d+%$/, /^Days 2–32\d+%$/, /^Days 4–74\d+%$/, /^Days 8–147\d+%$/, /^Days 15–3011100%$/, /^Days 31–900100%$/, /^After 90 days0100%$/]);
+        await expect(table.locator('tbody tr')).toHaveText([/^13\d+%$/, /^2–32\d+%$/, /^4–74\d+%$/, /^8–147\d+%$/, /^15–3011100%$/, /^31–900100%$/, /^91\+0100%$/]);
         await expect(app.main).toContainText('Out of 27 accounts, half followed back within 12 days and nine in ten within 23 days.');
         await expect(app.main).toContainText('2 accounts you follow do not follow you');
         await expect(app.main).toContainText('1 mutual is not counted because they followed you first.');
@@ -71,6 +71,38 @@ test.describe('with enough accounts', () => {
         }
     });
 });
+
+for (const [locale, title] of [['en-GB', 'Trends'], ['it-IT', 'Andamento']]) {
+    test.describe('the table of the days in ' + locale, () => {
+        test.use({ locale: locale, viewport: { width: 320, height: 640 } });
+
+        test('keeps the texts on one line and leaves room for the bars', async ({ app, page }) => {
+            await page.locator('#files-input').setInputFiles(await data.trends());
+            await expect(app.main.locator('.totals')).toBeVisible();
+            await page.evaluate(() => {
+                window.location.hash = 'trends';
+            });
+            await expect(app.main.getByRole('heading', { name: title })).toBeVisible();
+
+            const table = app.main.locator('table').first();
+            // Compared with each other, not with a number of pixels: the font depends on the system.
+            const widths = await table.locator('thead th').evaluateAll((cells) => cells.map((cell) => cell.offsetWidth));
+            const sizes = await table.evaluate((element) => ({ table: element.offsetWidth, room: element.parentElement.clientWidth }));
+
+            expect(sizes.table).toBeLessThanOrEqual(sizes.room);
+            expect(widths[1], 'column of the bars').toBeGreaterThan(widths[0] + widths[2]);
+
+            // Much wider headings must stay on one line too.
+            await table.locator('thead th').evaluateAll((cells) => cells.forEach((cell) => {
+                cell.style.letterSpacing = '3px';
+            }));
+            const heights = await table.locator('tr > :not(:nth-child(2))').evaluateAll((cells) => cells.map((cell) => cell.offsetHeight));
+
+            expect(heights).toHaveLength(16);
+            expect(new Set(heights).size, 'heights of the rows').toBe(1);
+        });
+    });
+}
 
 test('gives no advice with a few accounts', async ({ app }) => {
     await app.addSnapshots();

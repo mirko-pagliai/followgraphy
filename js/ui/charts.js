@@ -31,7 +31,7 @@
     function section(id, title, help) {
         return el('section', 'mb-5').attr('aria-labelledby', id).append(
             el('h3', 'h5 mb-1', title).attr('id', id),
-            el('p', 'help text-body-secondary', help)
+            el('p', 'text-body-secondary', help)
         );
     }
 
@@ -45,7 +45,7 @@
 
         texts.filter(Boolean).forEach((text) => el('li', '', text).appendTo($list));
 
-        return el('div', 'help text-body-secondary mt-3').append(el('h4', 'h6', t('trends.notes')), $list);
+        return el('div', 'text-body-secondary mt-3').append(el('h4', 'h6', t('trends.notes')), $list);
     }
 
     /** @param {[string, string][]} columns Title and class of each one. */
@@ -57,19 +57,22 @@
         return el('thead').append($row);
     }
 
-    /** @param {DayGroup} group */
+    /**
+     * Only numbers, under a heading that says they are days: the bars need the space.
+     *
+     * @param {DayGroup} group
+     */
     function groupLabel(group) {
-        if (group.from === group.to) {
-            return t('trends.day', { day: group.to });
+        if (group.to === Infinity) {
+            return number(group.from) + '+';
         }
 
-        return group.to === Infinity
-            ? t('trends.afterDay', { day: group.from - 1 })
-            : t('trends.dayRange', { from: group.from, to: group.to });
+        return number(group.from) + (group.from === group.to ? '' : '–' + number(group.to));
     }
 
     /**
-     * A table with a bar in each row: every value is always in sight.
+     * A table with a bar in each row: every value is always in sight. The first and
+     * last columns are as wide as their texts, the bars take the space that is left.
      *
      * @param {number[]} days
      */
@@ -83,17 +86,17 @@
             const reached = Math.floor(group.reached * 100 / days.length) / 100;
 
             el('tr').append(
-                el('th', 'fw-normal text-nowrap', groupLabel(group)).attr('scope', 'row'),
+                el('th', 'fw-normal text-nowrap ps-0', groupLabel(group)).attr('scope', 'row'),
                 el('td', 'w-100').append(el('div', 'chart-row d-flex align-items-center gap-2').append(
                     group.count ? el('span', 'chart-bar').css('--chart-size', String(group.count / highest)) : $(),
                     el('span', '', number(group.count))
                 )),
-                el('td', 'text-end', App.i18n.percent(reached))
+                el('td', 'text-end text-nowrap pe-0', App.i18n.percent(reached))
             ).appendTo($body);
         });
 
         return el('table', 'table table-borderless align-middle mb-3').attr('aria-labelledby', 'follow-backs')
-            .append(tableHead([[t('trends.time'), ''], [t('trends.accounts'), ''], [t('trends.reached'), 'text-end text-nowrap']]), $body);
+            .append(tableHead([[t('trends.days'), 'text-nowrap ps-0'], [t('trends.accounts'), ''], [t('trends.reached'), 'text-end text-nowrap pe-0']]), $body);
     }
 
     /**
@@ -103,7 +106,7 @@
      */
     function advice(days) {
         if (days.length < MIN_ACCOUNTS) {
-            return el('p', 'help', t('trends.few', { count: days.length }));
+            return el('p', '', t('trends.few', { count: days.length }));
         }
 
         const half = App.trends.dayReaching(days, 50);
@@ -114,7 +117,7 @@
 
         return el('div', 'card card-body bg-body-tertiary align-items-start gap-2').append(
             el('p', 'fw-semibold mb-0', summary),
-            el('p', 'help mb-0', t('trends.advice', {
+            el('p', 'mb-0', t('trends.advice', {
                 days: daysText(most),
                 list: t('notFollowingBack.title'),
                 setting: t('list.minDays'),

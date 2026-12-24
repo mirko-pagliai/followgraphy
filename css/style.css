@@ -163,10 +163,6 @@ main:focus {
     opacity: 0.75;
 }
 
-.help {
-    max-width: 68ch;
-}
-
 .welcome {
     max-width: 40rem;
 }
@@ -213,7 +209,7 @@ main:focus {
 /* The number follows the bar, in a space that is always left free. */
 .chart-row .chart-bar {
     flex: none;
-    width: calc((100% - 4rem) * var(--chart-size));
+    width: calc((100% - 3rem) * var(--chart-size));
     height: 1.25rem;
     border-radius: 0 0.25rem 0.25rem 0;
 }

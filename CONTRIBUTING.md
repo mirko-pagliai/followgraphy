@@ -54,7 +54,7 @@ npm run test:ui
 
 `npm run test:ui -- --headed` shows the browser while they run. After a new version of Playwright, install the browser again.
 
-GitHub runs all the tests, ESLint and the type check on pull requests and on `main`, when the files they read change.
+GitHub runs all the tests, ESLint and the type check on pull requests, on `main` and on the branches whose name starts with `main-`, when the files they read change.
 
 | Path | Content |
 |---|---|

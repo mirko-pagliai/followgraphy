@@ -114,7 +114,7 @@
         }
 
         if (help) {
-            $head.append(el('p', 'help text-body-secondary mb-0', help));
+            $head.append(el('p', 'text-body-secondary mb-0', help));
         }
 
         return $head;

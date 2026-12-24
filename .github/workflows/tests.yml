@@ -21,7 +21,7 @@ on:
       - 'tools/**'
       - 'types/**'
   push:
-    branches: [main]
+    branches: [main, 'main-*']
     paths: *tested
 
 permissions:
