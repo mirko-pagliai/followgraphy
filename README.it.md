@@ -35,6 +35,8 @@ Snapshot e marcatori sono salvati nel browser. Se i suoi dati vengono cancellati
 - **Gli snapshot** tornano ricaricando la cartella, quindi conserva gli zip originali.
 - **I marcatori** tornano solo se li hai salvati: premi **Esporta marcatori** e sposta il file in `snapshots`. Viene letto insieme agli zip. Se ci sono più file, per ogni account vale la modifica più recente.
 
+Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcatori e le note dell'account mostrato vanno persi, e i vecchi file di marcatori non li fanno tornare. Poi esporta di nuovo i marcatori: se in seguito i dati del browser vengono cancellati, è il nuovo file a tenerli rimossi.
+
 Il browser può permettere ad altre pagine locali (`file://`) di leggere lo stesso archivio: apri solo file HTML locali di cui ti fidi.
 
 Il file `.gitignore` tiene fuori dal repository tutto il contenuto di `snapshots`.

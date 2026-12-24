@@ -35,6 +35,8 @@ Snapshots and markers are saved in the browser. If its data is cleared:
 - **Snapshots** come back by loading the folder again, so keep the original zips.
 - **Markers** come back only if you saved them: press **Export markers** and move the file to `snapshots`. It is read together with the zips. With several files, the most recent change to each account wins.
 
+To start over, open **Markers** and press **Remove all**: markers and notes of the account shown are lost, and older markers files do not bring them back. Then export the markers again: if the browser data is cleared later, the new file is what keeps them removed.
+
 Browsers may let other local pages (`file://`) read the same storage: only open local HTML files you trust.
 
 The `.gitignore` file keeps everything in `snapshots` out of the repository.

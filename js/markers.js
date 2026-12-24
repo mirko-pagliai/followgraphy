@@ -42,6 +42,10 @@
         return markers.get(recordKey(account, username));
     }
 
+    function active(account) {
+        return [...markers.values()].filter((item) => item.account === account && isActive(item));
+    }
+
     async function save(records) {
         records.forEach((record) => markers.set(recordKey(record.account, record.username), record));
         await App.storage.putAll('markers', records);
@@ -66,6 +70,26 @@
         const empty = { status: '', note: '', markedAt: 0, snapshotTime: 0 };
 
         return save([Object.assign(empty, previous, { account: account, username: username, updatedAt: Date.now() })]);
+    }
+
+    /**
+     * Removes every marker and note of an account. Returns the previous records,
+     * to be given to `restoreAll` if the user changes their mind.
+     */
+    async function clear(account) {
+        const previous = active(account);
+        const now = Date.now();
+
+        await save(previous.map((item) => Object.assign({}, item, { status: '', note: '', updatedAt: now })));
+
+        return previous;
+    }
+
+    /** Puts back the records returned by `clear`. */
+    function restoreAll(records) {
+        const now = Date.now();
+
+        return save(records.map((item) => Object.assign({}, item, { updatedAt: now })));
     }
 
     /** Moves a marker to another username, unless the target already has one. */
@@ -169,9 +193,12 @@
     App.markers = {
         MAX_NOTE: MAX_NOTE,
         isActive: isActive,
+        active: active,
         get: get,
         update: update,
         restore: restore,
+        clear: clear,
+        restoreAll: restoreAll,
         decideRename: decideRename,
         serialize: serialize,
         parse: parse,
@@ -190,10 +217,6 @@
             await App.storage.putAll('renames', newRenames);
 
             return newMarkers.length + newRenames.length;
-        },
-
-        active(account) {
-            return [...markers.values()].filter((item) => item.account === account && isActive(item));
         },
 
         decision(account, rename) {

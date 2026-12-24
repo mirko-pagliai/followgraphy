@@ -280,6 +280,63 @@
         });
     }
 
+    /** Removes all markers and notes of the account. Undo lasts as long as the notice. */
+    async function clearMarkers(account) {
+        const removed = await App.markers.clear(account);
+
+        go('markers');
+        notify(t('clear.done', { account: account }), () => {
+            App.markers.restoreAll(removed).then(() => {
+                compute();
+                render();
+                notify(t('clear.undone', { account: account }));
+            }).catch(reportFailure);
+        });
+    }
+
+    /**
+     * Asks before removing all markers. The native dialog keeps the focus inside
+     * and closes with Esc. The harmless button has the focus, so Enter alone removes nothing.
+     */
+    function confirmClearMarkers() {
+        const account = state.account;
+        const records = App.markers.active(account);
+        const marked = records.filter((item) => item.status).length;
+        const notes = records.filter((item) => item.note).length;
+        const $dialog = el('dialog', 'confirm bg-body text-body border border-danger rounded-3 shadow p-0')
+            .attr({ role: 'alertdialog', 'aria-labelledby': 'confirm-title', 'aria-describedby': 'confirm-text' });
+        const $counts = el('ul', 'fw-semibold');
+        const close = () => $dialog[0].close();
+
+        if (marked) {
+            el('li', '', t('clear.markers', { count: marked })).appendTo($counts);
+        }
+
+        if (notes) {
+            el('li', '', t('clear.notes', { count: notes })).appendTo($counts);
+        }
+
+        $dialog.append(
+            el('h2', 'h5 bg-danger-subtle text-danger-emphasis p-3 mb-0')
+                .attr('id', 'confirm-title')
+                .append(icon('exclamation-triangle'), ' ', document.createTextNode(t('clear.title'))),
+            el('div', 'p-3 pb-0').attr('id', 'confirm-text').append(
+                el('p', 'text-break mb-2', t('clear.text', { account: account })),
+                $counts,
+                el('p', '', t('clear.files')),
+                el('p', '', t('clear.undo'))
+            ),
+            el('div', 'd-flex flex-wrap justify-content-end gap-2 p-3').append(
+                button(t('clear.cancel')).attr('autofocus', '').on('click', close),
+                button(t('clear.confirm'), 'btn btn-danger', 'trash').on('click', () => {
+                    close();
+                    clearMarkers(account).catch(reportFailure);
+                })
+            )
+        ).on('close', () => $dialog.remove()).appendTo(document.body);
+        $dialog[0].showModal();
+    }
+
     async function importMarkers(file, result) {
         const content = App.markers.parse(await file.text());
 
@@ -774,6 +831,10 @@
         }));
 
         renderList($main, rows);
+
+        if (rows.length) {
+            button(t('clear.button'), 'btn btn-outline-danger mb-3', 'trash').on('click', confirmClearMarkers).insertAfter($main.children().first());
+        }
     }
 
     function renderRenames($main) {
