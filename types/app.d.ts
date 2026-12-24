@@ -156,9 +156,42 @@ type AccountEvent = EventTime & {
 
 type HistoryEvent = FollowEvent | AccountEvent;
 
+// --- Charts ---------------------------------------------------------------
+
+type Period = 'week' | 'month';
+
+/** How the accounts you follow got to follow you. */
+interface FollowBacks {
+    /** Days between your follow and theirs, in order. 1 is within 24 hours. */
+    days: number[];
+    /** Accounts that already followed you. */
+    theyFirst: number;
+    /** Mutuals whose dates do not tell who was first. */
+    unknown: number;
+    /** Accounts that do not follow you. */
+    missing: number;
+}
+
+/** Accounts that followed back between two days, both included. `reached` counts those before too. */
+interface DayGroup {
+    from: number;
+    to: number;
+    count: number;
+    reached: number;
+}
+
+/** New followers in a week or month. `end` is its last day. */
+interface PeriodCount {
+    start: Date;
+    end: Date;
+    count: number;
+    /** Not over yet when the export was made. */
+    isPartial: boolean;
+}
+
 // --- Interface ------------------------------------------------------------
 
-type View = 'overview' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots';
+type View = 'overview' | 'trends' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots';
 
 type Filter = 'all' | 'todo' | MarkerStatus;
 
@@ -189,6 +222,8 @@ interface PageState {
     search: string;
     sort: SortOrder;
     minDays: number;
+    /** Columns of the new followers chart. */
+    period: Period;
     limit: number;
     lastExport: number;
     language: string;
@@ -224,6 +259,13 @@ interface I18nModule {
     use(code: string, preferred?: readonly string[]): void;
     language(): string;
     date(date: Date, tag?: string): string;
+    dateRange(from: Date, to: Date): string;
+    shortDate(date: Date): string;
+    month(date: Date): string;
+    shortMonth(date: Date): string;
+    /** From 0 to 1. */
+    percent(value: number): string;
+    firstWeekday(): number;
     t(key: string, params?: MessageParams): string;
 }
 
@@ -247,6 +289,8 @@ interface ParserModule {
 interface AnalysisModule {
     DELETED_PREFIX: string;
     momentOf(snapshot: Snapshot): number;
+    precisionOf(...snapshots: Snapshot[]): number;
+    isLater(timestamp: number, other: number, precision: number): boolean;
     profileUrl(username: string): string;
     renameKey(from: string, to: string): string;
     detectRenames(base: Snapshot, current: Snapshot): Rename[];
@@ -254,6 +298,17 @@ interface AnalysisModule {
     compare(base: Snapshot, current: Snapshot, rejected: Set<string>): ChangesLists;
     checkUnfollow(username: string, marker: Marker, latest: Snapshot | null, renamedFrom: Set<string>): UnfollowCheck;
     accountHistory(snapshots: Snapshot[], username: string, rejected: Set<string>): { username: string; events: HistoryEvent[] };
+}
+
+interface TrendsModule {
+    followBacks(snapshot: Snapshot): FollowBacks;
+    groupDays(days: number[]): DayGroup[];
+    /** Day by which at least that percentage had followed back. `days` is sorted and not empty. */
+    dayReaching(days: number[], percentage: number): number;
+    /** From the first follower to the export, also the periods without any. `firstWeekday` is 0 for Sunday. */
+    newFollowers(snapshot: Snapshot, period: Period, firstWeekday: number): { periods: PeriodCount[]; unknown: number };
+    /** Round whole numbers from 0 to at least `highest`. */
+    axisTicks(highest: number): number[];
 }
 
 type Setting = { name: string; value: string | number };
@@ -396,6 +451,10 @@ interface PagesModule {
     renderSnapshots($main: JQuery): void;
 }
 
+interface ChartsModule {
+    renderTrends($main: JQuery): void;
+}
+
 interface LayoutModule {
     useLanguage(choice: string): void;
     renderTheme(): void;
@@ -414,6 +473,7 @@ interface AppModules {
     htmlReader: HtmlReaderModule;
     parser: ParserModule;
     analysis: AnalysisModule;
+    trends: TrendsModule;
     storage: StorageModule;
     markers: MarkersModule;
     csv: CsvModule;
@@ -426,6 +486,7 @@ interface AppModules {
     list: ListModule;
     files: FilesModule;
     pages: PagesModule;
+    charts: ChartsModule;
     layout: LayoutModule;
 }
 

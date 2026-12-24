@@ -54,7 +54,7 @@ npm run test:ui
 
 `npm run test:ui -- --headed` shows the browser while they run. After a new version of Playwright, install the browser again.
 
-GitHub runs all the tests, ESLint and the type check on pull requests and on `main`, when the files they read change.
+GitHub runs all the tests, ESLint and the type check on pull requests, on `main` and on the branches whose name starts with `main-`, when the files they read change.
 
 | Path | Content |
 |---|---|
@@ -70,6 +70,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests and on `ma
 | `js/parser.js` | Reading the zips |
 | `js/html-reader.js` | Reading the lists of HTML exports |
 | `js/analysis.js` | Lists and comparisons |
+| `js/trends.js` | Numbers behind the charts |
 | `js/markers.js` | Markers and username changes |
 | `js/csv.js` | Lists as CSV files |
 | `js/storage.js` | Saving in the browser (IndexedDB) |
@@ -83,6 +84,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests and on `ma
 | `js/ui/history.js` | Dialog with the history of an account |
 | `js/ui/list.js` | Lists of accounts: search, filters, order and selection |
 | `js/ui/pages.js` | Welcome, overview, markers, username changes and snapshots |
+| `js/ui/charts.js` | Trends page and its charts |
 | `js/ui/layout.js` | Menus and drawing of the whole page |
 | `js/theme.js` | Light or dark theme |
 | `tests/` | Tests of the logic, run by Node.js |

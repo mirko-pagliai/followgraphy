@@ -50,6 +50,19 @@ const longList = (count) => jsonExport('long.account', '2026-09-20', {
     following: Object.fromEntries(Array.from({ length: count }, (_, i) => ['user' + String(i).padStart(3, '0') + '.demo', '2026-03-01']))
 });
 
+/**
+ * Accounts for the charts. All followed on 1 June: 27 follow back, one each day but
+ * the first three together, one already followed, and two never did.
+ */
+const trends = () => {
+    const name = (index) => 'user' + String(index).padStart(2, '0') + '.demo';
+    const june = (index) => '2026-06-' + String(index).padStart(2, '0');
+    const followers = Object.fromEntries(Array.from({ length: 27 }, (_, i) => [name(i), june(Math.max(2, i))]));
+    const following = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [name(i), june(1)]));
+
+    return jsonExport('trends.account', '2026-09-23', { followers: { ...followers, [name(27)]: '2025-05-10' }, following });
+};
+
 async function htmlExport() {
     const file = await exportFile('instagram-demo.account-2026-10-01-demo.zip', {
         'followers_1.html': htmlPage([htmlFollower('anna.demo', 'apr 01, 2026 3:00 am')]),
@@ -59,4 +72,4 @@ async function htmlExport() {
     return upload(file.name, await file.arrayBuffer());
 }
 
-module.exports = { upload, earlier, later, otherAccount, longList, htmlExport };
+module.exports = { upload, earlier, later, otherAccount, longList, trends, htmlExport };

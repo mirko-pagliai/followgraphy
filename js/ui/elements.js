@@ -25,6 +25,7 @@
     // Bootstrap Icons names. Icons are decorative: a text is always there too.
     const ICONS = {
         overview: 'instagram',
+        trends: 'bar-chart',
         notFollowingBack: 'person-x',
         fans: 'person-heart',
         mutuals: 'arrow-left-right',
@@ -113,7 +114,7 @@
         }
 
         if (help) {
-            $head.append(el('p', 'help text-body-secondary mb-0', help));
+            $head.append(el('p', 'text-body-secondary mb-0', help));
         }
 
         return $head;

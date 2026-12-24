@@ -10,6 +10,7 @@
     const { ICONS, formatOf, dayLabel, el, icon, button } = App.elements;
     const { go } = App.navigation;
     const { renderList } = App.list;
+    const { renderTrends } = App.charts;
     const { renderWelcome, renderOverview, renderMarkers, renderRenames, renderSnapshots } = App.pages;
 
     /** Account and snapshots to look at, above the lists they change. */
@@ -79,7 +80,9 @@
             return el('ul', 'nav nav-pills flex-column').appendTo($nav);
         };
 
-        addItem(addGroup(''), 'overview', t('overview.title'));
+        const $top = addGroup('');
+        addItem($top, 'overview', t('overview.title'));
+        addItem($top, 'trends', t('trends.title'));
 
         Object.entries(SECTIONS).forEach(([section, views]) => {
             if (section === 'changes' && !data.base) {
@@ -168,6 +171,8 @@
             renderWelcome($main);
         } else if (state.view === 'overview') {
             renderOverview($main);
+        } else if (state.view === 'trends') {
+            renderTrends($main);
         } else if (state.view === 'markers') {
             renderMarkers($main);
         } else if (state.view === 'renames') {

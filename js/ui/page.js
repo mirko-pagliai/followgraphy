@@ -24,7 +24,7 @@
     /** @type {View[]} */
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
     /** @type {View[]} */
-    const VIEWS = ['overview', ...LIST_VIEWS, 'markers', 'renames', 'snapshots'];
+    const VIEWS = ['overview', 'trends', ...LIST_VIEWS, 'markers', 'renames', 'snapshots'];
 
     /** @type {PageState} */
     const state = {
@@ -37,6 +37,7 @@
         search: '',
         sort: 'oldest',
         minDays: 0,
+        period: 'week',
         limit: PAGE_SIZE,
         lastExport: 0,
         language: AUTO,

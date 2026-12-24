@@ -48,8 +48,7 @@
      * Seconds to which the follow dates of these snapshots can be compared:
      * HTML exports have no seconds, so there only the minute counts.
      *
-     * @param {...Snapshot} snapshots
-     * @returns {number}
+     * @type {AnalysisModule['precisionOf']}
      */
     function precisionOf(...snapshots) {
         return snapshots.some((snapshot) => snapshot.format === 'html') ? 60 : 1;
@@ -58,9 +57,7 @@
     /**
      * Whether the first date is after the second one, as far as it can be told.
      *
-     * @param {number} timestamp
-     * @param {number} other
-     * @param {number} precision
+     * @type {AnalysisModule['isLater']}
      */
     function isLater(timestamp, other, precision) {
         return Math.floor(timestamp / precision) > Math.floor(other / precision);
@@ -426,6 +423,8 @@
     App.analysis = {
         DELETED_PREFIX: DELETED_PREFIX,
         momentOf: momentOf,
+        precisionOf: precisionOf,
+        isLater: isLater,
         profileUrl: profileUrl,
         renameKey: renameKey,
         detectRenames: detectRenames,

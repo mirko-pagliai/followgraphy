@@ -17,6 +17,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 - **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests. You can search, sort and filter each list by marker and, in "Not following back", hide the accounts you followed only recently.
 - **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
 - **Account history:** click a username to see when that account followed you, stopped and came back, using all the snapshots you loaded. When the exact day is not known, you see the two snapshots it happened between.
+- **Trends:** two charts. How many days accounts take to follow you back, to know how long to wait before deciding that someone does not, and new followers by week or month.
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you. You can select several accounts, or all those matching the search and filters, and mark them together.
 - **CSV export:** each list can be saved as a file for Excel and other spreadsheets, with profile link, date, marker and note. It holds all the accounts matching the search and filters.
 - **Username changes:** suggested by the app; once confirmed, the marker moves to the new username.
@@ -24,6 +25,8 @@ It is free and open source: anyone can use, study, change and share it, under th
 - **Light and dark theme:** the one of your system, or the one you pick.
 
 ![Accounts not following back, with invented data](docs/screenshot-list-en.png)
+
+![Trends, with invented data](docs/screenshot-trends-en.png)
 
 ## Getting started
 
@@ -73,6 +76,7 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 ## Limits
 
 - Deactivated accounts can appear among those who unfollowed you: the export does not tell them apart.
+- The charts use one snapshot, and an export holds only the accounts that are still there: those who followed you and then stopped are not counted.
 - Username changes are inferred from the follow date, so they need your confirmation.
 - In HTML exports the follow dates have no seconds, so username changes are a little harder to recognize: JSON is the better choice. Snapshots in the two formats can be compared with each other.
 - HTML exports are read when Instagram is in English, Italian, Spanish, French, German, Portuguese or Dutch.
