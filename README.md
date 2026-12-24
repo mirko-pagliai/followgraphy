@@ -14,7 +14,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 ## Features
 
-- **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests.
+- **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests. You can search, sort and filter each list by marker and, in "Not following back", hide the accounts you followed only recently.
 - **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
 - **Account history:** click a username to see when that account followed you, stopped and came back, using all the snapshots you loaded. When the exact day is not known, you see the two snapshots it happened between.
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you. You can select several accounts, or all those matching the search and filters, and mark them together.

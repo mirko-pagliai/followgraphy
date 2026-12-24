@@ -46,7 +46,7 @@
 
     // Bootstrap Icons names. Icons are decorative: a text is always there too.
     const ICONS = {
-        overview: 'grid',
+        overview: 'instagram',
         notFollowingBack: 'person-x',
         fans: 'person-heart',
         mutuals: 'arrow-left-right',
