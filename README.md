@@ -4,7 +4,9 @@
 
 See how your Instagram followers change over time, using the zip files you get from Instagram's "Export your information".
 
-FollowGraphy is a page that runs in your browser. It needs no web server, no installation and no Instagram password, and it is not allowed to connect to the internet: your data stays on your computer.
+FollowGraphy is made only of HTML, CSS and JavaScript, and runs entirely in your browser. It needs no web server, no installation and no Instagram password, and it is not allowed to connect to the internet: your data stays on your computer.
+
+It is free and open source: anyone can use, study, change and share it, under the [MIT license](LICENSE).
 
 ![Overview with invented data](docs/screenshot-en.png)
 
@@ -51,6 +53,8 @@ There is nothing to build. Tests use invented data and need only Node.js 22 or l
 node --test
 ```
 
+GitHub also runs them on pull requests and on `main`, when files the tests rely on change.
+
 | Path | Content |
 |---|---|
 | `js/config.js` | App name and version |
@@ -60,11 +64,14 @@ node --test
 | `js/markers.js` | Markers and username changes |
 | `js/storage.js` | Saving in the browser (IndexedDB) |
 | `js/app.js` | Interface |
+| `js/theme.js` | Light or dark theme, following the system |
 
 To add a language, copy `js/lang/en.js`, translate the messages and add the new file to `index.html`.
 
 ## License
 
-[MIT](LICENSE). The `lib` folder contains jQuery 4.1.0 (slim) and JSZip 3.10.1, each with its own license.
+FollowGraphy is free, open source software, released under the [MIT license](LICENSE). You can use, change and redistribute it, also commercially, as long as you keep the copyright and license notice. It comes with no warranty.
+
+The `lib` folder contains third-party libraries, also open source: Bootstrap 5.3.9, Bootstrap Icons 1.13.2, jQuery 4.1.0 (slim) and JSZip 3.10.1, each with its own license.
 
 FollowGraphy is not affiliated with Instagram or Meta.

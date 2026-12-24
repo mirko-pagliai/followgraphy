@@ -4,7 +4,9 @@
 
 Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip di "Esporta le tue informazioni".
 
-FollowGraphy è una pagina che funziona nel browser. Non richiede webserver, installazione o password di Instagram e non può collegarsi a internet: i dati restano sul tuo computer.
+FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel browser. Non richiede webserver, installazione o password di Instagram e non può collegarsi a internet: i dati restano sul tuo computer.
+
+È gratuita e open source: chiunque può usarla, studiarla, modificarla e condividerla, secondo la [licenza MIT](LICENSE).
 
 ![Riepilogo con dati inventati](docs/screenshot-it.png)
 
@@ -51,6 +53,8 @@ Non c'è nulla da compilare. I test usano dati inventati e richiedono solo Node.
 node --test
 ```
 
+GitHub li esegue anche sulle pull request e su `main`, quando cambiano file da cui i test dipendono.
+
 | Percorso | Contenuto |
 |---|---|
 | `js/config.js` | Nome e versione dell'app |
@@ -60,11 +64,14 @@ node --test
 | `js/markers.js` | Marcatori e cambi di nome |
 | `js/storage.js` | Salvataggio nel browser (IndexedDB) |
 | `js/app.js` | Interfaccia |
+| `js/theme.js` | Tema chiaro o scuro, secondo il sistema |
 
 Per aggiungere una lingua, copia `js/lang/en.js`, traduci i messaggi e aggiungi il nuovo file a `index.html`.
 
 ## Licenza
 
-[MIT](LICENSE). La cartella `lib` contiene jQuery 4.1.0 (slim) e JSZip 3.10.1, ciascuna con la propria licenza.
+FollowGraphy è software gratuito e open source, distribuito con [licenza MIT](LICENSE). Puoi usarla, modificarla e ridistribuirla, anche a fini commerciali, purché conservi la nota di copyright e la licenza. È fornita senza garanzie.
+
+La cartella `lib` contiene librerie di terze parti, anch'esse open source: Bootstrap 5.3.9, Bootstrap Icons 1.13.2, jQuery 4.1.0 (slim) e JSZip 3.10.1, ciascuna con la propria licenza.
 
 FollowGraphy non è affiliata a Instagram o Meta.

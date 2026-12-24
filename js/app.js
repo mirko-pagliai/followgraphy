@@ -7,6 +7,7 @@
     const t = App.i18n.t;
     const PAGE_SIZE = 100;
     const DAY_MS = 24 * 60 * 60 * 1000;
+    const ROW_CLASS = 'account list-group-item d-flex flex-wrap align-items-center gap-2';
     const MAX_JSON_BYTES = 20 * 1024 * 1024;
 
     const STATUSES = ['whitelist', 'unfollow', 'later', 'deactivated'];
@@ -26,6 +27,32 @@
     const SECTIONS = {
         situation: ['notFollowingBack', 'fans', 'mutuals', 'pendingRequests'],
         changes: ['lostFollowers', 'newFollowers', 'returnedFollowers', 'stoppedFollowing', 'newFollowing']
+    };
+    const TONES = {
+        muted: 'bg-body-secondary text-body-secondary',
+        warn: 'bg-warning-subtle text-warning-emphasis',
+        ok: 'bg-success-subtle text-success-emphasis'
+    };
+
+    // Bootstrap Icons names. Icons are decorative: a text is always there too.
+    const ICONS = {
+        overview: 'grid',
+        notFollowingBack: 'person-x',
+        fans: 'person-heart',
+        mutuals: 'arrow-left-right',
+        pendingRequests: 'hourglass-split',
+        lostFollowers: 'person-dash',
+        newFollowers: 'person-plus',
+        returnedFollowers: 'arrow-counterclockwise',
+        stoppedFollowing: 'eye-slash',
+        newFollowing: 'eye',
+        markers: 'bookmark',
+        renames: 'pencil-square',
+        snapshots: 'camera',
+        whitelist: 'shield-check',
+        unfollow: 'scissors',
+        later: 'clock',
+        deactivated: 'slash-circle'
     };
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
 
@@ -60,12 +87,22 @@
         return text === undefined ? $element : $element.text(text);
     }
 
-    function button(text, className) {
-        return el('button', className, text).attr('type', 'button');
+    function icon(name) {
+        return el('i', 'bi bi-' + name).attr('aria-hidden', 'true');
+    }
+
+    function button(text, className, iconName) {
+        const $button = el('button', className || 'btn btn-sm btn-outline-secondary').attr('type', 'button');
+
+        if (iconName) {
+            $button.append(icon(iconName), ' ');
+        }
+
+        return $button.append(document.createTextNode(text));
     }
 
     function badge(text, tone) {
-        return el('span', 'badge ' + tone, text);
+        return el('span', 'badge fw-normal ' + TONES[tone], text);
     }
 
     // --- Data -------------------------------------------------------------
@@ -180,15 +217,15 @@
 
     function notify(lines, undo) {
         const $notice = $('#notice').empty().prop('hidden', false);
-        const $text = el('div', 'notice-text').appendTo($notice);
+        const $text = el('div', 'notice-text flex-grow-1 text-break').appendTo($notice);
 
-        [].concat(lines).forEach((line) => el('p', '', line).appendTo($text));
+        [].concat(lines).forEach((line) => el('p', 'mb-0', line).appendTo($text));
 
         if (undo) {
-            button(t('action.undo')).on('click', undo).appendTo($notice);
+            button(t('action.undo'), 'btn btn-sm btn-outline-secondary text-nowrap', 'arrow-counterclockwise').on('click', undo).appendTo($notice);
         }
 
-        button(t('action.close')).on('click', () => $notice.prop('hidden', true)).appendTo($notice);
+        button(t('action.close'), 'btn btn-sm btn-outline-secondary text-nowrap', 'x-lg').on('click', () => $notice.prop('hidden', true)).appendTo($notice);
     }
 
     function reportFailure(error) {
@@ -390,8 +427,8 @@
         $('#base').prop('disabled', index < 1);
         $('#export-markers')
             .prop('hidden', !hasData)
-            .text(t('action.exportMarkers') + (unsaved ? ' (' + number(unsaved) + ')' : ''))
             .attr('title', unsaved ? t('header.unsaved', { count: unsaved }) : t('header.saved'));
+        $('#export-label').text(t('action.exportMarkers') + (unsaved ? ' (' + number(unsaved) + ')' : ''));
     }
 
     function renderNav() {
@@ -402,7 +439,7 @@
         }
 
         const addItem = ($list, view, title, count) => {
-            const $button = button('', '').append(el('span', '', title));
+            const $button = button(title, 'nav-link' + (state.view === view ? ' active' : ''), ICONS[view]);
 
             if (count !== undefined) {
                 $button.append(el('span', 'count', number(count)));
@@ -412,14 +449,14 @@
                 $button.attr('aria-current', 'page');
             }
 
-            $button.on('click', () => go(view)).appendTo(el('li').appendTo($list));
+            $button.on('click', () => go(view)).appendTo(el('li', 'nav-item').appendTo($list));
         };
         const addGroup = (title) => {
             if (title) {
-                el('h2', '', title).appendTo($nav);
+                el('h2', 'h6 text-body-secondary mt-3 mb-1 px-3', title).appendTo($nav);
             }
 
-            return el('ul').appendTo($nav);
+            return el('ul', 'nav nav-pills flex-column').appendTo($nav);
         };
 
         addItem(addGroup(''), 'overview', t('overview.title'));
@@ -441,25 +478,25 @@
     }
 
     function heading(title, help) {
-        const $head = el('div', 'page-head').append(el('h2', '', title));
+        const $head = el('div', 'mb-3').append(el('h2', 'h3 mb-1 text-break', title));
 
         if (help) {
-            $head.append(el('p', 'help', help));
+            $head.append(el('p', 'help text-body-secondary mb-0', help));
         }
 
         return $head;
     }
 
     function renderWelcome($main) {
-        const $steps = el('ol', 'steps');
+        const $steps = el('ol', 'mb-4');
 
-        ['welcome.step1', 'welcome.step2', 'welcome.step3', 'welcome.step4'].forEach((key) => el('li', '', t(key)).appendTo($steps));
+        ['welcome.step1', 'welcome.step2', 'welcome.step3', 'welcome.step4'].forEach((key) => el('li', 'mb-2', t(key)).appendTo($steps));
 
-        $main.append(el('section', 'welcome').append(
-            el('h2', '', t('welcome.title')),
+        $main.append(el('section', 'welcome mx-auto my-4').append(
+            el('h2', 'h3 mb-3', t('welcome.title')),
             $steps,
-            button(t('action.loadFolder'), 'primary').on('click', () => $('#folder-input').trigger('click')),
-            el('p', 'help', t('welcome.privacy'))
+            button(t('action.loadFolder'), 'btn btn-primary', 'folder2-open').on('click', () => $('#folder-input').trigger('click')),
+            el('p', 'text-body-secondary mt-3', t('welcome.privacy'))
         ));
     }
 
@@ -470,16 +507,18 @@
         const mutuals = data.lists.mutuals.length;
         const followers = data.current.lists.followers.size;
         const following = data.current.lists.following.size;
-        const $cards = el('dl', 'totals');
+        const $cards = el('div', 'totals row row-cols-1 row-cols-sm-3 g-3 mb-4');
         const addTotal = (title, value, before) => {
-            const $value = el('dd', '', number(value));
+            const $value = el('p', 'fs-2 fw-semibold lh-sm mb-0', number(value));
 
             if (before !== null) {
                 const delta = value - before;
-                $value.append(el('span', 'delta', delta === 0 ? t('overview.unchanged') : (delta > 0 ? '+' : '−') + number(Math.abs(delta))));
+                $value.append(el('span', 'fs-6 fw-normal text-body-secondary ms-2', delta === 0 ? t('overview.unchanged') : (delta > 0 ? '+' : '−') + number(Math.abs(delta))));
             }
 
-            el('div').append(el('dt', '', title), $value).appendTo($cards);
+            el('div', 'col').append(
+                el('div', 'card card-body h-100').append(el('p', 'text-body-secondary mb-0', title), $value)
+            ).appendTo($cards);
         };
 
         addTotal(t('overview.followers'), followers, base ? base.lists.followers.size : null);
@@ -490,18 +529,18 @@
             ? t('overview.compared', { date: dayLabel(data.current), base: dayLabel(base) })
             : t('overview.single', { date: dayLabel(data.current) })), $cards);
 
-        const $alerts = el('ul', 'alerts');
+        const $alerts = el('div', 'list-group');
         const addAlert = (text, view, tone, filter) => {
-            const $button = button(text, tone).on('click', () => {
+            const className = 'list-group-item list-group-item-action' + (tone === 'warn' ? ' list-group-item-warning' : '');
+
+            button(text, className, tone === 'warn' ? 'exclamation-triangle' : ICONS[view]).on('click', () => {
                 go(view);
 
                 if (filter) {
                     state.filter = filter;
                     render();
                 }
-            });
-
-            el('li').append($button).appendTo($alerts);
+            }).appendTo($alerts);
         };
 
         if (base) {
@@ -542,18 +581,18 @@
         }
 
         if ($alerts.children().length) {
-            $main.append(el('h3', '', t('overview.alerts')), $alerts);
+            $main.append(el('h3', 'h5', t('overview.alerts')), $alerts);
         }
     }
 
     function noteEditor(username, note) {
-        const $input = el('input').attr({
+        const $input = el('input', 'form-control form-control-sm').attr({
             type: 'text',
             maxlength: App.markers.MAX_NOTE,
             'aria-label': t('note.label', { username: username })
         }).val(note);
 
-        return el('form', 'note-form').append($input, el('button', '', t('action.save')).attr('type', 'submit'))
+        return el('form', 'note-form d-flex gap-2 w-100').append($input, el('button', 'btn btn-sm btn-primary', t('action.save')).attr('type', 'submit'))
             .on('submit', (event) => {
                 event.preventDefault();
                 state.openNote = null;
@@ -563,15 +602,15 @@
 
     function renderRow(row) {
         const marker = App.markers.get(state.account, row.username) || { status: '', note: '' };
-        const $info = el('div', 'who');
-        const $meta = el('p', 'meta');
-        const $actions = el('div', 'marks').attr({ role: 'group', 'aria-label': t('markers.of', { username: row.username }) });
+        const $info = el('div', 'who flex-grow-1');
+        const $meta = el('p', 'd-flex flex-wrap align-items-center gap-2 small text-body-secondary mb-0');
+        const $actions = el('div', 'marks d-flex flex-wrap gap-1').attr({ role: 'group', 'aria-label': t('markers.of', { username: row.username }) });
 
         if (row.username.startsWith(App.analysis.DELETED_PREFIX)) {
-            $info.append(el('span', 'username', '@' + row.username));
+            $info.append(el('span', 'username fw-semibold text-break', '@' + row.username));
             $meta.append(badge(t('badge.deleted'), 'muted'));
         } else {
-            $info.append(el('a', 'username', '@' + row.username).attr({
+            $info.append(el('a', 'username fw-semibold text-break link-body-emphasis link-underline-opacity-0 link-underline-opacity-100-hover', '@' + row.username).attr({
                 href: 'https://www.instagram.com/' + encodeURIComponent(row.username) + '/',
                 target: '_blank',
                 rel: 'noopener noreferrer'
@@ -598,26 +637,26 @@
         $info.append($meta);
 
         if (marker.note && state.openNote !== row.username) {
-            $info.append(el('p', 'note', marker.note));
+            $info.append(el('p', 'note small text-break mb-0', marker.note));
         }
 
         STATUSES.forEach((status) => {
             const active = marker.status === status;
             const params = { username: row.username, marker: t('status.' + status) };
 
-            button(params.marker, 'mark').attr('aria-pressed', String(active)).on('click', () => {
+            button(params.marker, 'btn btn-sm ' + (active ? 'btn-primary' : 'btn-outline-secondary'), ICONS[status]).attr('aria-pressed', String(active)).on('click', () => {
                 setMarker(row.username, { status: active ? '' : status },
                     t(active ? 'notice.unmarked' : 'notice.marked', params)).catch(reportFailure);
             }).appendTo($actions);
         });
 
-        button(t('action.note'), 'mark').attr('aria-expanded', String(state.openNote === row.username)).on('click', () => {
+        button(t('action.note'), '', 'chat-left-text').attr('aria-expanded', String(state.openNote === row.username)).on('click', () => {
             state.openNote = state.openNote === row.username ? null : row.username;
             render();
             $('.note-form input').trigger('focus');
         }).appendTo($actions);
 
-        const $row = el('li', 'row').append($info, $actions);
+        const $row = el('li', ROW_CLASS).append($info, $actions);
 
         return state.openNote === row.username ? $row.append(noteEditor(row.username, marker.note)) : $row;
     }
@@ -628,19 +667,19 @@
         const rows = sortRows(allRows.filter((row) => isOldEnough(row) && matchesFilter(row.username, state.filter)
             && row.username.toLowerCase().includes(search)));
 
-        $container.empty().append(el('p', 'result-count', t('list.count', { count: rows.length })));
+        $container.empty().append(el('p', 'result-count small text-body-secondary mb-2', t('list.count', { count: rows.length })));
 
         if (!rows.length) {
-            $container.append(el('p', 'empty', t(allRows.length ? 'list.noMatch' : 'list.empty')));
+            $container.append(el('p', 'border rounded text-center text-body-secondary p-4', t(allRows.length ? 'list.noMatch' : 'list.empty')));
 
             return;
         }
 
-        const $list = el('ul', 'rows').appendTo($container);
+        const $list = el('ul', 'list-group').appendTo($container);
         rows.slice(0, state.limit).forEach((row) => $list.append(renderRow(row)));
 
         if (rows.length > state.limit) {
-            button(t('list.more', { count: Math.min(PAGE_SIZE, rows.length - state.limit) }), 'more').on('click', () => {
+            button(t('list.more', { count: Math.min(PAGE_SIZE, rows.length - state.limit) }), 'more btn btn-outline-primary d-block mx-auto mt-3').on('click', () => {
                 state.limit += PAGE_SIZE;
                 renderRows($container, allRows);
             }).appendTo($container);
@@ -653,14 +692,14 @@
             state.limit = PAGE_SIZE;
             renderRows($rows, rows);
         };
-        const $search = el('input').attr({ type: 'search', placeholder: t('list.search'), 'aria-label': t('list.search') })
+        const $search = el('input', 'form-control w-auto flex-grow-1').attr({ type: 'search', placeholder: t('list.search'), 'aria-label': t('list.search') })
             .val(state.search).on('input', function () {
                 state.search = this.value;
                 refresh();
             });
-        const $sort = el('select').attr('aria-label', t('list.sort'));
-        const $tools = el('div', 'tools').append($search, $sort);
-        const $filters = el('div', 'filters').attr({ role: 'group', 'aria-label': t('list.filter') });
+        const $sort = el('select', 'form-select select-auto').attr('aria-label', t('list.sort'));
+        const $tools = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3').append($search, $sort);
+        const $filters = el('div', 'd-flex flex-wrap gap-1 mb-3').attr({ role: 'group', 'aria-label': t('list.filter') });
 
         ['newest', 'oldest', 'name']
             .forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
@@ -670,13 +709,13 @@
         });
 
         if (state.view === 'notFollowingBack') {
-            const $days = el('input').attr({ type: 'number', min: 0, max: 3650 }).val(state.minDays).on('input', function () {
+            const $days = el('input', 'days form-control').attr({ type: 'number', min: 0, max: 3650 }).val(state.minDays).on('input', function () {
                 state.minDays = Math.max(0, Number(this.value) || 0);
                 App.storage.putAll('settings', [{ name: 'minDays', value: state.minDays }]).catch(reportFailure);
                 refresh();
             });
 
-            $tools.append(el('label', 'days').append(document.createTextNode(t('list.minDays') + ' '), $days));
+            $tools.append(el('label', 'd-flex align-items-center gap-2 text-body-secondary').append(document.createTextNode(t('list.minDays')), $days));
         }
 
         ['all', 'todo', ...STATUSES].forEach((filter) => {
@@ -686,7 +725,11 @@
 
             const count = rows.filter((row) => isOldEnough(row) && matchesFilter(row.username, filter)).length;
 
-            button(t('status.' + filter) + ' ' + number(count), 'chip').attr('aria-pressed', String(state.filter === filter)).on('click', () => {
+            button(
+                t('status.' + filter) + ' ' + number(count),
+                'btn btn-sm ' + (state.filter === filter ? 'btn-secondary' : 'btn-outline-secondary'),
+                ICONS[filter]
+            ).attr('aria-pressed', String(state.filter === filter)).on('click', () => {
                 state.filter = filter;
                 state.limit = PAGE_SIZE;
                 render();
@@ -707,7 +750,7 @@
     }
 
     function renderRenames($main) {
-        const $list = el('ul', 'rows');
+        const $list = el('ul', 'list-group');
         const decide = (item, decision, message) => () => {
             App.markers.decideRename(state.account, item, decision).then(() => {
                 compute();
@@ -719,24 +762,24 @@
         state.data.renames.forEach((item) => {
             const decision = App.markers.decision(state.account, item);
             const isDeleted = item.to.startsWith(App.analysis.DELETED_PREFIX);
-            const $actions = el('div', 'marks');
+            const $actions = el('div', 'd-flex flex-wrap align-items-center gap-2');
 
             if (decision) {
                 $actions.append(
                     badge(t('renames.' + decision), decision === 'confirmed' ? 'ok' : 'muted'),
-                    button(t('renames.reset')).on('click', decide(item, '', t('renames.resetDone')))
+                    button(t('renames.reset'), '', 'arrow-counterclockwise').on('click', decide(item, '', t('renames.resetDone')))
                 );
             } else {
                 $actions.append(
-                    button(t('renames.confirm')).on('click', decide(item, 'confirmed', t('renames.confirmDone'))),
-                    button(t('renames.reject')).on('click', decide(item, 'rejected', t('renames.rejectDone')))
+                    button(t('renames.confirm'), 'btn btn-sm btn-primary', 'check-lg').on('click', decide(item, 'confirmed', t('renames.confirmDone'))),
+                    button(t('renames.reject'), '', 'x-lg').on('click', decide(item, 'rejected', t('renames.rejectDone')))
                 );
             }
 
-            $list.append(el('li', 'row').append(
-                el('div', 'who').append(
-                    el('p', 'username', '@' + item.from + ' → @' + item.to),
-                    el('p', 'meta').append(
+            $list.append(el('li', ROW_CLASS).append(
+                el('div', 'flex-grow-1').append(
+                    el('p', 'fw-semibold text-break mb-0', '@' + item.from + ' → @' + item.to),
+                    el('p', 'd-flex flex-wrap align-items-center gap-2 small text-body-secondary mb-0').append(
                         el('span', '', t('renames.seen', { date: dayLabel(item.snapshot) })),
                         isDeleted ? badge(t('badge.deleted'), 'muted') : null
                     )
@@ -747,7 +790,7 @@
 
         $main.append(
             heading(t('renames.title'), t('renames.help')),
-            state.data.renames.length ? $list : el('p', 'empty', t('renames.empty'))
+            state.data.renames.length ? $list : el('p', 'border rounded text-center text-body-secondary p-4', t('renames.empty'))
         );
     }
 
@@ -760,17 +803,17 @@
         accountSnapshots().reverse().forEach((item) => {
             el('tr').append(
                 el('td', '', dayLabel(item)),
-                el('td', 'num', number(item.lists.followers.size)),
-                el('td', 'num', number(item.lists.following.size)),
-                el('td', 'file', item.fileName),
-                el('td').append(button(t('action.remove')).attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
+                el('td', '', number(item.lists.followers.size)),
+                el('td', '', number(item.lists.following.size)),
+                el('td', 'small text-body-secondary text-break', item.fileName),
+                el('td').append(button(t('action.remove'), 'btn btn-sm btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
                     .on('click', () => removeSnapshot(item).catch(reportFailure)))
             ).appendTo($body);
         });
 
         $main.append(
             heading(t('snapshots.title'), t('snapshots.help')),
-            el('div', 'table-wrap').append(el('table').append(el('thead').append($head), $body))
+            el('div', 'table-responsive').append(el('table', 'table table-hover align-middle').append(el('thead').append($head), $body))
         );
     }
 
@@ -799,7 +842,7 @@
         renderNav();
 
         if (!state.persistent) {
-            $main.append(el('p', 'banner', t('notice.notPersistent')));
+            $main.append(el('p', 'alert alert-warning', t('notice.notPersistent')));
         }
 
         if (!state.data) {
