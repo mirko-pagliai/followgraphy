@@ -1,7 +1,7 @@
 'use strict';
 
 // The app uses classic scripts that attach to globalThis.App: load them in order.
-globalThis.JSZip = require('../lib/jszip.min.js');
+globalThis.JSZip = require('../lib/jszip/jszip.min.js');
 ['config', 'i18n', 'lang/en', 'lang/it', 'parser', 'analysis', 'storage', 'markers']
     .forEach((name) => require('../js/' + name + '.js'));
 

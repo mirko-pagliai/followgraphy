@@ -1,10 +1,10 @@
-# Followgraphy
+# FollowGraphy
 
 *[Leggi in italiano](README.it.md)*
 
 See how your Instagram followers change over time, using the zip files you get from Instagram's "Export your information".
 
-Followgraphy is a page that runs in your browser. It needs no web server, no installation and no Instagram password, and it is not allowed to connect to the internet: your data stays on your computer.
+FollowGraphy is a page that runs in your browser. It needs no web server, no installation and no Instagram password, and it is not allowed to connect to the internet: your data stays on your computer.
 
 ![Overview with invented data](docs/screenshot-en.png)
 
@@ -67,4 +67,4 @@ To add a language, copy `js/lang/en.js`, translate the messages and add the new 
 
 [MIT](LICENSE). The `lib` folder contains jQuery 4.1.0 (slim) and JSZip 3.10.1, each with its own license.
 
-Followgraphy is not affiliated with Instagram or Meta.
+FollowGraphy is not affiliated with Instagram or Meta.
