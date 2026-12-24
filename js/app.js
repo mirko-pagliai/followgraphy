@@ -62,7 +62,16 @@
         whitelist: 'shield-check',
         unfollow: 'box-arrow-right',
         later: 'clock',
-        deactivated: 'slash-circle'
+        deactivated: 'slash-circle',
+        all: 'collection',
+        todo: 'bookmark-dash',
+        followers: 'people',
+        following: 'eye'
+    };
+    // Only for the most common outcomes of the check on "to unfollow" markers.
+    const CHECK_ICONS = {
+        waiting: 'hourglass-split',
+        unfollowed: 'check-circle'
     };
     // Icons of the history of an account, by event.
     const EVENT_ICONS = {
@@ -139,8 +148,10 @@
         return 'btn marker btn-outline-' + (COLORS[name] || 'secondary') + (active ? '' : ' btn-plain');
     }
 
-    function badge(text, tone) {
-        return el('span', 'badge fw-normal ' + TONES[tone], text);
+    function badge(text, tone, iconName) {
+        const $badge = el('span', 'badge fw-normal ' + TONES[tone], text);
+
+        return iconName ? $badge.prepend(icon(iconName), ' ') : $badge;
     }
 
     // --- Data -------------------------------------------------------------
@@ -585,8 +596,9 @@
         addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
     }
 
-    function heading(title, help) {
-        const $head = el('div', 'mb-3').append(el('h2', 'h3 mb-1 text-break', title));
+    /** Title of a page, with the same icon it has in the menu. */
+    function heading(view, title, help) {
+        const $head = el('div', 'mb-3').append(el('h2', 'h3 mb-1 text-break', title).prepend(icon(ICONS[view]), ' '));
 
         if (help) {
             $head.append(el('p', 'help text-body-secondary mb-0', help));
@@ -616,7 +628,7 @@
         const followers = data.current.lists.followers.size;
         const following = data.current.lists.following.size;
         const $cards = el('div', 'totals row row-cols-1 row-cols-sm-3 g-3 mb-4');
-        const addTotal = (title, value, before) => {
+        const addTotal = (iconName, title, value, before) => {
             const $value = el('p', 'fs-2 fw-semibold lh-sm mb-0', number(value));
 
             if (before !== null) {
@@ -625,15 +637,15 @@
             }
 
             el('div', 'col').append(
-                el('div', 'card card-body h-100').append(el('p', 'text-body-secondary mb-0', title), $value)
+                el('div', 'card card-body h-100').append(el('p', 'text-body-secondary mb-0', title).prepend(icon(iconName), ' '), $value)
             ).appendTo($cards);
         };
 
-        addTotal(t('overview.followers'), followers, base ? base.lists.followers.size : null);
-        addTotal(t('overview.following'), following, base ? base.lists.following.size : null);
-        addTotal(t('mutuals.title'), mutuals, base ? mutualCount(base) : null);
+        addTotal(ICONS.followers, t('overview.followers'), followers, base ? base.lists.followers.size : null);
+        addTotal(ICONS.following, t('overview.following'), following, base ? base.lists.following.size : null);
+        addTotal(ICONS.mutuals, t('mutuals.title'), mutuals, base ? mutualCount(base) : null);
 
-        $main.append(heading('@' + state.account, base
+        $main.append(heading('overview', '@' + state.account, base
             ? t('overview.compared', { date: dayLabel(data.current), base: dayLabel(base) })
             : t('overview.single', { date: dayLabel(data.current) })), $cards);
 
@@ -734,7 +746,7 @@
 
         const check = checkOf(username, marker);
 
-        return badge(t('check.' + check), CHECK_TONES[check]);
+        return badge(t('check.' + check), CHECK_TONES[check], CHECK_ICONS[check]);
     }
 
     function noteEditor(username, note) {
@@ -744,7 +756,7 @@
             'aria-label': t('note.label', { username: username })
         }).val(note);
 
-        return el('form', 'note-form d-flex gap-2 w-100').append($input, el('button', 'btn btn-primary', t('action.save')).attr('type', 'submit'))
+        return el('form', 'note-form d-flex gap-2 w-100').append($input, button(t('action.save'), 'btn btn-primary text-nowrap', 'floppy').attr('type', 'submit'))
             .on('submit', (event) => {
                 event.preventDefault();
                 state.openNote = null;
@@ -759,7 +771,7 @@
         const $actions = el('div', 'marks d-flex flex-wrap gap-1').attr({ role: 'group', 'aria-label': t('markers.of', { username: row.username }) });
 
         const $name = el('p', 'd-flex align-items-center gap-2 mb-0').append(
-            el('button', 'username btn btn-link border-0 p-0 fw-semibold text-start text-break link-body-emphasis link-underline-opacity-0 link-underline-opacity-100-hover', '@' + row.username)
+            el('button', 'username btn btn-link border-0 p-0 fw-semibold text-start text-break link-body-emphasis text-decoration-none', '@' + row.username)
                 .attr({ type: 'button', title: t('history.open'), 'aria-haspopup': 'dialog' })
                 .on('click', () => showHistory(row.username))
         ).appendTo($info);
@@ -947,13 +959,16 @@
             state.limit = PAGE_SIZE;
             renderRows($rows, rows);
         };
-        const $search = el('input', 'form-control w-auto flex-grow-1').attr({ type: 'search', placeholder: t('list.search'), 'aria-label': t('list.search') })
+        const $search = el('input', 'form-control').attr({ type: 'search', placeholder: t('list.search'), 'aria-label': t('list.search') })
             .val(state.search).on('input', function () {
                 state.search = this.value;
                 refresh();
             });
         const $sort = el('select', 'form-select select-auto').attr('aria-label', t('list.sort'));
-        const $tools = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3').append($search, $sort);
+        const $tools = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3').append(
+            el('div', 'search position-relative flex-grow-1').append(icon('search'), $search),
+            $sort
+        );
         const $filters = el('div', 'd-flex flex-wrap gap-1 mb-3').attr({ role: 'group', 'aria-label': t('list.filter') });
 
         ['newest', 'oldest', 'name']
@@ -991,7 +1006,7 @@
             }).appendTo($filters);
         });
 
-        $main.append(heading(t(state.view + '.title'), t(state.view + '.help')), $tools, $filters, $rows);
+        $main.append(heading(state.view, t(state.view + '.title'), t(state.view + '.help')), $tools, $filters, $rows);
         renderRows($rows, rows);
     }
 
@@ -1058,7 +1073,7 @@
         });
 
         $main.append(
-            heading(t('renames.title'), t('renames.help')),
+            heading('renames', t('renames.title'), t('renames.help')),
             state.data.renames.length ? $list : el('p', 'border rounded text-center text-body-secondary p-4', t('renames.empty'))
         );
     }
@@ -1082,7 +1097,7 @@
         });
 
         $main.append(
-            heading(t('snapshots.title'), t('snapshots.help')),
+            heading('snapshots', t('snapshots.title'), t('snapshots.help')),
             el('div', 'table-responsive').append(el('table', 'table table-hover align-middle').append(el('thead').append($head), $body))
         );
     }

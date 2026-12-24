@@ -119,6 +119,20 @@ main:focus {
     overflow: auto;
 }
 
+/* The icon is inside the field, and lets the clicks through. */
+.search .bi {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    color: var(--bs-secondary-color);
+    pointer-events: none;
+}
+
+.search .form-control {
+    padding-left: 2.25rem;
+}
+
 /* Same width in every row, so that all the buttons wrap at the same point. */
 .who {
     flex: 1 1 13rem;

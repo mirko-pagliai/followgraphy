@@ -25,9 +25,14 @@ test('the VERSION file matches the version in the app', () => {
 test('every icon used by the interface exists', () => {
     const css = read('lib/bootstrap-icons/bootstrap-icons.min.css');
     const app = read('js/app.js');
-    const map = app.slice(app.indexOf('const ICONS = {'), app.indexOf('};', app.indexOf('const ICONS = {')));
+    const mapOf = (name) => {
+        const start = app.indexOf('const ' + name + ' = {');
+
+        return app.slice(start, app.indexOf('};', start));
+    };
     const icons = [
-        ...[...map.matchAll(/: '([a-z0-9-]+)'/g)].map((match) => match[1]),
+        ...[...(mapOf('ICONS') + mapOf('CHECK_ICONS')).matchAll(/: '([a-z0-9-]+)'/g)].map((match) => match[1]),
+        ...[...app.matchAll(/icon\('([a-z0-9-]+)'\)/g)].map((match) => match[1]),
         ...[...app.matchAll(/icon\(isDark \? '([a-z0-9-]+)' : '([a-z0-9-]+)'\)/g)].flatMap((match) => match.slice(1)),
         ...[...read('index.html').matchAll(/bi bi-([a-z0-9-]+)/g)].map((match) => match[1])
     ];

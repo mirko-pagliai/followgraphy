@@ -27,7 +27,8 @@
                 <button type="button" class="btn btn-primary flex-fill" id="load-folder"><i class="bi bi-folder2-open" aria-hidden="true"></i> <span data-i18n="action.loadFolder">Load folder</span></button>
                 <button type="button" class="btn btn-outline-secondary flex-fill" id="load-files"><i class="bi bi-file-earmark-plus" aria-hidden="true"></i> <span data-i18n="action.addFiles">Add files</span></button>
             </div>
-            <div class="d-flex gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <label class="d-none d-sm-block" for="language"><i class="bi bi-translate" aria-hidden="true"></i></label>
                 <select class="form-select select-auto" id="language" data-i18n-label="header.language" aria-label="Language"></select>
                 <button type="button" class="btn btn-outline-secondary" id="theme" aria-label="Switch theme"></button>
             </div>
@@ -48,11 +49,11 @@
                     <select class="form-select" id="account"></select>
                 </div>
                 <div>
-                    <label class="form-label mb-1" for="current" data-i18n="header.snapshot">Snapshot</label>
+                    <label class="form-label mb-1" for="current"><i class="bi bi-camera" aria-hidden="true"></i> <span data-i18n="header.snapshot">Snapshot</span></label>
                     <select class="form-select" id="current"></select>
                 </div>
                 <div>
-                    <label class="form-label mb-1" for="base" data-i18n="header.base">Compare with</label>
+                    <label class="form-label mb-1" for="base"><i class="bi bi-clock-history" aria-hidden="true"></i> <span data-i18n="header.base">Compare with</span></label>
                     <select class="form-select" id="base"></select>
                 </div>
             </div>
@@ -63,9 +64,9 @@
 
     <footer class="bg-body-tertiary border-top py-3">
         <div class="container-xxl d-flex flex-wrap justify-content-between column-gap-4 row-gap-1 text-body-secondary">
-            <span>&copy; 2026 <a class="link-body-emphasis" href="https://www.instagram.com/quasiafuoco" target="_blank" rel="noopener noreferrer">Mirko Pagliai</a> &middot; <span data-i18n="footer.license">MIT license</span></span>
+            <span>&copy; 2026 <a class="link-body-emphasis text-decoration-none" href="https://www.instagram.com/quasiafuoco" target="_blank" rel="noopener noreferrer">Mirko Pagliai</a> &middot; <span data-i18n="footer.license">MIT license</span></span>
             <span data-i18n="footer.disclaimer">Not affiliated with Instagram or Meta</span>
-            <span><span id="app-version"></span> &middot; <a class="link-body-emphasis" href="https://github.com/mirko-pagliai/followgraphy" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Source code on GitHub</a></span>
+            <span><span id="app-version"></span> &middot; <a class="link-body-emphasis text-decoration-none" href="https://github.com/mirko-pagliai/followgraphy" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a></span>
         </div>
     </footer>
 
