@@ -110,6 +110,8 @@
         language: AUTO,
         persistent: true,
         openNote: null,
+        // Usernames ticked in the open list.
+        selected: new Set(),
         data: null
     };
 
@@ -298,6 +300,7 @@
         state.search = '';
         state.limit = PAGE_SIZE;
         state.openNote = null;
+        state.selected.clear();
     }
 
     /** Opens a view and adds it to the browser history. */
@@ -325,6 +328,45 @@
                 compute();
                 render();
                 notify(t('notice.undone', { username: username }));
+            }).catch(reportFailure);
+        });
+    }
+
+    /**
+     * Gives a marker to all the selected accounts, or removes it when `status` is empty.
+     * Undo puts back what each of them had, and the selection too.
+     */
+    async function markSelected(status) {
+        const account = state.account;
+        const view = state.view;
+        const usernames = [...state.selected];
+        const previous = await App.markers.setStatus(account, usernames, status, latest().time);
+        const replaced = previous.filter((item) => item.status).length;
+        const same = usernames.length - previous.length;
+        const lines = [t(status ? 'bulk.marked' : 'bulk.unmarked', { count: previous.length, marker: status && t('status.' + status) })];
+
+        if (status && replaced) {
+            lines.push(t('bulk.replaced', { count: replaced }));
+        }
+
+        if (status && same) {
+            lines.push(t('bulk.same', { count: same }));
+        }
+
+        state.selected.clear();
+        compute();
+        render();
+        // The pressed button is gone with the selection.
+        document.getElementById('main').focus({ preventScroll: true });
+        notify(lines, () => {
+            App.markers.restoreAll(previous).then(() => {
+                if (state.account === account && state.view === view && !state.selected.size) {
+                    state.selected = new Set(usernames);
+                }
+
+                compute();
+                render();
+                notify(t('bulk.undone', { count: previous.length }));
             }).catch(reportFailure);
         });
     }
@@ -457,7 +499,7 @@
             state.account = newest.account;
             state.currentId = null;
             state.baseId = null;
-            state.view = 'overview';
+            setView('overview');
         }
 
         compute();
@@ -820,7 +862,14 @@
             $('.note-form input').trigger('focus');
         }).appendTo($actions);
 
-        const $row = el('li', ROW_CLASS).append($info, $actions);
+        const $select = el('input', 'form-check-input m-0').attr({ type: 'checkbox', 'aria-label': t('bulk.select', { username: row.username }) })
+            .prop('checked', state.selected.has(row.username))
+            .on('change', function () {
+                state.selected[this.checked ? 'add' : 'delete'](row.username);
+                $('#main').trigger('selection');
+            });
+        // The label makes the area to press larger than the box.
+        const $row = el('li', ROW_CLASS).append(el('label', 'd-flex p-1').append($select), $info, $actions);
 
         return state.openNote === row.username ? $row.append(noteEditor(row.username, marker.note)) : $row;
     }
@@ -933,6 +982,65 @@
         return row.username.toLowerCase().includes(state.search.trim().replace(/^@/, '').toLowerCase());
     }
 
+    /** Selects or deselects all the given rows, also those not shown yet. */
+    function selectAll(rows) {
+        const hidden = Math.max(0, rows.length - state.limit);
+        const $input = el('input', 'form-check-input').attr({ type: 'checkbox', id: 'select-all' })
+            .data('usernames', rows.map((row) => row.username)).on('change', function () {
+                rows.forEach((row) => state.selected[this.checked ? 'add' : 'delete'](row.username));
+                $('.account .form-check-input').prop('checked', this.checked);
+                $('#main').trigger('selection');
+            });
+
+        return el('div', 'form-check mb-2').append(
+            $input,
+            el('label', 'form-check-label', t('bulk.selectAll', { shown: rows.length })).attr('for', 'select-all'),
+            hidden ? el('span', 'text-body-secondary', ' ' + t('bulk.notShown', { count: hidden })) : null
+        );
+    }
+
+    /** What to do with the selected accounts. It stays in sight while scrolling. */
+    function selectionBar() {
+        const $count = el('p', 'fw-semibold mb-0 me-auto').attr('role', 'status');
+        const $marks = el('div', 'd-flex flex-wrap gap-1').attr({ role: 'group', 'aria-label': t('bulk.actions') });
+        const $bar = el('div', 'selection sticky-bottom d-flex flex-wrap align-items-center gap-2 bg-body border rounded shadow p-3 mt-3').append($count, $marks);
+        const apply = (status) => () => markSelected(status).catch(reportFailure);
+
+        const refresh = () => {
+            const statuses = [...state.selected].map((username) => (App.markers.get(state.account, username) || { status: '' }).status);
+            const shown = $('.account .form-check-input:checked').length;
+            const outside = statuses.length - shown;
+            const $selectAll = $('#select-all');
+            const matching = $selectAll.length ? $selectAll.data('usernames') : [];
+            const ticked = matching.filter((username) => state.selected.has(username)).length;
+
+            $selectAll.prop({ checked: ticked > 0 && ticked === matching.length, indeterminate: ticked > 0 && ticked < matching.length });
+            $bar.prop('hidden', !statuses.length);
+            $count.text(t('bulk.selected', { count: statuses.length }) + (outside ? ' ' + t('bulk.outside', { count: outside }) : ''));
+            $marks.empty();
+
+            // As in the rows: the marker they all have is outlined and, pressed again, is removed.
+            STATUSES.forEach((status) => {
+                const active = statuses.length > 0 && statuses.every((item) => item === status);
+
+                button(t('status.' + status), toggleClass(status, active), ICONS[status])
+                    .attr('aria-pressed', String(active)).on('click', apply(active ? '' : status)).appendTo($marks);
+            });
+            button(t('bulk.unmark'), 'btn marker btn-outline-secondary btn-plain', 'bookmark-x')
+                .prop('disabled', !statuses.some(Boolean)).on('click', apply('')).appendTo($marks);
+            button(t('bulk.deselect'), 'btn marker btn-outline-secondary btn-plain', 'x-lg').on('click', () => {
+                state.selected.clear();
+                $('.account .form-check-input').prop('checked', false);
+                refresh();
+                $('#select-all').trigger('focus');
+            }).appendTo($marks);
+        };
+
+        $('#main').off('selection').on('selection', refresh);
+
+        return $bar;
+    }
+
     /**
      * Fills only the rows, so that typing in the fields above keeps the focus.
      * `showRecent` removes the limit on the days, which hides accounts without a visible filter.
@@ -953,13 +1061,20 @@
             );
         }
 
+        // The search keeps the selection, to pick accounts one search after the other. The filters do not.
+        const selectable = new Set(allRows.filter((row) => isOldEnough(row) && matchesFilter(row.username, state.filter)).map((row) => row.username));
+
+        state.selected = new Set([...state.selected].filter((username) => selectable.has(username)));
         $container.empty().append($count);
 
         if (!rows.length) {
+            $('#main').trigger('selection');
             $container.append(el('p', 'border rounded text-center text-body-secondary p-4', t(allRows.length ? 'list.noMatch' : 'list.empty')));
 
             return;
         }
+
+        $container.append(selectAll(rows));
 
         const $list = el('ul', 'list-group').appendTo($container);
         rows.slice(0, state.limit).forEach((row) => $list.append(renderRow(row)));
@@ -970,6 +1085,8 @@
                 renderRows($container, allRows, showRecent);
             }).appendTo($container);
         }
+
+        $('#main').trigger('selection');
     }
 
     /** One button for each marker, with the accounts it would show: the other fields count too. */
@@ -1037,7 +1154,7 @@
             $tools.append(el('label', 'd-flex align-items-center gap-2 text-body-secondary').append(document.createTextNode(t('list.minDays')), $days));
         }
 
-        $main.append(heading(state.view, t(state.view + '.title'), t(state.view + '.help')), $tools, $filters, $rows);
+        $main.append(heading(state.view, t(state.view + '.title'), t(state.view + '.help')), $tools, $filters, $rows, selectionBar());
         refresh();
     }
 
@@ -1202,7 +1319,7 @@
     // --- Startup ----------------------------------------------------------
 
     function select(changes) {
-        Object.assign(state, changes, { limit: PAGE_SIZE, openNote: null });
+        Object.assign(state, changes, { limit: PAGE_SIZE, openNote: null, selected: new Set() });
         compute();
         render();
     }

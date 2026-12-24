@@ -51,8 +51,8 @@
         await App.storage.putAll('markers', records);
     }
 
-    /** Applies `changes` (status and/or note). `snapshotTime` is the latest snapshot. */
-    function update(account, username, changes, snapshotTime) {
+    /** The record of an account once `changes` are applied, not saved yet. */
+    function changed(account, username, changes, snapshotTime) {
         const known = get(account, username) || { status: '', note: '', markedAt: 0, snapshotTime: 0 };
         const now = Date.now();
         const record = Object.assign({}, known, changes, { account: account, username: username, updatedAt: now });
@@ -62,7 +62,28 @@
             record.snapshotTime = snapshotTime;
         }
 
-        return save([record]);
+        return record;
+    }
+
+    /** Applies `changes` (status and/or note). `snapshotTime` is the latest snapshot. */
+    function update(account, username, changes, snapshotTime) {
+        return save([changed(account, username, changes, snapshotTime)]);
+    }
+
+    /**
+     * Gives the same status to many accounts, or removes it when empty. Notes are kept.
+     * Accounts that already have that status are not touched. Returns the previous
+     * records of the others, to be given to `restoreAll` if the user changes their mind.
+     */
+    async function setStatus(account, usernames, status, snapshotTime) {
+        const empty = { status: '', note: '', markedAt: 0, snapshotTime: 0 };
+        const previous = usernames
+            .map((username) => get(account, username) || Object.assign({ account: account, username: username }, empty))
+            .filter((item) => item.status !== status);
+
+        await save(previous.map((item) => changed(account, item.username, { status: status }, snapshotTime)));
+
+        return previous;
     }
 
     /** Puts back a previous record as it was, including when it was marked. */
@@ -85,7 +106,7 @@
         return previous;
     }
 
-    /** Puts back the records returned by `clear`. */
+    /** Puts back the records returned by `clear` or `setStatus`. */
     function restoreAll(records) {
         const now = Date.now();
 
@@ -196,6 +217,7 @@
         active: active,
         get: get,
         update: update,
+        setStatus: setStatus,
         restore: restore,
         clear: clear,
         restoreAll: restoreAll,

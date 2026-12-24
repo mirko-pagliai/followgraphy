@@ -75,3 +75,39 @@ test('puts back the markers just removed, as they were', async () => {
     assert.deepEqual({ status, note, markedAt, snapshotTime }, { status: 'whitelist', note: 'friend', markedAt: 7, snapshotTime: 8 });
     assert.equal(App.markers.get('undo', 'carol').status, 'later');
 });
+
+test('marks many accounts together and undoes it for each of them', async () => {
+    await App.markers.importFile(App.markers.parse(file([
+        record({ account: 'bulk', username: 'bob', note: 'friend', markedAt: 7, snapshotTime: 8 }),
+        record({ account: 'bulk', username: 'carol', status: 'later', markedAt: 7, snapshotTime: 8 })
+    ])));
+    const previous = await App.markers.setStatus('bulk', ['bob', 'carol', 'dave'], 'later', 9);
+
+    // Carol already had it: her date does not change.
+    assert.deepEqual(previous.map((item) => item.username), ['bob', 'dave']);
+    assert.equal(App.markers.get('bulk', 'bob').status, 'later');
+    assert.equal(App.markers.get('bulk', 'bob').note, 'friend');
+    assert.equal(App.markers.get('bulk', 'bob').snapshotTime, 9);
+    assert.equal(App.markers.get('bulk', 'carol').markedAt, 7);
+    assert.equal(App.markers.get('bulk', 'dave').status, 'later');
+
+    await App.markers.restoreAll(previous);
+
+    const { status, note, markedAt, snapshotTime } = App.markers.get('bulk', 'bob');
+
+    assert.deepEqual({ status, note, markedAt, snapshotTime }, { status: 'whitelist', note: 'friend', markedAt: 7, snapshotTime: 8 });
+    assert.equal(App.markers.isActive(App.markers.get('bulk', 'dave')), false);
+    assert.equal(App.markers.get('bulk', 'carol').status, 'later');
+});
+
+test('removes the marker of many accounts and keeps their notes', async () => {
+    await App.markers.importFile(App.markers.parse(file([
+        record({ account: 'unmark', username: 'bob', note: 'friend' }),
+        record({ account: 'unmark', username: 'carol', status: '', note: 'only a note' })
+    ])));
+    const previous = await App.markers.setStatus('unmark', ['bob', 'carol'], '', 9);
+
+    assert.equal(previous.length, 1);
+    assert.equal(App.markers.get('unmark', 'bob').status, '');
+    assert.equal(App.markers.active('unmark').length, 2);
+});

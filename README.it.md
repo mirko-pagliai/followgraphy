@@ -17,7 +17,7 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 - **Elenchi:** chi non ricambia, chi ti segue e tu no, reciproci, richieste in attesa.
 - **Confronto tra due snapshot:** chi ti ha defollowato, nuovi follower, chi ti ha riseguito, chi non segui più.
 - **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti gli snapshot caricati. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
-- **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti.
+- **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti. Puoi selezionare più account, o tutti quelli che corrispondono a ricerca e filtri, e marcarli insieme.
 - **Cambi di nome:** l'app li propone; se confermi, il marcatore passa al nuovo nome.
 - **Lingue:** inglese e italiano. Di norma l'app segue il browser, oppure puoi forzarne una dal menu.
 - **Tema chiaro e scuro:** quello del sistema, oppure quello che scegli.
