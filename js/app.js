@@ -243,7 +243,7 @@
 
     function isOldEnough(row) {
         return state.view !== 'notFollowingBack' || !row.timestamp
-            || state.data.current.time - row.timestamp * 1000 >= state.minDays * DAY_MS;
+            || App.analysis.momentOf(state.data.current) - row.timestamp * 1000 >= state.minDays * DAY_MS;
     }
 
     function matchesFilter(username, filter) {

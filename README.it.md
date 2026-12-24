@@ -27,7 +27,7 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 ## Per iniziare
 
 1. Scarica questo repository e decomprimilo.
-2. Da Instagram esporta solo "Follower e persone/Pagine seguite", in formato **JSON** e con l'intervallo di date più ampio ("Sempre" o "Dall'inizio"). Va bene anche HTML: vedi [Limiti](#limiti).
+2. Da Instagram esporta solo "Follower e persone/Pagine seguite", in formato **JSON** e con l'intervallo di date più ampio ("Sempre" o "Dall'inizio"). Va bene anche HTML: vedi [Limiti](#limiti). All'app bastano quegli elenchi e il download resta leggero. Funziona anche un export con tutti i tuoi dati, fino a 500 MB: il resto viene ignorato.
 3. Metti lo zip ricevuto nella cartella `snapshots`, senza decomprimerlo né rinominarlo.
 4. Apri `index.html` con un doppio clic, premi **Carica cartella** e scegli `snapshots`.
 
@@ -74,7 +74,7 @@ Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcat
 - Chi ha disattivato l'account può comparire tra chi ti ha defollowato: l'export non permette di distinguerli.
 - I cambi di nome sono dedotti dalla data del follow, quindi vanno confermati.
 - Negli export in HTML le date dei follow sono senza secondi, quindi i cambi di nome sono un po' più difficili da riconoscere: JSON è la scelta migliore. Gli snapshot nei due formati si possono confrontare tra loro.
-- Gli export in HTML si leggono se Instagram è in inglese, italiano, spagnolo, francese, tedesco, portoghese o olandese. Finora ne è stato provato solo uno in italiano.
+- Gli export in HTML si leggono se Instagram è in inglese, italiano, spagnolo, francese, tedesco, portoghese o olandese.
 - Provata in Chrome e Brave su computer.
 
 ## Segnalazioni e proposte

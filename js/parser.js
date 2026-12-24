@@ -4,7 +4,8 @@
  * Snapshot shape:
  *   id        string   stable identifier, equal for copies of the same export
  *   account   string   account the export belongs to
- *   time      number   when the export was generated (milliseconds)
+ *   time      number   when the export was generated (milliseconds), by the clock
+ *                      of the zip read as UTC: see App.analysis.momentOf
  *   date      string   export date (YYYY-MM-DD)
  *   format    string   format of the export (json or html)
  *   fileName  string

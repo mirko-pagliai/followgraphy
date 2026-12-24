@@ -8,6 +8,37 @@
     const RECENT_WINDOW_MS = 55 * 24 * 60 * 60 * 1000;
     const DELETED_PREFIX = '__deleted__';
 
+    const pacificTime = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        hourCycle: 'h23',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric'
+    });
+
+    /**
+     * When a snapshot was really taken (milliseconds), to be compared with the
+     * dates of the follows and with the clock of this device.
+     *
+     * The dates inside the zips are in the time of California, while `time` holds
+     * them as if they were UTC. `time` stays as it is because saved snapshots and
+     * markers rely on it, and it is right for comparing snapshots with each other.
+     */
+    function momentOf(snapshot) {
+        const parts = {};
+
+        pacificTime.formatToParts(snapshot.time).forEach((part) => {
+            parts[part.type] = Number(part.value);
+        });
+
+        const shown = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+
+        return snapshot.time + Math.floor(snapshot.time / 1000) * 1000 - shown;
+    }
+
     /**
      * Seconds to which the follow dates of these snapshots can be compared:
      * HTML exports have no seconds, so there only the minute counts.
@@ -215,8 +246,8 @@
         let at = 0;
 
         // `at` only sorts: the events of a list never go back in time.
-        const add = (type, details) => {
-            at = Math.max(at, details.time || details.to.time);
+        const add = (type, details, moment) => {
+            at = Math.max(at, details.time || moment);
             last = Object.assign({ list: list, type: type, at: at }, details);
             events.push(last);
         };
@@ -227,29 +258,30 @@
             const isPresent = timestamp !== undefined;
             const wasPresent = index > 0 && previous.lists[list].has(names[index - 1]);
             const time = (timestamp || 0) * 1000;
+            const moment = momentOf(snapshot);
             const precision = precisionOf(snapshot, knownFrom || snapshot);
             const isNewer = isLater(timestamp || 0, (known || 0) / 1000, precision);
             const isSame = !isNewer && !isLater((known || 0) / 1000, timestamp || 0, precision);
-            const start = (type) => add(type, time ? { time: time } : { from: previous, to: snapshot });
+            const start = (type) => add(type, time ? { time: time } : { from: previous, to: snapshot }, moment);
 
             if (isPresent && !wasPresent) {
                 if (known && time && isSame) {
                     // Same date as before: it was the account that was missing, not the follow.
                     last.type = 'missing';
                     delete last.reason;
-                    add('reappeared', { from: previous, to: snapshot });
+                    add('reappeared', { from: previous, to: snapshot }, moment);
                 } else {
                     start(known === null ? 'started' : 'restarted');
                 }
             } else if (isPresent && known && isNewer) {
                 const again = { time: time };
 
-                add('stopped', { from: previous.time < time ? previous : again, to: again });
+                add('stopped', { from: momentOf(previous) < time ? previous : again, to: again }, time);
                 start('restarted');
             } else if (!isPresent && wasPresent) {
                 const recent = list === 'following' ? snapshot.lists.recentlyUnfollowed : null;
                 const stopped = ((recent && recent.get(names[index])) || 0) * 1000;
-                const isExact = stopped > previous.time && stopped <= snapshot.time;
+                const isExact = stopped > momentOf(previous) && stopped <= moment;
                 const wasFollowed = previous.lists.following.has(names[index - 1]) && !snapshot.lists.following.has(names[index]);
                 const reason = wasFollowed ? goneReason(names[index], previous.time, snapshot) : '';
 
@@ -257,7 +289,7 @@
                 add(list === 'following' && reason !== 'unfollowed' ? 'missing' : 'stopped', Object.assign(
                     { reason: reason },
                     isExact ? { time: stopped } : { from: previous, to: snapshot }
-                ));
+                ), moment);
             }
 
             if (isPresent) {
@@ -299,7 +331,7 @@
             ...listEvents(snapshots, names, 'following'),
             ...traced.renames.map((item) => ({
                 type: 'renamed',
-                at: snapshots[item.index].time,
+                at: momentOf(snapshots[item.index]),
                 from: snapshots[item.index - 1],
                 to: snapshots[item.index],
                 rename: item.rename
@@ -311,6 +343,7 @@
 
     App.analysis = {
         DELETED_PREFIX: DELETED_PREFIX,
+        momentOf: momentOf,
         renameKey: renameKey,
         detectRenames: detectRenames,
         describe: describe,

@@ -171,3 +171,24 @@ test('shows a request once, even without seconds in a snapshot', () => {
 
     assert.deepEqual(history.events.map((event) => [event.type, event.time]), [['requested', 6030000]]);
 });
+
+test('knows when a snapshot was really taken, in winter and in summer', () => {
+    const moment = (date) => new Date(App.analysis.momentOf({ time: Date.parse(date) })).toISOString();
+
+    assert.equal(moment('2026-01-10T03:00:30Z'), '2026-01-10T11:00:30.000Z');
+    assert.equal(moment('2026-07-10T20:00:00Z'), '2026-07-11T03:00:00.000Z');
+});
+
+test('dates exactly what happened in the hours before a snapshot', () => {
+    const seconds = (date) => Date.parse(date) / 1000;
+    const followed = seconds('2026-01-01T00:00:00Z');
+    // The zip says 03:00: it was 11:00 UTC.
+    const before = snapshot(Date.parse('2026-01-05T03:00:00Z'), [], [['ann', followed], ['bob', followed]]);
+    const after = snapshot(Date.parse('2026-01-10T03:00:00Z'), [], [],
+        [['ann', seconds('2026-01-10T09:00:00Z')], ['bob', seconds('2026-01-05T09:00:00Z')]]);
+    const last = (username) => App.analysis.accountHistory([before, after], username, new Set()).events.at(-1);
+
+    assert.equal(last('ann').time, Date.parse('2026-01-10T09:00:00Z'));
+    // Before the first snapshot, where it was still followed: that date cannot be right.
+    assert.equal(last('bob').time, undefined);
+});
