@@ -171,6 +171,13 @@
     "list": {
         "count_one": "{{count}} account",
         "count_other": "{{count}} accounts",
+        "countOf_one": "{{shown}} of {{count}} account",
+        "countOf_other": "{{shown}} of {{count}} accounts",
+        "recent_one": "({{count}} hidden: you have followed it for less than {{days}})",
+        "recent_other": "({{count}} hidden: you have followed them for less than {{days}})",
+        "days_one": "{{count}} day",
+        "days_other": "{{count}} days",
+        "showRecent": "Show them too",
         "search": "Search username",
         "sort": "Sort by",
         "filter": "Filter by marker",

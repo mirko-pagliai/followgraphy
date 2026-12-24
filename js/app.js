@@ -103,7 +103,7 @@
         view: 'overview',
         filter: 'all',
         search: '',
-        sort: 'newest',
+        sort: 'oldest',
         minDays: 0,
         limit: PAGE_SIZE,
         lastExport: 0,
@@ -253,9 +253,10 @@
 
     function sortRows(rows) {
         const byName = (a, b) => a.username.localeCompare(b.username);
+        // Accounts without a date go last, in both orders.
         const orders = {
             newest: (a, b) => b.timestamp - a.timestamp || byName(a, b),
-            oldest: (a, b) => a.timestamp - b.timestamp || byName(a, b),
+            oldest: (a, b) => (a.timestamp || Infinity) - (b.timestamp || Infinity) || byName(a, b),
             name: byName
         };
 
@@ -928,13 +929,31 @@
         $dialog[0].showModal();
     }
 
-    /** Fills only the rows, so that typing in the search box keeps the focus. */
-    function renderRows($container, allRows) {
-        const search = state.search.trim().replace(/^@/, '').toLowerCase();
-        const rows = sortRows(allRows.filter((row) => isOldEnough(row) && matchesFilter(row.username, state.filter)
-            && row.username.toLowerCase().includes(search)));
+    function matchesSearch(row) {
+        return row.username.toLowerCase().includes(state.search.trim().replace(/^@/, '').toLowerCase());
+    }
 
-        $container.empty().append(el('p', 'result-count text-body-secondary mb-2', t('list.count', { count: rows.length })));
+    /**
+     * Fills only the rows, so that typing in the fields above keeps the focus.
+     * `showRecent` removes the limit on the days, which hides accounts without a visible filter.
+     */
+    function renderRows($container, allRows, showRecent) {
+        const found = allRows.filter((row) => matchesSearch(row) && matchesFilter(row.username, state.filter));
+        const rows = sortRows(found.filter(isOldEnough));
+        const recent = found.length - rows.length;
+        const count = rows.length === allRows.length
+            ? t('list.count', { count: rows.length })
+            : t('list.countOf', { count: allRows.length, shown: rows.length });
+        const $count = el('p', 'result-count d-flex flex-wrap align-items-center column-gap-2 text-body-secondary mb-2').append(el('span', '', count));
+
+        if (recent) {
+            $count.append(
+                el('span', '', t('list.recent', { count: recent, days: t('list.days', { count: state.minDays }) })),
+                button(t('list.showRecent'), 'btn btn-link p-0').on('click', showRecent)
+            );
+        }
+
+        $container.empty().append($count);
 
         if (!rows.length) {
             $container.append(el('p', 'border rounded text-center text-body-secondary p-4', t(allRows.length ? 'list.noMatch' : 'list.empty')));
@@ -948,52 +967,22 @@
         if (rows.length > state.limit) {
             button(t('list.more', { count: Math.min(PAGE_SIZE, rows.length - state.limit) }), 'more btn btn-outline-primary d-block mx-auto mt-3').on('click', () => {
                 state.limit += PAGE_SIZE;
-                renderRows($container, allRows);
+                renderRows($container, allRows, showRecent);
             }).appendTo($container);
         }
     }
 
-    function renderList($main, rows) {
-        const $rows = el('div');
-        const refresh = () => {
-            state.limit = PAGE_SIZE;
-            renderRows($rows, rows);
-        };
-        const $search = el('input', 'form-control').attr({ type: 'search', placeholder: t('list.search'), 'aria-label': t('list.search') })
-            .val(state.search).on('input', function () {
-                state.search = this.value;
-                refresh();
-            });
-        const $sort = el('select', 'form-select select-auto').attr('aria-label', t('list.sort'));
-        const $tools = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3').append(
-            el('div', 'search position-relative flex-grow-1').append(icon('search'), $search),
-            $sort
-        );
-        const $filters = el('div', 'd-flex flex-wrap gap-1 mb-3').attr({ role: 'group', 'aria-label': t('list.filter') });
+    /** One button for each marker, with the accounts it would show: the other fields count too. */
+    function renderFilters($filters, allRows) {
+        const rows = allRows.filter((row) => matchesSearch(row) && isOldEnough(row));
 
-        ['newest', 'oldest', 'name']
-            .forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
-        $sort.val(state.sort).on('change', function () {
-            state.sort = this.value;
-            refresh();
-        });
-
-        if (state.view === 'notFollowingBack') {
-            const $days = el('input', 'days form-control').attr({ type: 'number', min: 0, max: 3650 }).val(state.minDays).on('input', function () {
-                state.minDays = Math.max(0, Number(this.value) || 0);
-                App.storage.putAll('settings', [{ name: 'minDays', value: state.minDays }]).catch(reportFailure);
-                refresh();
-            });
-
-            $tools.append(el('label', 'd-flex align-items-center gap-2 text-body-secondary').append(document.createTextNode(t('list.minDays')), $days));
-        }
-
+        $filters.empty();
         ['all', 'todo', ...STATUSES].forEach((filter) => {
             if (state.view === 'markers' && filter === 'todo') {
                 return;
             }
 
-            const count = rows.filter((row) => isOldEnough(row) && matchesFilter(row.username, filter)).length;
+            const count = rows.filter((row) => matchesFilter(row.username, filter)).length;
 
             button(
                 t('status.' + filter) + ' ' + number(count),
@@ -1005,9 +994,51 @@
                 render();
             }).appendTo($filters);
         });
+    }
+
+    function renderList($main, rows) {
+        const $rows = el('div');
+        const $filters = el('div', 'd-flex flex-wrap gap-1 mb-3').attr({ role: 'group', 'aria-label': t('list.filter') });
+        const $days = el('input', 'days form-control').attr({ type: 'number', min: 0, max: 3650 }).val(state.minDays);
+        const setDays = (value) => {
+            state.minDays = Math.max(0, Number(value) || 0);
+            App.storage.putAll('settings', [{ name: 'minDays', value: state.minDays }]).catch(reportFailure);
+            refresh();
+        };
+        const showRecent = () => {
+            $days.val(0).trigger('focus');
+            setDays(0);
+        };
+        const refresh = () => {
+            state.limit = PAGE_SIZE;
+            renderFilters($filters, rows);
+            renderRows($rows, rows, showRecent);
+        };
+        const $search = el('input', 'form-control').attr({ type: 'search', placeholder: t('list.search'), 'aria-label': t('list.search') })
+            .val(state.search).on('input', function () {
+                state.search = this.value;
+                refresh();
+            });
+        const $sort = el('select', 'form-select select-auto').attr('aria-label', t('list.sort'));
+        const $tools = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3').append(
+            el('div', 'search position-relative flex-grow-1').append(icon('search'), $search),
+            $sort
+        );
+
+        ['oldest', 'newest', 'name']
+            .forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
+        $sort.val(state.sort).on('change', function () {
+            state.sort = this.value;
+            refresh();
+        });
+
+        if (state.view === 'notFollowingBack') {
+            $days.on('input', () => setDays($days.val()));
+            $tools.append(el('label', 'd-flex align-items-center gap-2 text-body-secondary').append(document.createTextNode(t('list.minDays')), $days));
+        }
 
         $main.append(heading(state.view, t(state.view + '.title'), t(state.view + '.help')), $tools, $filters, $rows);
-        renderRows($rows, rows);
+        refresh();
     }
 
     function renderMarkers($main) {
