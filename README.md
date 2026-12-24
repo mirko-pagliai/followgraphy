@@ -75,7 +75,7 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 - Username changes are inferred from the follow date, so they need your confirmation.
 - In HTML exports the follow dates have no seconds, so username changes are a little harder to recognize: JSON is the better choice. Snapshots in the two formats can be compared with each other.
 - HTML exports are read when Instagram is in English, Italian, Spanish, French, German, Portuguese or Dutch.
-- Tested in Chrome and Brave on desktop.
+- Works in recent versions of Chrome, Brave and Firefox on a computer.
 
 ## Feedback and support
 

@@ -1238,7 +1238,7 @@
                 el('td', '', number(item.lists.followers.size)),
                 el('td', '', number(item.lists.following.size)),
                 el('td').append(badge(formatOf(item).toUpperCase(), 'muted')),
-                el('td', 'text-body-secondary text-break', item.fileName),
+                el('td', 'file text-body-secondary text-break', item.fileName),
                 el('td').append(button(t('action.remove'), 'btn btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
                     .on('click', () => removeSnapshot(item).catch(reportFailure)))
             ).appendTo($body);

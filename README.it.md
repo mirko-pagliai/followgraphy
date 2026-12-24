@@ -75,7 +75,7 @@ Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcat
 - I cambi di nome sono dedotti dalla data del follow, quindi vanno confermati.
 - Negli export in HTML le date dei follow sono senza secondi, quindi i cambi di nome sono un po' più difficili da riconoscere: JSON è la scelta migliore. Gli snapshot nei due formati si possono confrontare tra loro.
 - Gli export in HTML si leggono se Instagram è in inglese, italiano, spagnolo, francese, tedesco, portoghese o olandese.
-- Provata in Chrome e Brave su computer.
+- Funziona nelle versioni recenti di Chrome, Brave e Firefox su computer.
 
 ## Segnalazioni e proposte
 

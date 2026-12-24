@@ -175,6 +175,11 @@ main:focus {
     width: 5rem;
 }
 
+/* On a narrow screen the table scrolls, instead of breaking the name at every letter. */
+.file {
+    min-width: 16rem;
+}
+
 @media (min-width: 992px) {
     .sidebar {
         flex: 0 0 15.5rem;
