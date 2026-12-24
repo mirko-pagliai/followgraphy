@@ -4,41 +4,48 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- No network access at all: data can never leave this computer. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="no-referrer">
     <title>FollowGraphy</title>
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+    <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="lib/bootstrap-icons/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
-    <header class="topbar">
-        <h1 class="brand">
-            <img src="img/icon.svg" width="32" height="32" alt="">
-            <span id="app-name"></span>
-        </h1>
-        <div class="selectors" id="selectors" hidden>
-            <label id="account-field"><span data-i18n="header.account">Account</span> <select id="account"></select></label>
-            <label><span data-i18n="header.snapshot">Snapshot</span> <select id="current"></select></label>
-            <label><span data-i18n="header.base">Compare with</span> <select id="base"></select></label>
-        </div>
-        <div class="actions">
-            <button type="button" class="primary" id="load-folder" data-i18n="action.loadFolder">Load folder</button>
-            <button type="button" id="load-files" data-i18n="action.addFiles">Add files</button>
-            <button type="button" id="export-markers" hidden>Export markers</button>
-            <select id="language" data-i18n-label="header.language" aria-label="Language"></select>
+    <header class="navbar bg-body-tertiary border-bottom py-2">
+        <div class="container-xxl gap-2">
+            <h1 class="navbar-brand d-flex align-items-center gap-2 fw-semibold mb-0">
+                <img src="img/icon.svg" width="32" height="32" alt="">
+                <span id="app-name"></span>
+            </h1>
+            <div class="d-flex flex-wrap align-items-center gap-3" id="selectors" hidden>
+                <label class="d-flex align-items-center gap-2 small" id="account-field"><span data-i18n="header.account">Account</span> <select class="form-select form-select-sm select-auto" id="account"></select></label>
+                <label class="d-flex align-items-center gap-2 small"><span data-i18n="header.snapshot">Snapshot</span> <select class="form-select form-select-sm select-auto" id="current"></select></label>
+                <label class="d-flex align-items-center gap-2 small"><span data-i18n="header.base">Compare with</span> <select class="form-select form-select-sm select-auto" id="base"></select></label>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto">
+                <button type="button" class="btn btn-sm btn-primary" id="load-folder"><i class="bi bi-folder2-open" aria-hidden="true"></i> <span data-i18n="action.loadFolder">Load folder</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="load-files"><i class="bi bi-file-earmark-plus" aria-hidden="true"></i> <span data-i18n="action.addFiles">Add files</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="export-markers" hidden><i class="bi bi-download" aria-hidden="true"></i> <span id="export-label">Export markers</span></button>
+                <select class="form-select form-select-sm select-auto" id="language" data-i18n-label="header.language" aria-label="Language"></select>
+            </div>
         </div>
         <input type="file" id="folder-input" webkitdirectory hidden data-i18n-label="header.folderInput" aria-label="Snapshots folder">
         <input type="file" id="files-input" accept=".zip,.json" multiple hidden data-i18n-label="header.filesInput" aria-label="Zip or markers files">
     </header>
 
-    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
-
-    <div class="layout">
-        <nav id="nav" data-i18n-label="header.nav" aria-label="Lists" hidden></nav>
-        <main id="main" tabindex="-1"></main>
+    <div class="sticky-top bg-primary-subtle text-primary-emphasis">
+        <div class="container-xxl d-flex align-items-center gap-2 py-2" id="notice" role="status" aria-live="polite" hidden></div>
     </div>
 
-    <noscript><p class="noscript">This app needs JavaScript.</p></noscript>
+    <div class="container-xxl d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start gap-4 py-4">
+        <nav class="sidebar" id="nav" data-i18n-label="header.nav" aria-label="Lists" hidden></nav>
+        <main class="flex-grow-1" id="main" tabindex="-1"></main>
+    </div>
+
+    <noscript><p class="container-xxl">This app needs JavaScript.</p></noscript>
 
     <script src="lib/jquery/jquery.slim.min.js"></script>
     <script src="lib/jszip/jszip.min.js"></script>

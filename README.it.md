@@ -60,11 +60,12 @@ node --test
 | `js/markers.js` | Marcatori e cambi di nome |
 | `js/storage.js` | Salvataggio nel browser (IndexedDB) |
 | `js/app.js` | Interfaccia |
+| `js/theme.js` | Tema chiaro o scuro, secondo il sistema |
 
 Per aggiungere una lingua, copia `js/lang/en.js`, traduci i messaggi e aggiungi il nuovo file a `index.html`.
 
 ## Licenza
 
-[MIT](LICENSE). La cartella `lib` contiene jQuery 4.1.0 (slim) e JSZip 3.10.1, ciascuna con la propria licenza.
+[MIT](LICENSE). La cartella `lib` contiene Bootstrap 5.3.9, Bootstrap Icons 1.13.2, jQuery 4.1.0 (slim) e JSZip 3.10.1, ciascuna con la propria licenza.
 
 FollowGraphy non è affiliata a Instagram o Meta.
