@@ -493,8 +493,8 @@
 
     // --- Rendering --------------------------------------------------------
 
-    function renderHeader() {
-        const hasData = Boolean(state.data);
+    /** Account and snapshots to look at, above the lists they change. */
+    function renderSelectors() {
         const accounts = [...new Set(state.snapshots.map((item) => item.account))].sort();
         const list = accountSnapshots();
         const index = list.findIndex((item) => item.id === state.currentId);
@@ -508,9 +508,8 @@
             items.forEach((item) => el('option', '', item[1]).val(item[0]).appendTo($select));
             $select.val(selected);
         };
-        const unsaved = App.markers.changedSince(state.lastExport);
 
-        $('#selectors').prop('hidden', !hasData);
+        $('#sidebar').prop('hidden', !state.data);
         $('#account-field').prop('hidden', accounts.length < 2);
         fill($('#account'), accounts.map((name) => [name, '@' + name]), state.account);
         fill($('#current'), list.map(option).reverse(), state.currentId);
@@ -518,14 +517,10 @@
             ? list.slice(0, index).map(option).reverse()
             : [['', t('header.noBase')]], state.baseId || '');
         $('#base').prop('disabled', index < 1);
-        $('#export-markers')
-            .prop('hidden', !hasData)
-            .attr('title', unsaved ? t('header.unsaved', { count: unsaved }) : t('header.saved'));
-        $('#export-label').text(t('action.exportMarkers') + (unsaved ? ' (' + number(unsaved) + ')' : ''));
     }
 
     function renderNav() {
-        const $nav = $('#nav').empty().prop('hidden', !state.data);
+        const $nav = $('#nav').empty();
 
         if (!state.data) {
             return;
@@ -671,6 +666,12 @@
 
         if (undecided) {
             addAlert(t('alert.renames', { count: undecided }), 'renames', '');
+        }
+
+        const unsaved = App.markers.changedSince(state.lastExport);
+
+        if (unsaved) {
+            addAlert(t('alert.unsaved', { count: unsaved }), 'markers', '');
         }
 
         if ($alerts.children().length) {
@@ -847,11 +848,22 @@
             timestamp: Math.round((item.markedAt || item.updatedAt) / 1000)
         }));
 
-        renderList($main, rows);
+        const unsaved = App.markers.changedSince(state.lastExport);
+        const $actions = el('div', 'd-flex flex-wrap gap-2 mb-3').append(
+            button(
+                t('action.exportMarkers') + (unsaved ? ' (' + number(unsaved) + ')' : ''),
+                'btn ' + (unsaved ? 'btn-primary' : 'btn-outline-secondary'),
+                'download'
+            ).attr('title', unsaved ? t('markers.unsaved', { count: unsaved }) : t('markers.saved'))
+                .on('click', () => exportMarkers().catch(reportFailure))
+        );
 
         if (rows.length) {
-            button(t('clear.button'), 'btn btn-outline-danger mb-3', 'trash').on('click', confirmClearMarkers).insertAfter($main.children().first());
+            $actions.append(button(t('clear.button'), 'btn btn-outline-danger', 'trash').on('click', confirmClearMarkers));
         }
+
+        renderList($main, rows);
+        $actions.insertAfter($main.find('h2').first().parent());
     }
 
     function renderRenames($main) {
@@ -957,7 +969,7 @@
         const $main = $('#main').empty();
 
         renderLanguage();
-        renderHeader();
+        renderSelectors();
 
         if (!state.data || (LIST_VIEWS.includes(state.view) && !state.data.lists[state.view])) {
             state.view = 'overview';
@@ -1011,7 +1023,6 @@
 
         $('#load-folder').on('click', () => $('#folder-input').trigger('click'));
         $('#load-files').on('click', () => $('#files-input').trigger('click'));
-        $('#export-markers').on('click', () => exportMarkers().catch(reportFailure));
         pick('#folder-input', true);
         pick('#files-input', false);
 

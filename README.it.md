@@ -21,6 +21,8 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 - **Lingue:** inglese e italiano. Di norma l'app segue il browser, oppure puoi forzarne una dal menu.
 - **Tema chiaro e scuro:** quello del sistema, oppure quello che scegli.
 
+![Account che non ricambiano, con dati inventati](docs/screenshot-list-it.png)
+
 ## Per iniziare
 
 1. Scarica questo repository e decomprimilo.
@@ -37,7 +39,7 @@ FollowGraphy lavora solo sul dispositivo su cui la usi.
 - **Non invia nulla.** Non ha un server, non richiede un account e non raccoglie statistiche né ti traccia. "Caricare" uno zip significa solo che il browser lo legge dal tuo disco.
 - **È il browser a impedirlo.** La [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` blocca le connessioni a qualsiasi server e permette alla pagina di caricare solo file locali. Tutto ciò che le serve, librerie comprese, è in questo repository.
 - **Non accede a Instagram** e non chiede mai la password: dallo zip legge solo gli elenchi dei follower, dei seguiti, degli account che hai smesso di seguire di recente e delle richieste in attesa.
-- **I link si aprono solo se li clicchi.** Uno username apre quel profilo su Instagram e il link in fondo alla pagina apre GitHub: da lì in poi sei sul loro sito.
+- **I link si aprono solo se li clicchi.** Uno username apre quel profilo su Instagram e i link in fondo alla pagina aprono GitHub e il profilo Instagram dell'autore: da lì in poi sei sul loro sito.
 - **Puoi verificarlo.** Il codice è pubblico e non è minificato, tranne le librerie di terze parti.
 
 Da cosa non può proteggerti:
@@ -54,7 +56,7 @@ Snapshot, marcatori e impostazioni sono salvati nell'archivio del browser che st
 
 **Ogni browser ha i propri dati.** Se usi un altro browser, un altro profilo dello stesso browser o un altro dispositivo, lì non trovi gli stessi dati, anche se sei la stessa persona: non c'è alcuna sincronizzazione. Per portarli con te:
 
-1. Nel primo browser premi **Esporta marcatori**.
+1. Nel primo browser apri **Marcatori** e premi **Esporta marcatori**.
 2. Nell'altro carica gli stessi zip e il file dei marcatori appena esportato.
 
 In una finestra privata i dati si perdono quando la chiudi.
@@ -62,7 +64,7 @@ In una finestra privata i dati si perdono quando la chiudi.
 Se i dati del browser vengono cancellati:
 
 - **Gli snapshot** tornano ricaricando la cartella, quindi conserva gli zip originali.
-- **I marcatori** tornano solo se li hai salvati: premi **Esporta marcatori** e sposta il file in `snapshots`. Viene letto insieme agli zip. Se ci sono più file, per ogni account vale la modifica più recente.
+- **I marcatori** tornano solo se li hai salvati: apri **Marcatori**, premi **Esporta marcatori** e sposta il file in `snapshots`. Viene letto insieme agli zip. Se ci sono più file, per ogni account vale la modifica più recente.
 
 Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcatori e le note dell'account mostrato vanno persi, e i vecchi file di marcatori non li fanno tornare. Poi esporta di nuovo i marcatori: se in seguito i dati del browser vengono cancellati, è il nuovo file a tenerli rimossi.
 

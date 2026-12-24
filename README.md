@@ -21,6 +21,8 @@ It is free and open source: anyone can use, study, change and share it, under th
 - **Languages:** English and Italian. By default the app follows the browser, or you can force one from the menu.
 - **Light and dark theme:** the one of your system, or the one you pick.
 
+![Accounts not following back, with invented data](docs/screenshot-list-en.png)
+
 ## Getting started
 
 1. Download this repository and unzip it.
@@ -37,7 +39,7 @@ FollowGraphy works only on the device you use it on.
 - **Nothing is sent.** There is no server behind it, no account to create, no statistics or tracking. "Loading" a zip only means that the browser reads it from your disk.
 - **The browser enforces it.** The [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` blocks connections to any server and lets the page load only local files. Everything it needs, libraries included, is in this repository.
 - **It never signs in to Instagram** and never asks for your password: it reads only the followers, following, recently unfollowed and pending requests lists in the zip.
-- **Links open only when you click them.** A username opens that profile on Instagram, and the footer link opens GitHub: from then on you are on their website.
+- **Links open only when you click them.** A username opens that profile on Instagram, and the footer links open GitHub and the author's Instagram profile: from then on you are on their website.
 - **You can check.** The code is public and is not minified, except for the third-party libraries.
 
 What it cannot protect you from:
@@ -54,7 +56,7 @@ Snapshots, markers and settings are saved in the storage of the browser you are 
 
 **Each browser has its own data.** If you use another browser, another profile of the same browser or another device, you will not find the same data there, even if you are the same person: nothing is synchronized. To bring it over:
 
-1. In the first browser, press **Export markers**.
+1. In the first browser, open **Markers** and press **Export markers**.
 2. In the other one, load the same zips and the markers file you just exported.
 
 In a private window, data is lost when you close it.
@@ -62,7 +64,7 @@ In a private window, data is lost when you close it.
 If the browser data is cleared:
 
 - **Snapshots** come back by loading the folder again, so keep the original zips.
-- **Markers** come back only if you saved them: press **Export markers** and move the file to `snapshots`. It is read together with the zips. With several files, the most recent change to each account wins.
+- **Markers** come back only if you saved them: open **Markers**, press **Export markers** and move the file to `snapshots`. It is read together with the zips. With several files, the most recent change to each account wins.
 
 To start over, open **Markers** and press **Remove all**: markers and notes of the account shown are lost, and older markers files do not bring them back. Then export the markers again: if the browser data is cleared later, the new file is what keeps them removed.
 
