@@ -68,9 +68,9 @@
             return current;
         },
 
-        /** Only digits. Order and separators are the ones of the locale. */
-        date(date) {
-            return new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
+        /** Only digits. Order and separators are the ones of the locale: the current one, unless given. */
+        date(date, tag) {
+            return new Intl.DateTimeFormat(tag || locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
         },
 
         t(key, params) {

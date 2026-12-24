@@ -18,6 +18,7 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 - **Confronto tra due snapshot:** chi ti ha defollowato, nuovi follower, chi ti ha riseguito, chi non segui più.
 - **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti gli snapshot caricati. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
 - **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti. Puoi selezionare più account, o tutti quelli che corrispondono a ricerca e filtri, e marcarli insieme.
+- **Esportazione in CSV:** ogni elenco si può salvare in un file per Excel e altri fogli di calcolo, con link al profilo, data, marcatore e nota. Contiene tutti gli account che corrispondono a ricerca e filtri.
 - **Cambi di nome:** l'app li propone; se confermi, il marcatore passa al nuovo nome.
 - **Lingue:** inglese e italiano. Di norma l'app segue il browser, oppure puoi forzarne una dal menu.
 - **Tema chiaro e scuro:** quello del sistema, oppure quello che scegli.
@@ -45,11 +46,11 @@ FollowGraphy lavora solo sul dispositivo su cui la usi.
 
 Da cosa non può proteggerti:
 
-- I dati salvati non sono cifrati: chi può usare il tuo profilo del browser può vederli. Lo stesso vale per gli zip e per i file dei marcatori.
+- I dati salvati non sono cifrati: chi può usare il tuo profilo del browser può vederli. Lo stesso vale per gli zip, i file dei marcatori e gli elenchi esportati.
 - Le estensioni del browser autorizzate a leggere i file locali possono leggere anche questa pagina.
 - Il browser può permettere ad altre pagine locali (`file://`) di leggere lo stesso archivio: apri solo file HTML locali di cui ti fidi.
 
-Gli zip e il file dei marcatori contengono anche gli username di altre persone: fai attenzione a dove li copi. Il file `.gitignore` tiene fuori dal repository tutto il contenuto di `snapshots`.
+Gli zip, il file dei marcatori e gli elenchi esportati contengono anche gli username di altre persone: fai attenzione a dove li copi. Il file `.gitignore` tiene fuori dal repository tutto il contenuto di `snapshots` e gli elenchi esportati.
 
 ## Dove sono i dati
 

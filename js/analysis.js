@@ -91,6 +91,11 @@
         return missingFrom(map, new Map());
     }
 
+    /** @type {AnalysisModule['profileUrl']} */
+    function profileUrl(username) {
+        return 'https://www.instagram.com/' + encodeURIComponent(username) + '/';
+    }
+
     /** @type {AnalysisModule['renameKey']} */
     function renameKey(from, to) {
         return from + '>' + to;
@@ -421,6 +426,7 @@
     App.analysis = {
         DELETED_PREFIX: DELETED_PREFIX,
         momentOf: momentOf,
+        profileUrl: profileUrl,
         renameKey: renameKey,
         detectRenames: detectRenames,
         describe: describe,

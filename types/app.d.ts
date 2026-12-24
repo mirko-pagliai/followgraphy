@@ -223,7 +223,7 @@ interface I18nModule {
     detect(preferred?: readonly string[]): string;
     use(code: string, preferred?: readonly string[]): void;
     language(): string;
-    date(date: Date): string;
+    date(date: Date, tag?: string): string;
     t(key: string, params?: MessageParams): string;
 }
 
@@ -247,6 +247,7 @@ interface ParserModule {
 interface AnalysisModule {
     DELETED_PREFIX: string;
     momentOf(snapshot: Snapshot): number;
+    profileUrl(username: string): string;
     renameKey(from: string, to: string): string;
     detectRenames(base: Snapshot, current: Snapshot): Rename[];
     describe(snapshot: Snapshot): SituationLists;
@@ -292,6 +293,14 @@ interface MarkersModule {
     decision(account: string, rename: RenamePair): RenameDecision;
     rejectedKeys(account: string): Set<string>;
     changedSince(time: number): number;
+}
+
+interface CsvModule {
+    separator(locale?: string): string;
+    /** `locale` is the regional format of who opens the file. */
+    build(table: string[][], locale?: string): string;
+    /** `dateTitle` is the heading of the dates, whose meaning depends on the list. */
+    accounts(account: string, rows: Row[], dateTitle: string, locale?: string): string;
 }
 
 type Theme = 'light' | 'dark';
@@ -375,6 +384,7 @@ interface ListModule {
 interface FilesModule {
     importFiles(files: File[], fromFolder: boolean): Promise<void>;
     exportMarkers(): Promise<void>;
+    exportList(rows: Row[]): void;
     removeSnapshot(snapshot: Snapshot): Promise<void>;
 }
 
@@ -406,6 +416,7 @@ interface AppModules {
     analysis: AnalysisModule;
     storage: StorageModule;
     markers: MarkersModule;
+    csv: CsvModule;
     page: PageModule;
     elements: ElementsModule;
     notices: NoticesModule;

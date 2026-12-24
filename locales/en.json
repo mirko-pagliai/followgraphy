@@ -187,6 +187,19 @@
         "noMatch": "No accounts match these filters.",
         "empty": "No accounts in this list."
     },
+    "csv": {
+        "export": "Export CSV",
+        "help": "All the accounts matching the search and filters, also those not shown yet",
+        "username": "Username",
+        "profile": "Profile",
+        "followedOn": "Follow date",
+        "requestedOn": "Request date",
+        "markedOn": "Marked on",
+        "marker": "Marker",
+        "note": "Note",
+        "exported_one": "{{count}} account exported to {{file}}.",
+        "exported_other": "{{count}} accounts exported to {{file}}."
+    },
     "bulk": {
         "select": "Select @{{username}}",
         "selectAll": "Select all ({{shown}})",

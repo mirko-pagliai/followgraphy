@@ -18,6 +18,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 - **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
 - **Account history:** click a username to see when that account followed you, stopped and came back, using all the snapshots you loaded. When the exact day is not known, you see the two snapshots it happened between.
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you. You can select several accounts, or all those matching the search and filters, and mark them together.
+- **CSV export:** each list can be saved as a file for Excel and other spreadsheets, with profile link, date, marker and note. It holds all the accounts matching the search and filters.
 - **Username changes:** suggested by the app; once confirmed, the marker moves to the new username.
 - **Languages:** English and Italian. By default the app follows the browser, or you can force one from the menu.
 - **Light and dark theme:** the one of your system, or the one you pick.
@@ -45,11 +46,11 @@ FollowGraphy works only on the device you use it on.
 
 What it cannot protect you from:
 
-- Saved data is not encrypted: anyone who can use your browser profile can see it. The same goes for your zips and markers files.
+- Saved data is not encrypted: anyone who can use your browser profile can see it. The same goes for your zips, markers files and exported lists.
 - Browser extensions that are allowed to read local files can read this page too.
 - Browsers may let other local pages (`file://`) read the same storage: only open local HTML files you trust.
 
-The zips and the markers file also contain other people's usernames: be careful where you copy them. The `.gitignore` file keeps everything in `snapshots` out of the repository.
+The zips, the markers file and the exported lists also contain other people's usernames: be careful where you copy them. The `.gitignore` file keeps everything in `snapshots`, and the exported lists, out of the repository.
 
 ## Where data is kept
 

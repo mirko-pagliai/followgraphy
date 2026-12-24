@@ -128,7 +128,7 @@
      */
     function profileLink(username, className, ...content) {
         return el('a', className).attr({
-            href: 'https://www.instagram.com/' + encodeURIComponent(username) + '/',
+            href: App.analysis.profileUrl(username),
             target: '_blank',
             rel: 'noopener noreferrer'
         }).append(...content);

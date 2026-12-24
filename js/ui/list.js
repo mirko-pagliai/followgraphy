@@ -9,6 +9,7 @@
     const { PAGE_SIZE, STATUSES, SORT_ORDERS, FILTERS, state, isOldEnough, matchesFilter, sortRows } = App.page;
     const { ROW_CLASS, ICONS, el, icon, button, toggleClass, badge, heading, isDeleted, profileLink } = App.elements;
     const { reportFailure } = App.notices;
+    const { exportList } = App.files;
     const { markSelected, markerButtons, checkBadge, noteEditor } = App.marking;
     const { showHistory } = App.history;
 
@@ -186,6 +187,8 @@
             return;
         }
 
+        $count.append(button(t('csv.export'), 'btn btn-link text-decoration-none p-0 ms-auto', 'filetype-csv')
+            .attr('title', t('csv.help')).on('click', () => exportList(rows)));
         $container.append(selectAll(rows));
 
         const $list = el('ul', 'list-group').appendTo($container);

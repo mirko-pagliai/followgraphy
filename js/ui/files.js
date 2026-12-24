@@ -1,11 +1,11 @@
 /**
- * Reading the files given by the user, writing the markers file and removing snapshots.
+ * Reading the files given by the user, writing markers and lists, and removing snapshots.
  */
 (function (App) {
     'use strict';
 
     const t = App.i18n.t;
-    const { state, find, compute } = App.page;
+    const { state, find, loaded, compute } = App.page;
     const { dayLabel } = App.elements;
     const { notify } = App.notices;
     const { setView } = App.navigation;
@@ -125,25 +125,57 @@
         notify(importSummary(result));
     }
 
-    /** @type {FilesModule['exportMarkers']} */
-    async function exportMarkers() {
-        const now = new Date();
-        const stamp = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    /** @param {Date} date */
+    function stampOf(date) {
+        return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
             .map((part) => String(part).padStart(2, '0')).join('-');
-        const url = URL.createObjectURL(new Blob([App.markers.serialize()], { type: 'application/json' }));
+    }
+
+    /**
+     * @param {string} name
+     * @param {string} content
+     * @param {string} type
+     */
+    function download(name, content, type) {
+        const url = URL.createObjectURL(new Blob([content], { type: type }));
         const link = document.createElement('a');
 
         link.href = url;
-        link.download = App.slug + '-markers-' + stamp + '.json';
+        link.download = name;
         document.body.appendChild(link);
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    /** @type {FilesModule['exportMarkers']} */
+    async function exportMarkers() {
+        const now = new Date();
+
+        download(App.slug + '-markers-' + stampOf(now) + '.json', App.markers.serialize(), 'application/json');
 
         state.lastExport = now.getTime();
         await App.storage.putAll('settings', [{ name: 'lastExport', value: state.lastExport }]);
         App.layout.render();
         notify(t('notice.exported'));
+    }
+
+    /**
+     * Writes the given rows of the open list. Separator and dates follow the browser and
+     * not the language of the app: they must suit the spreadsheet that opens the file.
+     *
+     * @type {FilesModule['exportList']}
+     */
+    function exportList(rows) {
+        const titles = { markers: t('csv.markedOn'), pendingRequests: t('csv.requestedOn') };
+        const dateTitle = state.view === 'markers' || state.view === 'pendingRequests' ? titles[state.view] : t('csv.followedOn');
+        // Markers are the ones of today, whatever snapshot is open.
+        const day = state.view === 'markers' ? stampOf(new Date()) : loaded().current.date;
+        const list = state.view.replace(/[A-Z]/g, (letter) => '-' + letter.toLowerCase());
+        const name = App.slug + '-' + list + '-' + day + '.csv';
+
+        download(name, App.csv.accounts(state.account, rows, dateTitle, navigator.languages[0]), 'text/csv');
+        notify(t('csv.exported', { count: rows.length, file: name }));
     }
 
     /** @type {FilesModule['removeSnapshot']} */
@@ -162,6 +194,7 @@
     App.files = {
         importFiles: importFiles,
         exportMarkers: exportMarkers,
+        exportList: exportList,
         removeSnapshot: removeSnapshot
     };
 }(globalThis.App));

@@ -1,9 +1,10 @@
-# Personal data: never commit exports or markers files
+# Personal data: never commit exports, markers files or lists
 /snapshots/*
 !/snapshots/.gitkeep
 instagram-*.zip
 *-markers-*.json
 *-marcatori-*.json
+followgraphy-*.csv
 /.idea/
 /node_modules/
 
