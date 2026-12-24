@@ -1,0 +1,899 @@
+/**
+ * User interface. Everything read from files is inserted as text, never as HTML.
+ */
+(function (App, $) {
+    'use strict';
+
+    const t = App.i18n.t;
+    const PAGE_SIZE = 100;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const MAX_JSON_BYTES = 20 * 1024 * 1024;
+
+    const STATUSES = ['whitelist', 'unfollow', 'later', 'deactivated'];
+
+    // Tone of the automatic check on "to unfollow" markers, by outcome.
+    const CHECK_TONES = {
+        waiting: 'muted',
+        pending: 'warn',
+        refollowed: 'warn',
+        renamed: 'warn',
+        unfollowed: 'ok',
+        vanished: 'ok',
+        unknown: 'ok'
+    };
+
+    // Lists by section. Titles and descriptions are in the language files.
+    const SECTIONS = {
+        situation: ['notFollowingBack', 'fans', 'mutuals', 'pendingRequests'],
+        changes: ['lostFollowers', 'newFollowers', 'returnedFollowers', 'stoppedFollowing', 'newFollowing']
+    };
+    const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
+
+    const state = {
+        snapshots: [],
+        account: null,
+        currentId: null,
+        baseId: null,
+        view: 'overview',
+        filter: 'all',
+        search: '',
+        sort: 'newest',
+        minDays: 0,
+        limit: PAGE_SIZE,
+        lastExport: 0,
+        persistent: true,
+        openNote: null,
+        data: null
+    };
+
+    const number = App.i18n.number;
+    const dayLabel = (snapshot) => App.i18n.date(new Date(snapshot.date + 'T12:00:00'));
+
+    /** Creates an element whose content is always plain text. */
+    function el(tag, className, text) {
+        const $element = $(document.createElement(tag));
+
+        if (className) {
+            $element.addClass(className);
+        }
+
+        return text === undefined ? $element : $element.text(text);
+    }
+
+    function button(text, className) {
+        return el('button', className, text).attr('type', 'button');
+    }
+
+    function badge(text, tone) {
+        return el('span', 'badge ' + tone, text);
+    }
+
+    // --- Data -------------------------------------------------------------
+
+    function accountSnapshots() {
+        return state.snapshots.filter((item) => item.account === state.account);
+    }
+
+    function latest() {
+        const list = accountSnapshots();
+
+        return list[list.length - 1] || null;
+    }
+
+    function find(id) {
+        return state.snapshots.find((item) => item.id === id) || null;
+    }
+
+    /** Picks a valid account, snapshot and comparison after any change. */
+    function normalizeSelection() {
+        state.snapshots.sort((a, b) => a.time - b.time);
+
+        if (!state.snapshots.some((item) => item.account === state.account)) {
+            const last = state.snapshots[state.snapshots.length - 1];
+            state.account = last ? last.account : null;
+        }
+
+        const list = accountSnapshots();
+
+        if (!list.some((item) => item.id === state.currentId)) {
+            state.currentId = list.length ? list[list.length - 1].id : null;
+        }
+
+        const index = list.findIndex((item) => item.id === state.currentId);
+        const baseIndex = list.findIndex((item) => item.id === state.baseId);
+
+        if (baseIndex < 0 || baseIndex >= index) {
+            state.baseId = index > 0 ? list[index - 1].id : null;
+        }
+    }
+
+    /** Renames found between each snapshot and the following one. */
+    function allRenames() {
+        const list = accountSnapshots();
+        const found = new Map();
+
+        list.slice(1).forEach((snapshot, index) => {
+            App.analysis.detectRenames(list[index], snapshot).forEach((item) => {
+                found.set(App.analysis.renameKey(item.from, item.to), Object.assign({ snapshot: snapshot }, item));
+            });
+        });
+
+        return [...found.values()].reverse();
+    }
+
+    function compute() {
+        normalizeSelection();
+        const current = find(state.currentId);
+        const base = find(state.baseId);
+
+        if (!current) {
+            state.data = null;
+
+            return;
+        }
+
+        const renames = allRenames();
+
+        state.data = {
+            current: current,
+            base: base,
+            latest: latest(),
+            renames: renames,
+            renamedFrom: new Set(renames
+                .filter((item) => App.markers.decision(state.account, item) === '')
+                .map((item) => item.from)),
+            lists: Object.assign(
+                App.analysis.describe(current),
+                base ? App.analysis.compare(base, current, App.markers.rejectedKeys(state.account)) : {}
+            )
+        };
+    }
+
+    function checkOf(username, marker) {
+        return App.analysis.checkUnfollow(username, marker, state.data.latest, state.data.renamedFrom);
+    }
+
+    function isOldEnough(row) {
+        return state.view !== 'notFollowingBack' || !row.timestamp
+            || state.data.current.time - row.timestamp * 1000 >= state.minDays * DAY_MS;
+    }
+
+    function matchesFilter(username, filter) {
+        const marker = App.markers.get(state.account, username);
+        const status = marker ? marker.status : '';
+
+        return filter === 'all' || (filter === 'todo' ? status === '' : status === filter);
+    }
+
+    function sortRows(rows) {
+        const byName = (a, b) => a.username.localeCompare(b.username);
+        const orders = {
+            newest: (a, b) => b.timestamp - a.timestamp || byName(a, b),
+            oldest: (a, b) => a.timestamp - b.timestamp || byName(a, b),
+            name: byName
+        };
+
+        return rows.slice().sort(orders[state.sort]);
+    }
+
+    // --- Notices ----------------------------------------------------------
+
+    function notify(lines, undo) {
+        const $notice = $('#notice').empty().prop('hidden', false);
+        const $text = el('div', 'notice-text').appendTo($notice);
+
+        [].concat(lines).forEach((line) => el('p', '', line).appendTo($text));
+
+        if (undo) {
+            button(t('action.undo')).on('click', undo).appendTo($notice);
+        }
+
+        button(t('action.close')).on('click', () => $notice.prop('hidden', true)).appendTo($notice);
+    }
+
+    function reportFailure(error) {
+        window.console.error(error);
+        notify(t('notice.failure', { message: error && error.message ? error.message : '?' }));
+    }
+
+    // --- Actions ----------------------------------------------------------
+
+    function go(view) {
+        state.view = view;
+        state.filter = view === 'notFollowingBack' ? 'todo' : 'all';
+        state.search = '';
+        state.limit = PAGE_SIZE;
+        state.openNote = null;
+        render();
+        window.scrollTo(0, 0);
+        document.getElementById('main').focus({ preventScroll: true });
+    }
+
+    async function setMarker(username, changes, message) {
+        const known = App.markers.get(state.account, username);
+        const account = state.account;
+
+        await App.markers.update(account, username, changes, latest().time);
+        compute();
+        render();
+        notify(message, () => {
+            App.markers.restore(account, username, known).then(() => {
+                compute();
+                render();
+                notify(t('notice.undone', { username: username }));
+            }).catch(reportFailure);
+        });
+    }
+
+    async function importMarkers(file, result) {
+        const content = App.markers.parse(await file.text());
+
+        if (!content) {
+            return false;
+        }
+
+        result.markers += await App.markers.importFile(content);
+        result.markerFiles += 1;
+
+        if (content.exportedAt > state.lastExport) {
+            state.lastExport = content.exportedAt;
+            await App.storage.putAll('settings', [{ name: 'lastExport', value: state.lastExport }]);
+        }
+
+        return true;
+    }
+
+    /**
+     * Reads zips and markers files. From a folder, files that clearly belong to
+     * something else are skipped; files picked one by one are always tried.
+     */
+    async function importFiles(files, fromFolder) {
+        const result = { added: [], known: 0, markers: 0, markerFiles: 0, ignored: 0, problems: [] };
+
+        notify(t('notice.reading'));
+
+        for (const file of files) {
+            const isZip = /\.zip$/i.test(file.name);
+
+            if (isZip && fromFolder && !/^instagram-/i.test(file.name)) {
+                result.ignored += 1;
+                continue;
+            }
+
+            try {
+                if (isZip) {
+                    const snapshot = await App.parser.parseZip(file);
+
+                    if (find(snapshot.id)) {
+                        result.known += 1;
+                    } else {
+                        await App.storage.putAll('snapshots', [snapshot]);
+                        state.snapshots.push(snapshot);
+                        result.added.push(snapshot);
+
+                        if (snapshot.skipped) {
+                            result.problems.push(t('import.skipped', { file: file.name, count: snapshot.skipped }));
+                        }
+                    }
+                } else if (/\.json$/i.test(file.name) && file.size <= MAX_JSON_BYTES) {
+                    if (!await importMarkers(file, result) && !fromFolder) {
+                        result.problems.push(t('import.notMarkers', { file: file.name }));
+                    }
+                } else if (!fromFolder) {
+                    result.problems.push(t('import.notSupported', { file: file.name }));
+                }
+            } catch (error) {
+                window.console.error(error);
+                result.problems.push(t(
+                    error instanceof App.parser.ImportError ? error.code : 'error.generic',
+                    Object.assign({ file: file.name }, error.params)
+                ));
+            }
+        }
+
+        if (result.added.length) {
+            const newest = result.added.reduce((a, b) => (b.time > a.time ? b : a));
+            state.account = newest.account;
+            state.currentId = null;
+            state.baseId = null;
+            state.view = 'overview';
+        }
+
+        compute();
+        render();
+        notify(importSummary(result));
+    }
+
+    function importSummary(result) {
+        const lines = [];
+
+        if (result.added.length) {
+            lines.push(t('import.added', { count: result.added.length }));
+        }
+
+        if (result.known) {
+            lines.push(t('import.known', { count: result.known }));
+        }
+
+        if (result.markerFiles) {
+            lines.push(result.markers
+                ? t('import.markers', { count: result.markers })
+                : t('import.markersKnown'));
+        }
+
+        if (result.ignored) {
+            lines.push(t('import.ignored', { count: result.ignored }));
+        }
+
+        lines.push(...result.problems);
+
+        return lines.length ? lines : [t('import.nothing')];
+    }
+
+    async function exportMarkers() {
+        const now = new Date();
+        const stamp = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+            .map((part) => String(part).padStart(2, '0')).join('-');
+        const url = URL.createObjectURL(new Blob([App.markers.serialize()], { type: 'application/json' }));
+        const link = document.createElement('a');
+
+        link.href = url;
+        link.download = App.slug + '-markers-' + stamp + '.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+        state.lastExport = now.getTime();
+        await App.storage.putAll('settings', [{ name: 'lastExport', value: state.lastExport }]);
+        render();
+        notify(t('notice.exported'));
+    }
+
+    async function removeSnapshot(snapshot) {
+        if (!window.confirm(t('snapshots.confirmRemove', { date: dayLabel(snapshot) }))) {
+            return;
+        }
+
+        await App.storage.remove('snapshots', snapshot.id);
+        state.snapshots = state.snapshots.filter((item) => item.id !== snapshot.id);
+        compute();
+        render();
+        notify(t('snapshots.removed', { date: dayLabel(snapshot) }));
+    }
+
+    // --- Rendering --------------------------------------------------------
+
+    function renderHeader() {
+        const hasData = Boolean(state.data);
+        const accounts = [...new Set(state.snapshots.map((item) => item.account))].sort();
+        const list = accountSnapshots();
+        const index = list.findIndex((item) => item.id === state.currentId);
+        const days = list.map((item) => item.date);
+        const label = (item) => dayLabel(item) + (days.filter((day) => day === item.date).length > 1
+            ? ' (' + (list.filter((other) => other.date === item.date).indexOf(item) + 1) + ')'
+            : '');
+        const fill = ($select, items, selected) => {
+            $select.empty();
+            items.forEach((item) => el('option', '', item[1]).val(item[0]).appendTo($select));
+            $select.val(selected);
+        };
+        const unsaved = App.markers.changedSince(state.lastExport);
+
+        $('#selectors').prop('hidden', !hasData);
+        $('#account-field').prop('hidden', accounts.length < 2);
+        fill($('#account'), accounts.map((name) => [name, '@' + name]), state.account);
+        fill($('#current'), list.map((item) => [item.id, label(item)]).reverse(), state.currentId);
+        fill($('#base'), index > 0
+            ? list.slice(0, index).map((item) => [item.id, label(item)]).reverse()
+            : [['', t('header.noBase')]], state.baseId || '');
+        $('#base').prop('disabled', index < 1);
+        $('#export-markers')
+            .prop('hidden', !hasData)
+            .text(t('action.exportMarkers') + (unsaved ? ' (' + number(unsaved) + ')' : ''))
+            .attr('title', unsaved ? t('header.unsaved', { count: unsaved }) : t('header.saved'));
+    }
+
+    function renderNav() {
+        const $nav = $('#nav').empty().prop('hidden', !state.data);
+
+        if (!state.data) {
+            return;
+        }
+
+        const addItem = ($list, view, title, count) => {
+            const $button = button('', '').append(el('span', '', title));
+
+            if (count !== undefined) {
+                $button.append(el('span', 'count', number(count)));
+            }
+
+            if (state.view === view) {
+                $button.attr('aria-current', 'page');
+            }
+
+            $button.on('click', () => go(view)).appendTo(el('li').appendTo($list));
+        };
+        const addGroup = (title) => {
+            if (title) {
+                el('h2', '', title).appendTo($nav);
+            }
+
+            return el('ul').appendTo($nav);
+        };
+
+        addItem(addGroup(''), 'overview', t('overview.title'));
+
+        Object.entries(SECTIONS).forEach(([section, views]) => {
+            if (section === 'changes' && !state.data.base) {
+                return;
+            }
+
+            const $list = addGroup(t('section.' + section));
+
+            views.forEach((view) => addItem($list, view, t(view + '.title'), state.data.lists[view].length));
+        });
+
+        const $manage = addGroup(t('section.manage'));
+        addItem($manage, 'markers', t('markers.title'), App.markers.active(state.account).length);
+        addItem($manage, 'renames', t('renames.title'), state.data.renames.length);
+        addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
+    }
+
+    function heading(title, help) {
+        const $head = el('div', 'page-head').append(el('h2', '', title));
+
+        if (help) {
+            $head.append(el('p', 'help', help));
+        }
+
+        return $head;
+    }
+
+    function renderWelcome($main) {
+        const $steps = el('ol', 'steps');
+
+        ['welcome.step1', 'welcome.step2', 'welcome.step3', 'welcome.step4'].forEach((key) => el('li', '', t(key)).appendTo($steps));
+
+        $main.append(el('section', 'welcome').append(
+            el('h2', '', t('welcome.title')),
+            $steps,
+            button(t('action.loadFolder'), 'primary').on('click', () => $('#folder-input').trigger('click')),
+            el('p', 'help', t('welcome.privacy'))
+        ));
+    }
+
+    function renderOverview($main) {
+        const data = state.data;
+        const base = data.base;
+        const mutualCount = (snapshot) => App.analysis.describe(snapshot).mutuals.length;
+        const mutuals = data.lists.mutuals.length;
+        const followers = data.current.lists.followers.size;
+        const following = data.current.lists.following.size;
+        const $cards = el('dl', 'totals');
+        const addTotal = (title, value, before) => {
+            const $value = el('dd', '', number(value));
+
+            if (before !== null) {
+                const delta = value - before;
+                $value.append(el('span', 'delta', delta === 0 ? t('overview.unchanged') : (delta > 0 ? '+' : '−') + number(Math.abs(delta))));
+            }
+
+            el('div').append(el('dt', '', title), $value).appendTo($cards);
+        };
+
+        addTotal(t('overview.followers'), followers, base ? base.lists.followers.size : null);
+        addTotal(t('overview.following'), following, base ? base.lists.following.size : null);
+        addTotal(t('mutuals.title'), mutuals, base ? mutualCount(base) : null);
+
+        $main.append(heading('@' + state.account, base
+            ? t('overview.compared', { date: dayLabel(data.current), base: dayLabel(base) })
+            : t('overview.single', { date: dayLabel(data.current) })), $cards);
+
+        const $alerts = el('ul', 'alerts');
+        const addAlert = (text, view, tone, filter) => {
+            const $button = button(text, tone).on('click', () => {
+                go(view);
+
+                if (filter) {
+                    state.filter = filter;
+                    render();
+                }
+            });
+
+            el('li').append($button).appendTo($alerts);
+        };
+
+        if (base) {
+            const lost = data.lists.lostFollowers;
+            const kept = lost.filter((row) => matchesFilter(row.username, 'whitelist'));
+
+            if (kept.length) {
+                addAlert(t('alert.whitelistLost', { count: kept.length }), 'lostFollowers', 'warn', 'whitelist');
+            }
+
+            if (lost.length) {
+                addAlert(t('alert.lost', { count: lost.length }), 'lostFollowers', '');
+            }
+        }
+
+        const todo = data.lists.notFollowingBack.filter((row) => matchesFilter(row.username, 'todo')).length;
+        const checks = App.markers.active(state.account)
+            .filter((item) => item.status === 'unfollow')
+            .map((item) => checkOf(item.username, item));
+        const pending = checks.filter((item) => CHECK_TONES[item] === 'warn').length;
+        const done = checks.filter((item) => CHECK_TONES[item] === 'ok').length;
+        const undecided = data.renamedFrom.size;
+
+        if (todo) {
+            addAlert(t('alert.todo', { count: todo }), 'notFollowingBack', '');
+        }
+
+        if (pending) {
+            addAlert(t('alert.pending', { count: pending }), 'markers', 'warn', 'unfollow');
+        }
+
+        if (done) {
+            addAlert(t('alert.done', { count: done }), 'markers', '', 'unfollow');
+        }
+
+        if (undecided) {
+            addAlert(t('alert.renames', { count: undecided }), 'renames', '');
+        }
+
+        if ($alerts.children().length) {
+            $main.append(el('h3', '', t('overview.alerts')), $alerts);
+        }
+    }
+
+    function noteEditor(username, note) {
+        const $input = el('input').attr({
+            type: 'text',
+            maxlength: App.markers.MAX_NOTE,
+            'aria-label': t('note.label', { username: username })
+        }).val(note);
+
+        return el('form', 'note-form').append($input, el('button', '', t('action.save')).attr('type', 'submit'))
+            .on('submit', (event) => {
+                event.preventDefault();
+                state.openNote = null;
+                setMarker(username, { note: $input.val().trim() }, t('note.saved', { username: username })).catch(reportFailure);
+            });
+    }
+
+    function renderRow(row) {
+        const marker = App.markers.get(state.account, row.username) || { status: '', note: '' };
+        const $info = el('div', 'who');
+        const $meta = el('p', 'meta');
+        const $actions = el('div', 'marks').attr({ role: 'group', 'aria-label': t('markers.of', { username: row.username }) });
+
+        if (row.username.startsWith(App.analysis.DELETED_PREFIX)) {
+            $info.append(el('span', 'username', '@' + row.username));
+            $meta.append(badge(t('badge.deleted'), 'muted'));
+        } else {
+            $info.append(el('a', 'username', '@' + row.username).attr({
+                href: 'https://www.instagram.com/' + encodeURIComponent(row.username) + '/',
+                target: '_blank',
+                rel: 'noopener noreferrer'
+            }));
+        }
+
+        if (row.timestamp) {
+            $meta.append(el('span', '', t(state.view + '.date', { date: App.i18n.date(new Date(row.timestamp * 1000)) })));
+        }
+
+        if (row.reason) {
+            $meta.append(badge(t('gone.' + row.reason), row.reason === 'vanished' ? 'warn' : 'muted'));
+        }
+
+        if (row.vanished) {
+            $meta.append(badge(t('badge.maybeVanished'), 'warn'));
+        }
+
+        if (marker.status === 'unfollow') {
+            const check = checkOf(row.username, marker);
+            $meta.append(badge(t('check.' + check), CHECK_TONES[check]));
+        }
+
+        $info.append($meta);
+
+        if (marker.note && state.openNote !== row.username) {
+            $info.append(el('p', 'note', marker.note));
+        }
+
+        STATUSES.forEach((status) => {
+            const active = marker.status === status;
+            const params = { username: row.username, marker: t('status.' + status) };
+
+            button(params.marker, 'mark').attr('aria-pressed', String(active)).on('click', () => {
+                setMarker(row.username, { status: active ? '' : status },
+                    t(active ? 'notice.unmarked' : 'notice.marked', params)).catch(reportFailure);
+            }).appendTo($actions);
+        });
+
+        button(t('action.note'), 'mark').attr('aria-expanded', String(state.openNote === row.username)).on('click', () => {
+            state.openNote = state.openNote === row.username ? null : row.username;
+            render();
+            $('.note-form input').trigger('focus');
+        }).appendTo($actions);
+
+        const $row = el('li', 'row').append($info, $actions);
+
+        return state.openNote === row.username ? $row.append(noteEditor(row.username, marker.note)) : $row;
+    }
+
+    /** Fills only the rows, so that typing in the search box keeps the focus. */
+    function renderRows($container, allRows) {
+        const search = state.search.trim().replace(/^@/, '').toLowerCase();
+        const rows = sortRows(allRows.filter((row) => isOldEnough(row) && matchesFilter(row.username, state.filter)
+            && row.username.toLowerCase().includes(search)));
+
+        $container.empty().append(el('p', 'result-count', t('list.count', { count: rows.length })));
+
+        if (!rows.length) {
+            $container.append(el('p', 'empty', t(allRows.length ? 'list.noMatch' : 'list.empty')));
+
+            return;
+        }
+
+        const $list = el('ul', 'rows').appendTo($container);
+        rows.slice(0, state.limit).forEach((row) => $list.append(renderRow(row)));
+
+        if (rows.length > state.limit) {
+            button(t('list.more', { count: Math.min(PAGE_SIZE, rows.length - state.limit) }), 'more').on('click', () => {
+                state.limit += PAGE_SIZE;
+                renderRows($container, allRows);
+            }).appendTo($container);
+        }
+    }
+
+    function renderList($main, rows) {
+        const $rows = el('div');
+        const refresh = () => {
+            state.limit = PAGE_SIZE;
+            renderRows($rows, rows);
+        };
+        const $search = el('input').attr({ type: 'search', placeholder: t('list.search'), 'aria-label': t('list.search') })
+            .val(state.search).on('input', function () {
+                state.search = this.value;
+                refresh();
+            });
+        const $sort = el('select').attr('aria-label', t('list.sort'));
+        const $tools = el('div', 'tools').append($search, $sort);
+        const $filters = el('div', 'filters').attr({ role: 'group', 'aria-label': t('list.filter') });
+
+        ['newest', 'oldest', 'name']
+            .forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
+        $sort.val(state.sort).on('change', function () {
+            state.sort = this.value;
+            refresh();
+        });
+
+        if (state.view === 'notFollowingBack') {
+            const $days = el('input').attr({ type: 'number', min: 0, max: 3650 }).val(state.minDays).on('input', function () {
+                state.minDays = Math.max(0, Number(this.value) || 0);
+                App.storage.putAll('settings', [{ name: 'minDays', value: state.minDays }]).catch(reportFailure);
+                refresh();
+            });
+
+            $tools.append(el('label', 'days').append(document.createTextNode(t('list.minDays') + ' '), $days));
+        }
+
+        ['all', 'todo', ...STATUSES].forEach((filter) => {
+            if (state.view === 'markers' && filter === 'todo') {
+                return;
+            }
+
+            const count = rows.filter((row) => isOldEnough(row) && matchesFilter(row.username, filter)).length;
+
+            button(t('status.' + filter) + ' ' + number(count), 'chip').attr('aria-pressed', String(state.filter === filter)).on('click', () => {
+                state.filter = filter;
+                state.limit = PAGE_SIZE;
+                render();
+            }).appendTo($filters);
+        });
+
+        $main.append(heading(t(state.view + '.title'), t(state.view + '.help')), $tools, $filters, $rows);
+        renderRows($rows, rows);
+    }
+
+    function renderMarkers($main) {
+        const rows = App.markers.active(state.account).map((item) => ({
+            username: item.username,
+            timestamp: Math.round((item.markedAt || item.updatedAt) / 1000)
+        }));
+
+        renderList($main, rows);
+    }
+
+    function renderRenames($main) {
+        const $list = el('ul', 'rows');
+        const decide = (item, decision, message) => () => {
+            App.markers.decideRename(state.account, item, decision).then(() => {
+                compute();
+                render();
+                notify(message);
+            }).catch(reportFailure);
+        };
+
+        state.data.renames.forEach((item) => {
+            const decision = App.markers.decision(state.account, item);
+            const isDeleted = item.to.startsWith(App.analysis.DELETED_PREFIX);
+            const $actions = el('div', 'marks');
+
+            if (decision) {
+                $actions.append(
+                    badge(t('renames.' + decision), decision === 'confirmed' ? 'ok' : 'muted'),
+                    button(t('renames.reset')).on('click', decide(item, '', t('renames.resetDone')))
+                );
+            } else {
+                $actions.append(
+                    button(t('renames.confirm')).on('click', decide(item, 'confirmed', t('renames.confirmDone'))),
+                    button(t('renames.reject')).on('click', decide(item, 'rejected', t('renames.rejectDone')))
+                );
+            }
+
+            $list.append(el('li', 'row').append(
+                el('div', 'who').append(
+                    el('p', 'username', '@' + item.from + ' → @' + item.to),
+                    el('p', 'meta').append(
+                        el('span', '', t('renames.seen', { date: dayLabel(item.snapshot) })),
+                        isDeleted ? badge(t('badge.deleted'), 'muted') : null
+                    )
+                ),
+                $actions
+            ));
+        });
+
+        $main.append(
+            heading(t('renames.title'), t('renames.help')),
+            state.data.renames.length ? $list : el('p', 'empty', t('renames.empty'))
+        );
+    }
+
+    function renderSnapshots($main) {
+        const $body = el('tbody');
+        const $head = el('tr');
+
+        [t('snapshots.date'), t('overview.followers'), t('overview.following'), t('snapshots.file'), ''].forEach((title) => el('th', '', title).attr('scope', 'col').appendTo($head));
+
+        accountSnapshots().reverse().forEach((item) => {
+            el('tr').append(
+                el('td', '', dayLabel(item)),
+                el('td', 'num', number(item.lists.followers.size)),
+                el('td', 'num', number(item.lists.following.size)),
+                el('td', 'file', item.fileName),
+                el('td').append(button(t('action.remove')).attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
+                    .on('click', () => removeSnapshot(item).catch(reportFailure)))
+            ).appendTo($body);
+        });
+
+        $main.append(
+            heading(t('snapshots.title'), t('snapshots.help')),
+            el('div', 'table-wrap').append(el('table').append(el('thead').append($head), $body))
+        );
+    }
+
+    /** Translates the static part of the page. */
+    function renderLanguage() {
+        document.documentElement.lang = App.i18n.language();
+        $('#language').val(App.i18n.language());
+        $('[data-i18n]').each((index, element) => {
+            element.textContent = t(element.dataset.i18n);
+        });
+        $('[data-i18n-label]').each((index, element) => {
+            element.setAttribute('aria-label', t(element.dataset.i18nLabel));
+        });
+    }
+
+    function render() {
+        const $main = $('#main').empty();
+
+        renderLanguage();
+        renderHeader();
+
+        if (state.data && LIST_VIEWS.includes(state.view) && !state.data.lists[state.view]) {
+            state.view = 'overview';
+        }
+
+        renderNav();
+
+        if (!state.persistent) {
+            $main.append(el('p', 'banner', t('notice.notPersistent')));
+        }
+
+        if (!state.data) {
+            renderWelcome($main);
+        } else if (state.view === 'overview') {
+            renderOverview($main);
+        } else if (state.view === 'markers') {
+            renderMarkers($main);
+        } else if (state.view === 'renames') {
+            renderRenames($main);
+        } else if (state.view === 'snapshots') {
+            renderSnapshots($main);
+        } else {
+            renderList($main, state.data.lists[state.view]);
+        }
+    }
+
+    // --- Startup ----------------------------------------------------------
+
+    function select(changes) {
+        Object.assign(state, changes, { limit: PAGE_SIZE, openNote: null });
+        compute();
+        render();
+    }
+
+    function bindEvents() {
+        const pick = (input, fromFolder) => {
+            $(input).on('change', function () {
+                const files = [...this.files];
+                this.value = '';
+
+                if (files.length) {
+                    importFiles(files, fromFolder).catch(reportFailure);
+                }
+            });
+        };
+
+        $('#load-folder').on('click', () => $('#folder-input').trigger('click'));
+        $('#load-files').on('click', () => $('#files-input').trigger('click'));
+        $('#export-markers').on('click', () => exportMarkers().catch(reportFailure));
+        pick('#folder-input', true);
+        pick('#files-input', false);
+
+        $('#language').on('change', function () {
+            App.i18n.use(this.value);
+            App.storage.putAll('settings', [{ name: 'language', value: this.value }]).catch(reportFailure);
+            $('#notice').prop('hidden', true);
+            render();
+        });
+        $('#account').on('change', function () {
+            select({ account: this.value, currentId: null, baseId: null });
+        });
+        $('#current').on('change', function () {
+            select({ currentId: this.value, baseId: null });
+        });
+        $('#base').on('change', function () {
+            select({ baseId: this.value });
+        });
+
+        document.addEventListener('dragover', (event) => event.preventDefault());
+        document.addEventListener('drop', (event) => {
+            event.preventDefault();
+            const files = [...event.dataTransfer.files];
+
+            if (files.length) {
+                importFiles(files, false).catch(reportFailure);
+            }
+        });
+    }
+
+    async function start() {
+        App.i18n.use(App.i18n.detect(navigator.languages));
+        document.title = App.name;
+        $('#app-name').text(App.name);
+        App.i18n.available().forEach((item) => el('option', '', item.name).val(item.code).appendTo('#language'));
+        bindEvents();
+        renderLanguage();
+
+        state.persistent = await App.storage.init();
+        const saved = await App.storage.loadAll();
+        const setting = (name) => (saved.settings.find((item) => item.name === name) || { value: 0 }).value;
+
+        state.snapshots = saved.snapshots;
+        state.lastExport = setting('lastExport');
+        state.minDays = setting('minDays');
+
+        if (setting('language')) {
+            App.i18n.use(setting('language'));
+        }
+
+        App.markers.load(saved);
+        compute();
+        render();
+    }
+
+    $(() => start().catch(reportFailure));
+}(globalThis.App, globalThis.jQuery));

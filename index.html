@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- No network access at all: data can never leave this computer. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Followgraphy</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4fd8'/%3E%3Cpath d='M9 8v16M9 17l9-9M13 14l9 10' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1 class="brand" id="app-name"></h1>
+        <div class="selectors" id="selectors" hidden>
+            <label id="account-field"><span data-i18n="header.account">Account</span> <select id="account"></select></label>
+            <label><span data-i18n="header.snapshot">Snapshot</span> <select id="current"></select></label>
+            <label><span data-i18n="header.base">Compare with</span> <select id="base"></select></label>
+        </div>
+        <div class="actions">
+            <button type="button" class="primary" id="load-folder" data-i18n="action.loadFolder">Load folder</button>
+            <button type="button" id="load-files" data-i18n="action.addFiles">Add files</button>
+            <button type="button" id="export-markers" hidden>Export markers</button>
+            <select id="language" data-i18n-label="header.language" aria-label="Language"></select>
+        </div>
+        <input type="file" id="folder-input" webkitdirectory hidden data-i18n-label="header.folderInput" aria-label="Snapshots folder">
+        <input type="file" id="files-input" accept=".zip,.json" multiple hidden data-i18n-label="header.filesInput" aria-label="Zip or markers files">
+    </header>
+
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+    <div class="layout">
+        <nav id="nav" data-i18n-label="header.nav" aria-label="Lists" hidden></nav>
+        <main id="main" tabindex="-1"></main>
+    </div>
+
+    <noscript><p class="noscript">This app needs JavaScript.</p></noscript>
+
+    <script src="lib/jquery.slim.min.js"></script>
+    <script src="lib/jszip.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/lang/en.js"></script>
+    <script src="js/lang/it.js"></script>
+    <script src="js/parser.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/markers.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

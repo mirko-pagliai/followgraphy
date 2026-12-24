@@ -1,0 +1,70 @@
+# Followgraphy
+
+*[Read in English](README.md)*
+
+Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip di "Esporta le tue informazioni".
+
+Followgraphy è una pagina che funziona nel browser. Non richiede webserver, installazione o password di Instagram e non può collegarsi a internet: i dati restano sul tuo computer.
+
+![Riepilogo con dati inventati](docs/screenshot-it.png)
+
+## Funzioni
+
+- **Elenchi:** chi non ricambia, chi ti segue e tu no, reciproci, richieste in attesa.
+- **Confronto tra due snapshot:** chi ti ha defollowato, nuovi follower, chi ti ha riseguito, chi non segui più.
+- **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti.
+- **Cambi di nome:** l'app li propone; se confermi, il marcatore passa al nuovo nome.
+- **Lingue:** inglese e italiano, rilevate dal browser.
+
+## Per iniziare
+
+1. Scarica questo repository e decomprimilo.
+2. Da Instagram esporta solo "Follower e persone/Pagine seguite", in formato **JSON** e con l'intervallo di date più ampio ("Sempre" o "Dall'inizio").
+3. Metti lo zip ricevuto nella cartella `snapshots`, senza decomprimerlo né rinominarlo.
+4. Apri `index.html` con un doppio clic, premi **Carica cartella** e scegli `snapshots`.
+
+Ripeti i passi da 2 a 4 quando vuoi un nuovo snapshot. Ne servono almeno due per vedere chi ti ha defollowato.
+
+## Dove sono i dati
+
+Snapshot e marcatori sono salvati nel browser. Se i suoi dati vengono cancellati:
+
+- **Gli snapshot** tornano ricaricando la cartella, quindi conserva gli zip originali.
+- **I marcatori** tornano solo se li hai salvati: premi **Esporta marcatori** e sposta il file in `snapshots`. Viene letto insieme agli zip. Se ci sono più file, per ogni account vale la modifica più recente.
+
+Il browser può permettere ad altre pagine locali (`file://`) di leggere lo stesso archivio: apri solo file HTML locali di cui ti fidi.
+
+Il file `.gitignore` tiene fuori dal repository tutto il contenuto di `snapshots`.
+
+## Limiti
+
+- Chi ha disattivato l'account può comparire tra chi ti ha defollowato: l'export non permette di distinguerli.
+- I cambi di nome sono dedotti dalla data del follow, quindi vanno confermati.
+- Gli export in formato HTML non sono supportati.
+- Provata in Chrome su computer.
+
+## Sviluppo
+
+Non c'è nulla da compilare. I test usano dati inventati e richiedono solo Node.js 22 o successivo:
+
+```
+node --test
+```
+
+| Percorso | Contenuto |
+|---|---|
+| `js/config.js` | Nome e versione dell'app |
+| `js/i18n.js`, `js/lang/` | Traduzioni |
+| `js/parser.js` | Lettura degli zip |
+| `js/analysis.js` | Elenchi e confronti |
+| `js/markers.js` | Marcatori e cambi di nome |
+| `js/storage.js` | Salvataggio nel browser (IndexedDB) |
+| `js/app.js` | Interfaccia |
+
+Per aggiungere una lingua, copia `js/lang/en.js`, traduci i messaggi e aggiungi il nuovo file a `index.html`.
+
+## Licenza
+
+[MIT](LICENSE). La cartella `lib` contiene jQuery 4.1.0 (slim) e JSZip 3.10.1, ciascuna con la propria licenza.
+
+Followgraphy non è affiliata a Instagram o Meta.

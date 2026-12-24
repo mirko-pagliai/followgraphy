@@ -1,0 +1,70 @@
+# Followgraphy
+
+*[Leggi in italiano](README.it.md)*
+
+See how your Instagram followers change over time, using the zip files you get from Instagram's "Export your information".
+
+Followgraphy is a page that runs in your browser. It needs no web server, no installation and no Instagram password, and it is not allowed to connect to the internet: your data stays on your computer.
+
+![Overview with invented data](docs/screenshot-en.png)
+
+## Features
+
+- **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests.
+- **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
+- **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you.
+- **Username changes:** suggested by the app; once confirmed, the marker moves to the new username.
+- **Languages:** English and Italian, detected from the browser.
+
+## Getting started
+
+1. Download this repository and unzip it.
+2. On Instagram, export only "Followers and following", in **JSON** format, with the widest date range ("All time").
+3. Put the zip you receive in the `snapshots` folder. Do not unzip or rename it.
+4. Double-click `index.html`, press **Load folder** and select `snapshots`.
+
+Repeat steps 2 to 4 whenever you want a new snapshot. You need at least two to see who unfollowed you.
+
+## Where data is kept
+
+Snapshots and markers are saved in the browser. If its data is cleared:
+
+- **Snapshots** come back by loading the folder again, so keep the original zips.
+- **Markers** come back only if you saved them: press **Export markers** and move the file to `snapshots`. It is read together with the zips. With several files, the most recent change to each account wins.
+
+Browsers may let other local pages (`file://`) read the same storage: only open local HTML files you trust.
+
+The `.gitignore` file keeps everything in `snapshots` out of the repository.
+
+## Limits
+
+- Deactivated accounts can appear among those who unfollowed you: the export does not tell them apart.
+- Username changes are inferred from the follow date, so they need your confirmation.
+- Exports in HTML format are not supported.
+- Tested in Chrome on desktop.
+
+## Development
+
+There is nothing to build. Tests use invented data and need only Node.js 22 or later:
+
+```
+node --test
+```
+
+| Path | Content |
+|---|---|
+| `js/config.js` | App name and version |
+| `js/i18n.js`, `js/lang/` | Translations |
+| `js/parser.js` | Reading the zips |
+| `js/analysis.js` | Lists and comparisons |
+| `js/markers.js` | Markers and username changes |
+| `js/storage.js` | Saving in the browser (IndexedDB) |
+| `js/app.js` | Interface |
+
+To add a language, copy `js/lang/en.js`, translate the messages and add the new file to `index.html`.
+
+## License
+
+[MIT](LICENSE). The `lib` folder contains jQuery 4.1.0 (slim) and JSZip 3.10.1, each with its own license.
+
+Followgraphy is not affiliated with Instagram or Meta.
