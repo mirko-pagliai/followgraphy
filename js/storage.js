@@ -5,9 +5,10 @@
 (function (App) {
     'use strict';
 
-    const STORES = ['snapshots', 'markers', 'renames', 'settings'];
+    /** @type {IDBDatabase | null} */
     let database = null;
 
+    /** @returns {Promise<IDBDatabase>} */
     function open() {
         return new Promise((resolve, reject) => {
             const request = indexedDB.open(App.databaseName, 1);
@@ -23,14 +24,25 @@
         });
     }
 
-    /** Runs `action` in a transaction and resolves once it is really committed. */
+    /**
+     * Runs `action` in a transaction and resolves once it is really committed,
+     * with the result of the request if there is one. Without a database it does nothing.
+     *
+     * @template T
+     * @param {keyof SavedData} store
+     * @param {IDBTransactionMode} mode
+     * @param {(target: IDBObjectStore) => IDBRequest<T> | void} action
+     * @returns {Promise<T | undefined>}
+     */
     function run(store, mode, action) {
-        if (!database) {
-            return Promise.resolve([]);
+        const opened = database;
+
+        if (!opened) {
+            return Promise.resolve(undefined);
         }
 
         return new Promise((resolve, reject) => {
-            const transaction = database.transaction(store, mode);
+            const transaction = opened.transaction(store, mode);
             const request = action(transaction.objectStore(store));
 
             transaction.oncomplete = () => resolve(request ? request.result : undefined);
@@ -52,13 +64,15 @@
         },
 
         async loadAll() {
-            const result = {};
+            const all = async (/** @type {keyof SavedData} */ store) =>
+                await run(store, 'readonly', (target) => target.getAll()) || [];
 
-            for (const store of STORES) {
-                result[store] = await run(store, 'readonly', (target) => target.getAll());
-            }
-
-            return result;
+            return {
+                snapshots: await all('snapshots'),
+                markers: await all('markers'),
+                renames: await all('renames'),
+                settings: await all('settings')
+            };
         },
 
         putAll(store, records) {

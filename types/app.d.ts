@@ -1,0 +1,334 @@
+/**
+ * Types shared by the scripts in js/, for the type checker and the editors only:
+ * the app never loads this file.
+ *
+ * Each script adds one module to the global `App`. The interfaces below are the
+ * contracts of those modules: their functions refer to them with
+ * `@type {AnalysisModule['compare']}`, so that a signature is written only once.
+ */
+
+// --- Snapshots ------------------------------------------------------------
+
+type ExportFormat = 'json' | 'html';
+
+/** Username -> date of the follow or of the request, in seconds. 0 when the export has no date. */
+type AccountMap = Map<string, number>;
+
+/** The lists of an export. The last two are missing when the export does not have them. */
+interface SnapshotLists {
+    followers: AccountMap;
+    following: AccountMap;
+    recentlyUnfollowed?: AccountMap;
+    pendingRequests?: AccountMap;
+}
+
+type ListName = keyof SnapshotLists;
+
+/** An export, whatever its format: JSON and HTML give the same shape. Saved in the browser as it is. */
+interface Snapshot {
+    /** Equal for copies of the same export. */
+    id: string;
+    /** Account the export belongs to. */
+    account: string;
+    /**
+     * When the export was generated (milliseconds), by the clock of the zip read
+     * as UTC. The real moment is given by `App.analysis.momentOf`.
+     */
+    time: number;
+    /** Export date (YYYY-MM-DD). */
+    date: string;
+    /** Missing in the snapshots saved by the first versions: they were all JSON. */
+    format?: ExportFormat;
+    fileName: string;
+    /** Entries that could not be read. */
+    skipped: number;
+    lists: SnapshotLists;
+}
+
+/**
+ * One entry of a list as it is in the JSON exports. The HTML reader gives the same
+ * shape: there, a null timestamp is a date that cannot be understood.
+ */
+interface ExportEntry {
+    title?: string;
+    timestamp?: number | null;
+    string_list_data?: { href?: string; value?: string; timestamp?: number | null }[];
+    label_values?: { label?: string; value?: string }[];
+}
+
+// --- Markers --------------------------------------------------------------
+
+type MarkerStatus = 'whitelist' | 'unfollow' | 'later' | 'deactivated';
+
+/** Marker and note of an account, saved in the browser and in the markers files. */
+interface Marker {
+    /** Account the exports belong to. */
+    account: string;
+    /** Account the marker is about. */
+    username: string;
+    /** Empty when there is only a note, or when the marker was removed. */
+    status: MarkerStatus | '';
+    note: string;
+    /** Last change of the status (milliseconds). */
+    markedAt: number;
+    /** `time` of the latest snapshot when the status was changed. */
+    snapshotTime: number;
+    /** Last change of any kind (milliseconds): the most recent record wins. */
+    updatedAt: number;
+}
+
+/** Empty when undecided. */
+type RenameDecision = '' | 'confirmed' | 'rejected';
+
+/** What the user decided about a change of username. Saved as the markers. */
+interface RenameRecord {
+    account: string;
+    /** See `App.analysis.renameKey`. */
+    key: string;
+    from: string;
+    to: string;
+    decision: RenameDecision;
+    updatedAt: number;
+}
+
+interface MarkersFile {
+    exportedAt: number;
+    markers: Marker[];
+    renames: RenameRecord[];
+}
+
+// --- Lists and comparisons ------------------------------------------------
+
+type RenamePair = { from: string; to: string };
+
+type Rename = RenamePair & { timestamp: number };
+
+type GoneReason = 'unfollowed' | 'vanished' | 'unknown';
+
+type UnfollowCheck = GoneReason | 'waiting' | 'pending' | 'refollowed' | 'renamed';
+
+/** An account in a list. `timestamp` is in seconds, 0 when unknown. */
+interface Row {
+    username: string;
+    timestamp: number;
+    /** Only in `stoppedFollowing`. */
+    reason?: GoneReason;
+    /** Only in `lostFollowers`: the account may have disappeared by itself. */
+    vanished?: boolean;
+}
+
+type SituationList = 'notFollowingBack' | 'fans' | 'mutuals' | 'pendingRequests';
+
+type ChangesList = 'lostFollowers' | 'newFollowers' | 'returnedFollowers' | 'stoppedFollowing' | 'newFollowing';
+
+type SituationLists = Record<SituationList, Row[]>;
+
+type ChangesLists = Record<ChangesList, Row[]>;
+
+/** A snapshot, or a precise moment in milliseconds. */
+type Moment = Snapshot | { time: number; date?: undefined };
+
+/** The exact time of an event, or the two moments it happened between. */
+type EventTime =
+    | { time: number; from?: undefined; to?: undefined }
+    | { time?: undefined; from: Moment | null; to: Moment };
+
+type FollowList = 'followers' | 'following';
+
+type FollowEventType = 'started' | 'restarted' | 'stopped' | 'missing' | 'reappeared';
+
+/** `at` is only for sorting. */
+type FollowEvent = EventTime & {
+    list: FollowList;
+    type: FollowEventType;
+    at: number;
+    reason?: GoneReason | '';
+    rename?: undefined;
+};
+
+type AccountEvent = EventTime & {
+    list?: undefined;
+    type: 'requested' | 'renamed';
+    at: number;
+    reason?: undefined;
+    rename?: Rename;
+};
+
+type HistoryEvent = FollowEvent | AccountEvent;
+
+// --- Interface ------------------------------------------------------------
+
+type View = 'overview' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots';
+
+type Filter = 'all' | 'todo' | MarkerStatus;
+
+type SortOrder = 'oldest' | 'newest' | 'name';
+
+type Tone = 'muted' | 'warn' | 'ok';
+
+/** What the open page shows, computed again after any change. */
+interface PageData {
+    current: Snapshot;
+    base: Snapshot | null;
+    latest: Snapshot;
+    renames: (Rename & { snapshot: Snapshot })[];
+    /** Old usernames of the renames still to be confirmed. */
+    renamedFrom: Set<string>;
+    /** The changes are there only when there is a snapshot to compare with. */
+    lists: SituationLists & Partial<ChangesLists>;
+}
+
+interface PageState {
+    snapshots: Snapshot[];
+    /** Empty until there is a snapshot. */
+    account: string;
+    currentId: string | null;
+    baseId: string | null;
+    view: View;
+    filter: Filter;
+    search: string;
+    sort: SortOrder;
+    minDays: number;
+    limit: number;
+    lastExport: number;
+    language: string;
+    persistent: boolean;
+    /** Username whose note is being edited. */
+    openNote: string | null;
+    /** Usernames ticked in the open list. */
+    selected: Set<string>;
+    data: PageData | null;
+}
+
+interface ImportResult {
+    added: Snapshot[];
+    known: number;
+    markers: number;
+    markerFiles: number;
+    ignored: number;
+    problems: string[];
+}
+
+// --- Modules --------------------------------------------------------------
+
+/** Values for the placeholders of a message. `count` also selects the plural form. */
+type MessageParams = { count?: number; [name: string]: string | number | undefined };
+
+type Messages = Record<string, string>;
+
+interface I18nModule {
+    number(value: number): string;
+    add(code: string, messages: Messages): void;
+    available(): { code: string; name: string }[];
+    detect(preferred?: readonly string[]): string;
+    use(code: string, preferred?: readonly string[]): void;
+    language(): string;
+    date(date: Date): string;
+    t(key: string, params?: MessageParams): string;
+}
+
+interface HtmlReaderModule {
+    readEntries(html: string): ExportEntry[] | null;
+}
+
+interface ImportError extends Error {
+    /** Key of the translated message. */
+    code: string;
+    params: MessageParams;
+}
+
+interface ParserModule {
+    parseZip(file: File): Promise<Snapshot>;
+    fixEncoding(text: string): string;
+    ImportError: new (code: string, params?: MessageParams) => ImportError;
+    USERNAME: RegExp;
+}
+
+interface AnalysisModule {
+    DELETED_PREFIX: string;
+    momentOf(snapshot: Snapshot): number;
+    renameKey(from: string, to: string): string;
+    detectRenames(base: Snapshot, current: Snapshot): Rename[];
+    describe(snapshot: Snapshot): SituationLists;
+    compare(base: Snapshot, current: Snapshot, rejected: Set<string>): ChangesLists;
+    checkUnfollow(username: string, marker: Marker, latest: Snapshot | null, renamedFrom: Set<string>): UnfollowCheck;
+    accountHistory(snapshots: Snapshot[], username: string, rejected: Set<string>): { username: string; events: HistoryEvent[] };
+}
+
+type Setting = { name: string; value: string | number };
+
+/** What is saved in the browser, by store. */
+interface SavedData {
+    snapshots: Snapshot[];
+    markers: Marker[];
+    renames: RenameRecord[];
+    settings: Setting[];
+}
+
+interface StorageModule {
+    init(): Promise<boolean>;
+    loadAll(): Promise<SavedData>;
+    putAll<Store extends keyof SavedData>(store: Store, records: SavedData[Store]): Promise<void>;
+    remove(store: keyof SavedData, key: IDBValidKey): Promise<void>;
+}
+
+type MarkerChanges = Partial<Pick<Marker, 'status' | 'note'>>;
+
+interface MarkersModule {
+    MAX_NOTE: number;
+    isActive(marker: Marker | undefined): boolean;
+    active(account: string): Marker[];
+    get(account: string, username: string): Marker | undefined;
+    update(account: string, username: string, changes: MarkerChanges, snapshotTime: number): Promise<void>;
+    setStatus(account: string, usernames: string[], status: Marker['status'], snapshotTime: number): Promise<Marker[]>;
+    restore(account: string, username: string, known: Marker | undefined): Promise<void>;
+    clear(account: string): Promise<Marker[]>;
+    restoreAll(records: Marker[]): Promise<void>;
+    decideRename(account: string, rename: RenamePair, decision: RenameDecision): Promise<void>;
+    serialize(): string;
+    parse(text: string): MarkersFile | null;
+    load(records: Pick<SavedData, 'markers' | 'renames'>): void;
+    importFile(content: MarkersFile): Promise<number>;
+    decision(account: string, rename: RenamePair): RenameDecision;
+    rejectedKeys(account: string): Set<string>;
+    changedSince(time: number): number;
+}
+
+type Theme = 'light' | 'dark';
+
+interface ThemeModule {
+    current(): Theme;
+    toggle(): void;
+    onChange(listener: () => void): void;
+}
+
+interface AppModules {
+    name: string;
+    slug: string;
+    version: string;
+    databaseName: string;
+    markersFormat: string;
+    theme: ThemeModule;
+    i18n: I18nModule;
+    htmlReader: HtmlReaderModule;
+    parser: ParserModule;
+    analysis: AnalysisModule;
+    storage: StorageModule;
+    markers: MarkersModule;
+}
+
+declare var App: AppModules;
+
+// --- Libraries ------------------------------------------------------------
+
+interface ZipEntry {
+    name: string;
+    dir: boolean;
+    date: Date | null;
+    async(type: 'string'): Promise<string>;
+}
+
+/** Only what the app uses of JSZip. */
+declare var JSZip: {
+    loadAsync(data: ArrayBuffer): Promise<{ files: Record<string, ZipEntry> }>;
+};

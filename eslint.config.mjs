@@ -36,7 +36,7 @@ export default defineConfig([
         files: ['js/**/*.js'],
         languageOptions: {
             sourceType: 'script',
-            globals: { ...globals.browser, JSZip: 'readonly' }
+            globals: { ...globals.browser, JSZip: 'readonly', jQuery: 'readonly' }
         },
         rules: { strict: ['error', 'function'] }
     },

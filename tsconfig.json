@@ -1,0 +1,16 @@
+{
+    // Only checks the types: the app stays plain JavaScript and nothing is built.
+    "compilerOptions": {
+        "allowJs": true,
+        "checkJs": true,
+        "noEmit": true,
+        "strict": true,
+        "noImplicitReturns": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "target": "es2023",
+        "lib": ["es2023", "dom", "dom.iterable"],
+        "types": ["jquery"]
+    },
+    "include": ["js", "types"]
+}

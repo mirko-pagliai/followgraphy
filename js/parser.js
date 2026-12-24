@@ -1,16 +1,7 @@
 /**
  * Turns an Instagram export (zip) into a normalized snapshot.
  *
- * Snapshot shape:
- *   id        string   stable identifier, equal for copies of the same export
- *   account   string   account the export belongs to
- *   time      number   when the export was generated (milliseconds), by the clock
- *                      of the zip read as UTC: see App.analysis.momentOf
- *   date      string   export date (YYYY-MM-DD)
- *   format    string   format of the export (json or html)
- *   fileName  string
- *   skipped   number   entries that could not be read
- *   lists     object   list name -> Map(username -> timestamp in seconds)
+ * The shape of a snapshot is the type Snapshot, in types/app.d.ts.
  *
  * HTML exports have no seconds: their timestamps are rounded down to the minute.
  */
@@ -24,6 +15,7 @@
     const USERNAME_LABELS = ['username', 'nome utente', 'nombre de usuario', 'benutzername', 'nom d’utilisateur', 'nom d\'utilisateur'];
 
     // Followers can be split in several files: followers_1, followers_2...
+    /** @type {Record<ListName, RegExp>} */
     const LIST_FILES = {
         followers: /(?:^|\/)followers_\d+$/,
         following: /(?:^|\/)following(?:_\d+)?$/,
@@ -33,6 +25,10 @@
 
     /** Expected problem with a file. `code` is the key of the translated message. */
     class ImportError extends Error {
+        /**
+         * @param {string} code
+         * @param {MessageParams} [params]
+         */
         constructor(code, params) {
             super(code);
             this.code = code;
@@ -40,7 +36,11 @@
         }
     }
 
-    /** Instagram writes UTF-8 bytes as if they were Latin-1 characters. */
+    /**
+     * Instagram writes UTF-8 bytes as if they were Latin-1 characters.
+     *
+     * @type {ParserModule['fixEncoding']}
+     */
     function fixEncoding(text) {
         if (!/[\u0080-\u00ff]/.test(text) || /[\u0100-\uffff]/.test(text)) {
             return text;
@@ -54,6 +54,7 @@
         }
     }
 
+    /** @param {NonNullable<ExportEntry['label_values']>} labels */
     function usernameFromLabels(labels) {
         const known = labels.find((item) => item && typeof item.label === 'string'
             && USERNAME_LABELS.includes(fixEncoding(item.label).toLowerCase()));
@@ -62,13 +63,19 @@
         return item ? item.value : '';
     }
 
+    /** @param {string | undefined} href */
     function usernameFromHref(href) {
         const match = /instagram\.com\/(?:_u\/)?([A-Za-z0-9._]+)/.exec(href || '');
 
         return match ? match[1] : '';
     }
 
-    /** Reads one entry, whichever of the known shapes it has. */
+    /**
+     * Reads one entry, whichever of the known shapes it has.
+     *
+     * @param {ExportEntry} entry
+     * @returns {{ username: string, timestamp: number } | null}
+     */
     function readEntry(entry) {
         if (!entry || typeof entry !== 'object') {
             return null;
@@ -86,7 +93,12 @@
         return { username: username, timestamp: Number(data.timestamp || entry.timestamp) || 0 };
     }
 
-    /** The list is either the root itself or the only array inside the root object. */
+    /**
+     * The list is either the root itself or the only array inside the root object.
+     *
+     * @param {unknown} json
+     * @returns {ExportEntry[]}
+     */
     function findEntries(json) {
         if (Array.isArray(json)) {
             return json;
@@ -101,7 +113,14 @@
         return found;
     }
 
-    /** Entries of one file of the export, in the shape they have in JSON. */
+    /**
+     * Entries of one file of the export, in the shape they have in JSON.
+     *
+     * @param {string} text
+     * @param {ExportFormat} format
+     * @param {string} fileName
+     * @returns {ExportEntry[]}
+     */
     function parseEntries(text, format, fileName) {
         if (format === 'html') {
             const found = App.htmlReader.readEntries(text);
@@ -128,7 +147,12 @@
         return findEntries(json);
     }
 
-    /** FNV-1a hash: enough to recognize two copies of the same export. */
+    /**
+     * FNV-1a hash: enough to recognize two copies of the same export.
+     *
+     * @param {string} text
+     * @returns {string}
+     */
     function hash(text) {
         let value = 0x811c9dc5;
 
@@ -139,6 +163,7 @@
         return (value >>> 0).toString(16).padStart(8, '0');
     }
 
+    /** @type {ParserModule['parseZip']} */
     async function parseZip(file) {
         if (file.size > MAX_ZIP_BYTES) {
             throw new ImportError('error.tooLarge');
@@ -153,28 +178,31 @@
         }
 
         const entries = Object.values(zip.files).filter((entry) => !entry.dir);
-        const isFollowers = (extension) => (entry) => entry.name.endsWith(extension)
+        const isFollowers = (/** @type {string} */ extension) => (/** @type {ZipEntry} */ entry) => entry.name.endsWith(extension)
             && LIST_FILES.followers.test(entry.name.slice(0, -extension.length));
         // JSON is more precise: it wins if a zip has both.
         const format = !entries.some(isFollowers('.json')) && entries.some(isFollowers('.html')) ? 'html' : 'json';
         const extension = '.' + format;
         const files = entries.filter((entry) => entry.name.endsWith(extension));
+        /** @type {Partial<SnapshotLists>} */
         const lists = {};
         let skipped = 0;
         let generatedAt = 0;
 
-        for (const [name, pattern] of Object.entries(LIST_FILES)) {
+        for (const [name, pattern] of /** @type {[ListName, RegExp][]} */ (Object.entries(LIST_FILES))) {
             for (const entry of files.filter((item) => pattern.test(item.name.slice(0, -extension.length)))) {
-                const found = parseEntries(await entry.async('string'), format, entry.name.split('/').pop());
+                const found = parseEntries(await entry.async('string'), format, entry.name.replace(/^.*\//, ''));
 
-                lists[name] = lists[name] || new Map();
+                const list = lists[name] || new Map();
+
+                lists[name] = list;
                 generatedAt = Math.max(generatedAt, entry.date ? entry.date.getTime() : 0);
 
                 for (const raw of found) {
                     const item = readEntry(raw);
 
                     if (item) {
-                        lists[name].set(item.username, item.timestamp);
+                        list.set(item.username, item.timestamp);
                     } else {
                         skipped += 1;
                     }
@@ -182,7 +210,9 @@
             }
         }
 
-        if (!lists.followers || !lists.following) {
+        const { followers, following } = lists;
+
+        if (!followers || !following) {
             throw new ImportError('error.noLists');
         }
 
@@ -192,8 +222,8 @@
             ? generatedAt
             : (nameParts ? Date.parse(nameParts[2] + 'T12:00:00Z') : file.lastModified);
         const account = nameParts ? nameParts[1] : 'unknown';
-        const signature = ['followers', 'following']
-            .map((name) => [...lists[name]].map((pair) => pair.join(':')).join(',')).join('|');
+        const signature = [followers, following]
+            .map((list) => [...list].map((pair) => pair.join(':')).join(',')).join('|');
 
         return {
             id: [account, time, hash(signature)].join('|'),
@@ -203,7 +233,7 @@
             format: format,
             fileName: file.name,
             skipped: skipped,
-            lists: lists
+            lists: { ...lists, followers: followers, following: following }
         };
     }
 

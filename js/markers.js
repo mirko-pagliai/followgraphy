@@ -7,19 +7,40 @@
 (function (App) {
     'use strict';
 
+    /** @type {Marker['status'][]} */
     const STATUSES = ['', 'whitelist', 'unfollow', 'later', 'deactivated'];
     const MAX_NOTE = 500;
+    /** @type {Map<string, Marker>} */
     const markers = new Map();
+    /** @type {Map<string, RenameRecord>} */
     const renames = new Map();
 
-    const recordKey = (account, name) => account + '|' + name;
-    const isTime = (value) => Number.isFinite(value) && value >= 0;
+    const recordKey = (/** @type {string} */ account, /** @type {string} */ name) => account + '|' + name;
+    const isTime = (/** @type {number} */ value) => Number.isFinite(value) && value >= 0;
 
+    /**
+     * @param {string} account
+     * @param {string} username
+     * @returns {Marker}
+     */
+    function emptyMarker(account, username) {
+        return { account: account, username: username, status: '', note: '', markedAt: 0, snapshotTime: 0, updatedAt: 0 };
+    }
+
+    /** @type {MarkersModule['isActive']} */
     function isActive(marker) {
         return Boolean(marker && (marker.status || marker.note));
     }
 
-    /** Adds records that are newer than the known ones; returns those accepted. */
+    /**
+     * Adds records that are newer than the known ones; returns those accepted.
+     *
+     * @template {Marker | RenameRecord} T
+     * @param {Map<string, T>} target
+     * @param {T[]} records
+     * @param {(record: T) => string} nameOf
+     * @returns {T[]}
+     */
     function merge(target, records, nameOf) {
         return records.filter((record) => {
             const key = recordKey(record.account, nameOf(record));
@@ -35,25 +56,36 @@
         });
     }
 
-    const mergeMarkers = (records) => merge(markers, records, (record) => record.username);
-    const mergeRenames = (records) => merge(renames, records, (record) => record.key);
+    const mergeMarkers = (/** @type {Marker[]} */ records) => merge(markers, records, (record) => record.username);
+    const mergeRenames = (/** @type {RenameRecord[]} */ records) => merge(renames, records, (record) => record.key);
 
+    /** @type {MarkersModule['get']} */
     function get(account, username) {
         return markers.get(recordKey(account, username));
     }
 
+    /** @type {MarkersModule['active']} */
     function active(account) {
         return [...markers.values()].filter((item) => item.account === account && isActive(item));
     }
 
+    /** @param {Marker[]} records */
     async function save(records) {
         records.forEach((record) => markers.set(recordKey(record.account, record.username), record));
         await App.storage.putAll('markers', records);
     }
 
-    /** The record of an account once `changes` are applied, not saved yet. */
+    /**
+     * The record of an account once `changes` are applied, not saved yet.
+     *
+     * @param {string} account
+     * @param {string} username
+     * @param {MarkerChanges} changes
+     * @param {number} snapshotTime
+     * @returns {Marker}
+     */
     function changed(account, username, changes, snapshotTime) {
-        const known = get(account, username) || { status: '', note: '', markedAt: 0, snapshotTime: 0 };
+        const known = get(account, username) || emptyMarker(account, username);
         const now = Date.now();
         const record = Object.assign({}, known, changes, { account: account, username: username, updatedAt: now });
 
@@ -65,7 +97,11 @@
         return record;
     }
 
-    /** Applies `changes` (status and/or note). `snapshotTime` is the latest snapshot. */
+    /**
+     * Applies `changes` (status and/or note). `snapshotTime` is the latest snapshot.
+     *
+     * @type {MarkersModule['update']}
+     */
     function update(account, username, changes, snapshotTime) {
         return save([changed(account, username, changes, snapshotTime)]);
     }
@@ -74,11 +110,12 @@
      * Gives the same status to many accounts, or removes it when empty. Notes are kept.
      * Accounts that already have that status are not touched. Returns the previous
      * records of the others, to be given to `restoreAll` if the user changes their mind.
+     *
+     * @type {MarkersModule['setStatus']}
      */
     async function setStatus(account, usernames, status, snapshotTime) {
-        const empty = { status: '', note: '', markedAt: 0, snapshotTime: 0 };
         const previous = usernames
-            .map((username) => get(account, username) || Object.assign({ account: account, username: username }, empty))
+            .map((username) => get(account, username) || emptyMarker(account, username))
             .filter((item) => item.status !== status);
 
         await save(previous.map((item) => changed(account, item.username, { status: status }, snapshotTime)));
@@ -86,16 +123,20 @@
         return previous;
     }
 
-    /** Puts back a previous record as it was, including when it was marked. */
+    /**
+     * Puts back a previous record as it was, including when it was marked.
+     *
+     * @type {MarkersModule['restore']}
+     */
     function restore(account, username, previous) {
-        const empty = { status: '', note: '', markedAt: 0, snapshotTime: 0 };
-
-        return save([Object.assign(empty, previous, { account: account, username: username, updatedAt: Date.now() })]);
+        return save([Object.assign(emptyMarker(account, username), previous, { account: account, username: username, updatedAt: Date.now() })]);
     }
 
     /**
      * Removes every marker and note of an account. Returns the previous records,
      * to be given to `restoreAll` if the user changes their mind.
+     *
+     * @type {MarkersModule['clear']}
      */
     async function clear(account) {
         const previous = active(account);
@@ -106,14 +147,24 @@
         return previous;
     }
 
-    /** Puts back the records returned by `clear` or `setStatus`. */
+    /**
+     * Puts back the records returned by `clear` or `setStatus`.
+     *
+     * @type {MarkersModule['restoreAll']}
+     */
     function restoreAll(records) {
         const now = Date.now();
 
         return save(records.map((item) => Object.assign({}, item, { updatedAt: now })));
     }
 
-    /** Moves a marker to another username, unless the target already has one. */
+    /**
+     * Moves a marker to another username, unless the target already has one.
+     *
+     * @param {string} account
+     * @param {string} from
+     * @param {string} to
+     */
     async function move(account, from, to) {
         const source = get(account, from);
 
@@ -129,7 +180,11 @@
         ]);
     }
 
-    /** `decision` is confirmed, rejected or empty (undecided again). */
+    /**
+     * `decision` is confirmed, rejected or empty (undecided again).
+     *
+     * @type {MarkersModule['decideRename']}
+     */
     async function decideRename(account, rename, decision) {
         const key = App.analysis.renameKey(rename.from, rename.to);
         const known = renames.get(recordKey(account, key));
@@ -152,6 +207,7 @@
         }
     }
 
+    /** @type {MarkersModule['serialize']} */
     function serialize() {
         return JSON.stringify({
             format: App.markersFormat,
@@ -162,7 +218,11 @@
         }, null, 2);
     }
 
-    /** Returns null when the file is not a markers file. Invalid records are dropped. */
+    /**
+     * Returns null when the file is not a markers file. Invalid records are dropped.
+     *
+     * @type {MarkersModule['parse']}
+     */
     function parse(text) {
         let json;
 
@@ -180,8 +240,8 @@
             throw new App.parser.ImportError('error.newerMarkers');
         }
 
-        const isName = (value) => typeof value === 'string' && App.parser.USERNAME.test(value);
-        const list = (value) => (Array.isArray(value) ? value.filter((item) => item && typeof item === 'object') : []);
+        const isName = (/** @type {unknown} */ value) => typeof value === 'string' && App.parser.USERNAME.test(value);
+        const list = (/** @type {unknown} */ value) => (Array.isArray(value) ? value.filter((item) => item && typeof item === 'object') : []);
 
         return {
             exportedAt: Date.parse(json.exportedAt) || 0,

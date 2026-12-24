@@ -9,9 +9,12 @@
 
     const STORAGE_KEY = 'instagram-follow-theme';
     const system = window.matchMedia('(prefers-color-scheme: dark)');
+    /** @type {(() => void)[]} */
     const listeners = [];
+    /** @type {Theme | null} */
     let chosen = null;
 
+    /** @returns {Theme} */
     function current() {
         return chosen || (system.matches ? 'dark' : 'light');
     }
@@ -23,7 +26,7 @@
 
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        chosen = ['light', 'dark'].includes(saved) ? saved : null;
+        chosen = saved === 'light' || saved === 'dark' ? saved : null;
     } catch {
         // Storage is not available: the choice lasts until the page is closed.
     }

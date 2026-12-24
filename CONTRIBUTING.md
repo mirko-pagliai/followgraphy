@@ -16,7 +16,7 @@ Issues, pull requests and comments must be in English.
 
 - For anything larger than a small fix, open an issue first.
 - One topic per pull request, based on `main`.
-- Run the tests and ESLint when you change the code, and add or update tests when it makes sense.
+- Run the tests, ESLint and the type check when you change the code, and add or update tests when it makes sense.
 - Use only invented data in code, tests and screenshots.
 - The app must keep working offline, opened with a double click: no web server, no CDN and no network requests.
 
@@ -28,22 +28,26 @@ Edit the files and reload `index.html`: there is nothing to build, except for th
 node --test
 ```
 
-[ESLint](https://eslint.org) finds mistakes and keeps the style consistent. It is the only thing to install, with npm, and only if you change the code (Node.js 22.13 or later in the 22 series, or 24 and later):
+[ESLint](https://eslint.org) finds mistakes and keeps the style consistent, [TypeScript](https://www.typescriptlang.org) checks the types. They are the only things to install, with npm, and only if you change the code (Node.js 22.13 or later in the 22 series, or 24 and later):
 
 ```
 npm ci
 npm run lint
+npm run types
 ```
 
 `npm run lint:fix` corrects most style problems by itself. The rules are in `eslint.config.mjs`; the `lib` folder is not checked.
 
-GitHub runs both the tests and ESLint on pull requests and on `main`, when the files they read change.
+The code stays plain JavaScript: types are written in [JSDoc comments](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html), and TypeScript only reads them. The ones shared by several files, such as `Snapshot` and `Marker`, are in `types/app.d.ts`, together with the functions each script offers to the others.
+
+GitHub runs the tests, ESLint and the type check on pull requests and on `main`, when the files they read change.
 
 | Path | Content |
 |---|---|
 | `VERSION` | Current version, the same as in `js/config.js` |
 | `CHANGELOG.md` | What changed in each version |
-| `package.json`, `eslint.config.mjs` | Development tools: the app does not use them |
+| `package.json`, `eslint.config.mjs`, `tsconfig.json` | Development tools: the app does not use them |
+| `types/app.d.ts` | Types shared by the scripts, only for the type check and the editors |
 | `js/config.js` | App name and version |
 | `locales/` | Translations, one JSON file per language |
 | `tools/build-locales.js` | Checks the translations and writes `js/locales.js` |

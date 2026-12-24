@@ -9,24 +9,35 @@
     'use strict';
 
     const FALLBACK = 'en';
+    /** @type {Map<string, Messages>} */
     const languages = new Map();
     let current = FALLBACK;
     // The current language, with a region when the browser has one (such as en-GB).
     let locale = FALLBACK;
 
+    /** @param {string} tag */
     const baseOf = (tag) => String(tag).toLowerCase().split('-')[0];
 
+    /** @type {I18nModule['number']} */
     function number(value) {
         return new Intl.NumberFormat(locale).format(value);
     }
 
+    /**
+     * @param {string} code
+     * @param {string} key
+     * @param {number} [count]
+     * @returns {string | undefined}
+     */
     function lookup(code, key, count) {
-        const messages = languages.get(code);
+        const messages = languages.get(code) || {};
         const names = count === undefined
             ? [key]
             : [key + '_' + new Intl.PluralRules(code).select(count), key + '_other', key];
 
-        return messages[names.find((name) => name in messages)];
+        const name = names.find((item) => item in messages);
+
+        return name === undefined ? undefined : messages[name];
     }
 
     App.i18n = {

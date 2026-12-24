@@ -11,9 +11,17 @@
     const ROW_CLASS = 'account list-group-item d-flex flex-wrap align-items-center gap-2';
     const MAX_JSON_BYTES = 20 * 1024 * 1024;
 
+    /** @type {MarkerStatus[]} */
     const STATUSES = ['whitelist', 'unfollow', 'later', 'deactivated'];
 
+    /** @type {SortOrder[]} */
+    const SORT_ORDERS = ['oldest', 'newest', 'name'];
+
+    /** @type {Filter[]} */
+    const FILTERS = ['all', 'todo', ...STATUSES];
+
     // Bootstrap color of the buttons of each marker, also used by the filters.
+    /** @type {Record<string, string>} */
     const COLORS = {
         whitelist: 'success',
         unfollow: 'danger',
@@ -23,6 +31,7 @@
     };
 
     // Tone of the automatic check on "to unfollow" markers, by outcome.
+    /** @type {Record<UnfollowCheck, Tone>} */
     const CHECK_TONES = {
         waiting: 'muted',
         pending: 'warn',
@@ -34,6 +43,7 @@
     };
 
     // Lists by section. Titles and descriptions are in the language files.
+    /** @type {{ situation: SituationList[], changes: ChangesList[] }} */
     const SECTIONS = {
         situation: ['notFollowingBack', 'fans', 'mutuals', 'pendingRequests'],
         changes: ['lostFollowers', 'newFollowers', 'returnedFollowers', 'stoppedFollowing', 'newFollowing']
@@ -69,6 +79,7 @@
         following: 'eye'
     };
     // Only for the most common outcomes of the check on "to unfollow" markers.
+    /** @type {Partial<Record<UnfollowCheck, string>>} */
     const CHECK_ICONS = {
         waiting: 'hourglass-split',
         unfollowed: 'check-circle'
@@ -92,12 +103,15 @@
             reappeared: ICONS.returnedFollowers
         }
     };
+    /** @type {View[]} */
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
+    /** @type {View[]} */
     const VIEWS = ['overview', ...LIST_VIEWS, 'markers', 'renames', 'snapshots'];
 
+    /** @type {PageState} */
     const state = {
         snapshots: [],
-        account: null,
+        account: '',
         currentId: null,
         baseId: null,
         view: 'overview',
@@ -110,18 +124,26 @@
         language: AUTO,
         persistent: true,
         openNote: null,
-        // Usernames ticked in the open list.
         selected: new Set(),
         data: null
     };
 
     const number = App.i18n.number;
     // Snapshots saved by the first versions have no format: they were all JSON.
-    const formatOf = (snapshot) => snapshot.format || 'json';
-    const dayLabel = (snapshot) => App.i18n.date(new Date(snapshot.date + 'T12:00:00'));
+    const formatOf = (/** @type {Snapshot} */ snapshot) => snapshot.format || 'json';
+    const dayLabel = (/** @type {Snapshot} */ snapshot) => App.i18n.date(new Date(snapshot.date + 'T12:00:00'));
 
-    /** Creates an element whose content is always plain text. */
+    /**
+     * Creates an element whose content is always plain text.
+     *
+     * @template {keyof HTMLElementTagNameMap} Tag
+     * @param {Tag} tag
+     * @param {string} [className]
+     * @param {string} [text]
+     * @returns {JQuery<HTMLElementTagNameMap[Tag]>}
+     */
     function el(tag, className, text) {
+        /** @type {JQuery<any>} */
         const $element = $(document.createElement(tag));
 
         if (className) {
@@ -131,10 +153,16 @@
         return text === undefined ? $element : $element.text(text);
     }
 
+    /** @param {string} name */
     function icon(name) {
         return el('i', 'bi bi-' + name).attr('aria-hidden', 'true');
     }
 
+    /**
+     * @param {string} text
+     * @param {string} [className]
+     * @param {string} [iconName]
+     */
     function button(text, className, iconName) {
         const $button = el('button', className || 'btn btn-outline-secondary').attr('type', 'button');
 
@@ -145,11 +173,21 @@
         return $button.append(document.createTextNode(text));
     }
 
-    /** Outlined in its color when active, otherwise only text and icon until hovered. */
+    /**
+     * Outlined in its color when active, otherwise only text and icon until hovered.
+     *
+     * @param {string} name
+     * @param {boolean} active
+     */
     function toggleClass(name, active) {
         return 'btn marker btn-outline-' + (COLORS[name] || 'secondary') + (active ? '' : ' btn-plain');
     }
 
+    /**
+     * @param {string} text
+     * @param {Tone} tone
+     * @param {string} [iconName]
+     */
     function badge(text, tone, iconName) {
         const $badge = el('span', 'badge fw-normal ' + TONES[tone], text);
 
@@ -168,6 +206,7 @@
         return list[list.length - 1] || null;
     }
 
+    /** @param {string | null} id */
     function find(id) {
         return state.snapshots.find((item) => item.id === id) || null;
     }
@@ -178,7 +217,7 @@
 
         if (!state.snapshots.some((item) => item.account === state.account)) {
             const last = state.snapshots[state.snapshots.length - 1];
-            state.account = last ? last.account : null;
+            state.account = last ? last.account : '';
         }
 
         const list = accountSnapshots();
@@ -198,6 +237,7 @@
     /** Renames found between each snapshot and the following one. */
     function allRenames() {
         const list = accountSnapshots();
+        /** @type {Map<string, Rename & { snapshot: Snapshot }>} */
         const found = new Map();
 
         list.slice(1).forEach((snapshot, index) => {
@@ -207,6 +247,18 @@
         });
 
         return [...found.values()].reverse();
+    }
+
+    /**
+     * The data of the open page. All the pages need it, except the welcome one,
+     * which is there exactly when this is missing.
+     */
+    function loaded() {
+        if (!state.data) {
+            throw new Error('No snapshot is open');
+        }
+
+        return state.data;
     }
 
     function compute() {
@@ -225,7 +277,7 @@
         state.data = {
             current: current,
             base: base,
-            latest: latest(),
+            latest: latest() || current,
             renames: renames,
             renamedFrom: new Set(renames
                 .filter((item) => App.markers.decision(state.account, item) === '')
@@ -237,15 +289,24 @@
         };
     }
 
+    /**
+     * @param {string} username
+     * @param {Marker} marker
+     */
     function checkOf(username, marker) {
-        return App.analysis.checkUnfollow(username, marker, state.data.latest, state.data.renamedFrom);
+        return App.analysis.checkUnfollow(username, marker, loaded().latest, loaded().renamedFrom);
     }
 
+    /** @param {Row} row */
     function isOldEnough(row) {
         return state.view !== 'notFollowingBack' || !row.timestamp
-            || App.analysis.momentOf(state.data.current) - row.timestamp * 1000 >= state.minDays * DAY_MS;
+            || App.analysis.momentOf(loaded().current) - row.timestamp * 1000 >= state.minDays * DAY_MS;
     }
 
+    /**
+     * @param {string} username
+     * @param {Filter} filter
+     */
     function matchesFilter(username, filter) {
         const marker = App.markers.get(state.account, username);
         const status = marker ? marker.status : '';
@@ -253,9 +314,11 @@
         return filter === 'all' || (filter === 'todo' ? status === '' : status === filter);
     }
 
+    /** @param {Row[]} rows */
     function sortRows(rows) {
-        const byName = (a, b) => a.username.localeCompare(b.username);
+        const byName = (/** @type {Row} */ a, /** @type {Row} */ b) => a.username.localeCompare(b.username);
         // Accounts without a date go last, in both orders.
+        /** @type {Record<SortOrder, (a: Row, b: Row) => number>} */
         const orders = {
             newest: (a, b) => b.timestamp - a.timestamp || byName(a, b),
             oldest: (a, b) => (a.timestamp || Infinity) - (b.timestamp || Infinity) || byName(a, b),
@@ -267,11 +330,15 @@
 
     // --- Notices ----------------------------------------------------------
 
+    /**
+     * @param {string | string[]} lines
+     * @param {() => void} [undo]
+     */
     function notify(lines, undo) {
         const $notice = $('#notice').empty().prop('hidden', false);
         const $text = el('div', 'notice-text flex-grow-1 text-break').appendTo($notice);
 
-        [].concat(lines).forEach((line) => el('p', 'mb-0', line).appendTo($text));
+        [lines].flat().forEach((line) => el('p', 'mb-0', line).appendTo($text));
 
         if (undo) {
             button(t('action.undo'), 'btn btn-outline-secondary text-nowrap', 'arrow-counterclockwise').on('click', undo).appendTo($notice);
@@ -280,20 +347,26 @@
         button(t('action.close'), 'btn btn-outline-secondary text-nowrap', 'x-lg').on('click', () => $notice.prop('hidden', true)).appendTo($notice);
     }
 
+    /** @param {unknown} error */
     function reportFailure(error) {
         window.console.error(error);
-        notify(t('notice.failure', { message: error && error.message ? error.message : '?' }));
+        notify(t('notice.failure', { message: error instanceof Error && error.message ? error.message : '?' }));
     }
 
     // --- Actions ----------------------------------------------------------
 
-    /** The view named in the address (`index.html#markers`), or the overview. */
+    /**
+     * The view named in the address (`index.html#markers`), or the overview.
+     *
+     * @returns {View}
+     */
     function viewInAddress() {
         const name = window.location.hash.slice(1);
 
-        return VIEWS.includes(name) ? name : 'overview';
+        return VIEWS.find((view) => view === name) || 'overview';
     }
 
+    /** @param {View} view */
     function setView(view) {
         state.view = view;
         state.filter = view === 'notFollowingBack' ? 'todo' : 'all';
@@ -303,13 +376,25 @@
         state.selected.clear();
     }
 
-    /** On small screens the menu is closed until asked for. On the others it is always there. */
+    /**
+     * On small screens the menu is closed until asked for. On the others it is always there.
+     *
+     * @param {boolean} isOpen
+     */
     function toggleMenu(isOpen) {
         $('#menu').toggleClass('d-none', !isOpen);
         $('#menu-toggle').attr('aria-expanded', String(isOpen));
     }
 
-    /** Opens a view and adds it to the browser history. */
+    function focusMain() {
+        $('#main')[0].focus({ preventScroll: true });
+    }
+
+    /**
+     * Opens a view and adds it to the browser history.
+     *
+     * @param {View} view
+     */
     function go(view) {
         if (viewInAddress() !== view) {
             window.location.hash = view;
@@ -319,14 +404,19 @@
         toggleMenu(false);
         render();
         window.scrollTo(0, 0);
-        document.getElementById('main').focus({ preventScroll: true });
+        focusMain();
     }
 
+    /**
+     * @param {string} username
+     * @param {MarkerChanges} changes
+     * @param {string} message
+     */
     async function setMarker(username, changes, message) {
         const known = App.markers.get(state.account, username);
         const account = state.account;
 
-        await App.markers.update(account, username, changes, latest().time);
+        await App.markers.update(account, username, changes, loaded().latest.time);
         compute();
         render();
         $('dialog').trigger('markers', [message]);
@@ -342,12 +432,14 @@
     /**
      * Gives a marker to all the selected accounts, or removes it when `status` is empty.
      * Undo puts back what each of them had, and the selection too.
+     *
+     * @param {Marker['status']} status
      */
     async function markSelected(status) {
         const account = state.account;
         const view = state.view;
         const usernames = [...state.selected];
-        const previous = await App.markers.setStatus(account, usernames, status, latest().time);
+        const previous = await App.markers.setStatus(account, usernames, status, loaded().latest.time);
         const replaced = previous.filter((item) => item.status).length;
         const same = usernames.length - previous.length;
         const lines = [t(status ? 'bulk.marked' : 'bulk.unmarked', { count: previous.length, marker: status && t('status.' + status) })];
@@ -364,7 +456,7 @@
         compute();
         render();
         // The pressed button is gone with the selection.
-        document.getElementById('main').focus({ preventScroll: true });
+        focusMain();
         notify(lines, () => {
             App.markers.restoreAll(previous).then(() => {
                 if (state.account === account && state.view === view && !state.selected.size) {
@@ -378,7 +470,11 @@
         });
     }
 
-    /** Removes all markers and notes of the account. Undo lasts as long as the notice. */
+    /**
+     * Removes all markers and notes of the account. Undo lasts as long as the notice.
+     *
+     * @param {string} account
+     */
     async function clearMarkers(account) {
         const removed = await App.markers.clear(account);
 
@@ -435,6 +531,11 @@
         $dialog[0].showModal();
     }
 
+    /**
+     * @param {File} file
+     * @param {ImportResult} result
+     * @returns {Promise<boolean>}
+     */
     async function importMarkers(file, result) {
         const content = App.markers.parse(await file.text());
 
@@ -456,8 +557,12 @@
     /**
      * Reads zips and markers files. From a folder, files that clearly belong to
      * something else are skipped; files picked one by one are always tried.
+     *
+     * @param {File[]} files
+     * @param {boolean} fromFolder
      */
     async function importFiles(files, fromFolder) {
+        /** @type {ImportResult} */
         const result = { added: [], known: 0, markers: 0, markerFiles: 0, ignored: 0, problems: [] };
 
         notify(t('notice.reading'));
@@ -494,10 +599,9 @@
                 }
             } catch (error) {
                 window.console.error(error);
-                result.problems.push(t(
-                    error instanceof App.parser.ImportError ? error.code : 'error.generic',
-                    Object.assign({ file: file.name }, error.params)
-                ));
+                result.problems.push(error instanceof App.parser.ImportError
+                    ? t(error.code, { file: file.name, ...error.params })
+                    : t('error.generic', { file: file.name }));
             }
         }
 
@@ -514,6 +618,7 @@
         notify(importSummary(result));
     }
 
+    /** @param {ImportResult} result */
     function importSummary(result) {
         const lines = [];
 
@@ -560,6 +665,7 @@
         notify(t('notice.exported'));
     }
 
+    /** @param {Snapshot} snapshot */
     async function removeSnapshot(snapshot) {
         if (!window.confirm(t('snapshots.confirmRemove', { date: dayLabel(snapshot) }))) {
             return;
@@ -580,14 +686,20 @@
         const list = accountSnapshots();
         const index = list.findIndex((item) => item.id === state.currentId);
         const days = list.map((item) => item.date);
-        const label = (item) => dayLabel(item) + (days.filter((day) => day === item.date).length > 1
+        const label = (/** @type {Snapshot} */ item) => dayLabel(item) + (days.filter((day) => day === item.date).length > 1
             ? ' (' + (list.filter((other) => other.date === item.date).indexOf(item) + 1) + ')'
             : '');
+        /** @type {(item: Snapshot) => [string, string]} */
         const option = (item) => [item.id, label(item) + ' (' + formatOf(item) + ')'];
+        /**
+         * @param {JQuery} $select
+         * @param {[string, string][]} items
+         * @param {string | null} selected
+         */
         const fill = ($select, items, selected) => {
             $select.empty();
             items.forEach((item) => el('option', '', item[1]).val(item[0]).appendTo($select));
-            $select.val(selected);
+            $select.val(selected || '');
         };
 
         $('#sidebar').prop('hidden', !state.data);
@@ -596,17 +708,24 @@
         fill($('#current'), list.map(option).reverse(), state.currentId);
         fill($('#base'), index > 0
             ? list.slice(0, index).map(option).reverse()
-            : [['', t('header.noBase')]], state.baseId || '');
+            : [['', t('header.noBase')]], state.baseId);
         $('#base').prop('disabled', index < 1);
     }
 
     function renderNav() {
         const $nav = $('#nav').empty();
+        const data = state.data;
 
-        if (!state.data) {
+        if (!data) {
             return;
         }
 
+        /**
+         * @param {JQuery} $list
+         * @param {View} view
+         * @param {string} title
+         * @param {number} [count]
+         */
         const addItem = ($list, view, title, count) => {
             const $button = button(title, 'nav-link' + (state.view === view ? ' active' : ''), ICONS[view]);
 
@@ -620,7 +739,7 @@
 
             $button.on('click', () => go(view)).appendTo(el('li', 'nav-item').appendTo($list));
         };
-        const addGroup = (title) => {
+        const addGroup = (/** @type {string} */ title) => {
             if (title) {
                 el('h2', 'h6 text-body-secondary mt-3 mb-1 px-3', title).appendTo($nav);
             }
@@ -631,22 +750,28 @@
         addItem(addGroup(''), 'overview', t('overview.title'));
 
         Object.entries(SECTIONS).forEach(([section, views]) => {
-            if (section === 'changes' && !state.data.base) {
+            if (section === 'changes' && !data.base) {
                 return;
             }
 
             const $list = addGroup(t('section.' + section));
 
-            views.forEach((view) => addItem($list, view, t(view + '.title'), state.data.lists[view].length));
+            views.forEach((view) => addItem($list, view, t(view + '.title'), (data.lists[view] || []).length));
         });
 
         const $manage = addGroup(t('section.manage'));
         addItem($manage, 'markers', t('markers.title'), App.markers.active(state.account).length);
-        addItem($manage, 'renames', t('renames.title'), state.data.renames.length);
+        addItem($manage, 'renames', t('renames.title'), data.renames.length);
         addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
     }
 
-    /** Title of a page, with the same icon it has in the menu. No icon without a view. */
+    /**
+     * Title of a page, with the same icon it has in the menu. No icon without a view.
+     *
+     * @param {View | null} view
+     * @param {string} title
+     * @param {string} [help]
+     */
     function heading(view, title, help) {
         const $title = el('h2', 'h3 mb-1 text-break', title);
         const $head = el('div', 'mb-3').append($title);
@@ -662,6 +787,7 @@
         return $head;
     }
 
+    /** @param {JQuery} $main */
     function renderWelcome($main) {
         const $steps = el('ol', 'mb-4');
 
@@ -675,14 +801,21 @@
         ));
     }
 
+    /** @param {JQuery} $main */
     function renderOverview($main) {
-        const data = state.data;
+        const data = loaded();
         const base = data.base;
-        const mutualCount = (snapshot) => App.analysis.describe(snapshot).mutuals.length;
+        const mutualCount = (/** @type {Snapshot} */ snapshot) => App.analysis.describe(snapshot).mutuals.length;
         const mutuals = data.lists.mutuals.length;
         const followers = data.current.lists.followers.size;
         const following = data.current.lists.following.size;
         const $cards = el('div', 'totals row row-cols-1 row-cols-sm-3 g-3 mb-4');
+        /**
+         * @param {string} iconName
+         * @param {string} title
+         * @param {number} value
+         * @param {number | null} before
+         */
         const addTotal = (iconName, title, value, before) => {
             const $value = el('p', 'fs-2 fw-semibold lh-sm mb-0', number(value));
 
@@ -705,10 +838,16 @@
             : t('overview.single', { date: dayLabel(data.current) })), $cards);
 
         const $alerts = el('div', 'list-group');
-        const addAlert = (text, view, tone, filter) => {
-            const className = 'list-group-item list-group-item-action' + (tone === 'warn' ? ' list-group-item-warning' : '');
+        /**
+         * @param {string} text
+         * @param {View} view
+         * @param {boolean} isWarning
+         * @param {Filter} [filter]
+         */
+        const addAlert = (text, view, isWarning, filter) => {
+            const className = 'list-group-item list-group-item-action' + (isWarning ? ' list-group-item-warning' : '');
 
-            button(text, className, tone === 'warn' ? 'exclamation-triangle' : ICONS[view]).on('click', () => {
+            button(text, className, isWarning ? 'exclamation-triangle' : ICONS[view]).on('click', () => {
                 go(view);
 
                 if (filter) {
@@ -719,15 +858,15 @@
         };
 
         if (base) {
-            const lost = data.lists.lostFollowers;
+            const lost = data.lists.lostFollowers || [];
             const kept = lost.filter((row) => matchesFilter(row.username, 'whitelist'));
 
             if (kept.length) {
-                addAlert(t('alert.whitelistLost', { count: kept.length }), 'lostFollowers', 'warn', 'whitelist');
+                addAlert(t('alert.whitelistLost', { count: kept.length }), 'lostFollowers', true, 'whitelist');
             }
 
             if (lost.length) {
-                addAlert(t('alert.lost', { count: lost.length }), 'lostFollowers', '');
+                addAlert(t('alert.lost', { count: lost.length }), 'lostFollowers', false);
             }
         }
 
@@ -740,25 +879,25 @@
         const undecided = data.renamedFrom.size;
 
         if (todo) {
-            addAlert(t('alert.todo', { count: todo }), 'notFollowingBack', '');
+            addAlert(t('alert.todo', { count: todo }), 'notFollowingBack', false);
         }
 
         if (pending) {
-            addAlert(t('alert.pending', { count: pending }), 'markers', 'warn', 'unfollow');
+            addAlert(t('alert.pending', { count: pending }), 'markers', true, 'unfollow');
         }
 
         if (done) {
-            addAlert(t('alert.done', { count: done }), 'markers', '', 'unfollow');
+            addAlert(t('alert.done', { count: done }), 'markers', false, 'unfollow');
         }
 
         if (undecided) {
-            addAlert(t('alert.renames', { count: undecided }), 'renames', '');
+            addAlert(t('alert.renames', { count: undecided }), 'renames', false);
         }
 
         const unsaved = App.markers.changedSince(state.lastExport);
 
         if (unsaved) {
-            addAlert(t('alert.unsaved', { count: unsaved }), 'markers', '');
+            addAlert(t('alert.unsaved', { count: unsaved }), 'markers', false);
         }
 
         if ($alerts.children().length) {
@@ -766,18 +905,28 @@
         }
     }
 
-    const isDeleted = (username) => username.startsWith(App.analysis.DELETED_PREFIX);
+    const isDeleted = (/** @type {string} */ username) => username.startsWith(App.analysis.DELETED_PREFIX);
 
-    /** `content` is what is shown: an icon, a text or both. */
-    function profileLink(username, className, content) {
+    /**
+     * `content` is what is shown: an icon, a text or both.
+     *
+     * @param {string} username
+     * @param {string} className
+     * @param {...(JQuery | Text | string)} content
+     */
+    function profileLink(username, className, ...content) {
         return el('a', className).attr({
             href: 'https://www.instagram.com/' + encodeURIComponent(username) + '/',
             target: '_blank',
             rel: 'noopener noreferrer'
-        }).append(content);
+        }).append(...content);
     }
 
-    /** One button for each marker: the active one, pressed again, is removed. */
+    /**
+     * One button for each marker: the active one, pressed again, is removed.
+     *
+     * @param {string} username
+     */
     function markerButtons(username) {
         const marker = App.markers.get(state.account, username) || { status: '' };
 
@@ -792,11 +941,12 @@
         });
     }
 
+    /** @param {string} username */
     function checkBadge(username) {
         const marker = App.markers.get(state.account, username);
 
         if (!marker || marker.status !== 'unfollow') {
-            return null;
+            return $();
         }
 
         const check = checkOf(username, marker);
@@ -804,6 +954,10 @@
         return badge(t('check.' + check), CHECK_TONES[check], CHECK_ICONS[check]);
     }
 
+    /**
+     * @param {string} username
+     * @param {string} note
+     */
     function noteEditor(username, note) {
         const $input = el('input', 'form-control').attr({
             type: 'text',
@@ -815,10 +969,11 @@
             .on('submit', (event) => {
                 event.preventDefault();
                 state.openNote = null;
-                setMarker(username, { note: $input.val().trim() }, t('note.saved', { username: username })).catch(reportFailure);
+                setMarker(username, { note: $input[0].value.trim() }, t('note.saved', { username: username })).catch(reportFailure);
             });
     }
 
+    /** @param {Row} row */
     function renderRow(row) {
         const marker = App.markers.get(state.account, row.username) || { status: '', note: '' };
         const $info = el('div', 'who');
@@ -886,11 +1041,15 @@
         return state.openNote === row.username ? $row.append(noteEditor(row.username, marker.note)) : $row;
     }
 
-    /** When an event happened: the day, or the two snapshots it happened between. */
+    /**
+     * When an event happened: the day, or the two snapshots it happened between.
+     *
+     * @param {HistoryEvent} event
+     */
     function eventDate(event) {
-        const label = (item) => (item.date ? dayLabel(item) : App.i18n.date(new Date(item.time)));
+        const label = (/** @type {Moment} */ item) => (item.date ? dayLabel(item) : App.i18n.date(new Date(item.time)));
 
-        if (event.time) {
+        if (event.time !== undefined) {
             return label({ time: event.time });
         }
 
@@ -905,9 +1064,10 @@
         return from === to ? to : t('history.between', { from: from, to: to });
     }
 
+    /** @param {HistoryEvent} event */
     function historyEvent(event) {
         const name = event.list ? event.list + '.' + event.type : event.type;
-        const iconName = (event.list ? EVENT_ICONS[event.list] : EVENT_ICONS)[event.type];
+        const iconName = event.list ? EVENT_ICONS[event.list][event.type] : EVENT_ICONS[event.type];
         const $what = el('p', 'text-break mb-0', t('history.' + name, event.rename));
         const $when = el('p', 'd-flex flex-wrap align-items-center gap-2 text-body-secondary mb-0').append(el('span', '', eventDate(event)));
 
@@ -925,10 +1085,12 @@
     /**
      * Everything the snapshots tell about an account, in a dialog: the list
      * below stays where it was. All the snapshots count, not only the compared ones.
+     *
+     * @param {string} clicked
      */
     function showHistory(clicked) {
         const snapshots = accountSnapshots();
-        const last = latest();
+        const last = loaded().latest;
         const history = App.analysis.accountHistory(snapshots, clicked, App.markers.rejectedKeys(state.account));
         // Markers are tied to the name in the row: after a rename to be confirmed they are still there.
         const hasMarker = App.markers.isActive(App.markers.get(state.account, clicked));
@@ -937,7 +1099,7 @@
         const $dialog = el('dialog', 'history bg-body text-body border rounded-3 shadow p-0').attr('aria-labelledby', 'history-title');
         const $marks = el('div', 'd-flex flex-wrap align-items-center gap-1 mb-3').attr({ role: 'group', 'aria-label': t('markers.of', { username: marked }) });
         const fillMarks = () => $marks.empty().append(markerButtons(marked), checkBadge(marked));
-        const status = (list) => badge(t('history.' + list + (last.lists[list].has(history.username) ? '.yes' : '.no')),
+        const status = (/** @type {FollowList} */ list) => badge(t('history.' + list + (last.lists[list].has(history.username) ? '.yes' : '.no')),
             last.lists[list].has(history.username) ? 'ok' : 'muted');
 
         const $saved = el('p', 'text-success-emphasis mt-2 mb-0').attr('role', 'status');
@@ -969,7 +1131,7 @@
                     status('following'),
                     isDeleted(history.username)
                         ? badge(t('badge.deleted'), 'muted')
-                        : profileLink(history.username, 'ms-sm-auto', [icon('box-arrow-up-right'), ' ', document.createTextNode(t('history.instagram'))])
+                        : profileLink(history.username, 'ms-sm-auto', icon('box-arrow-up-right'), ' ', document.createTextNode(t('history.instagram')))
                 ),
                 el('h3', 'h6', t('history.title')),
                 history.events.length
@@ -985,16 +1147,21 @@
         ).on('close', () => {
             $dialog.remove();
             // The row may have been drawn again, so the browser cannot give the focus back by itself.
-            $('.username').filter((index, element) => element.textContent === '@' + clicked).trigger('focus');
+            $('.username').filter((/** @type {number} */ index, /** @type {HTMLElement} */ element) => element.textContent === '@' + clicked).trigger('focus');
         }).appendTo(document.body);
         $dialog[0].showModal();
     }
 
+    /** @param {Row} row */
     function matchesSearch(row) {
         return row.username.toLowerCase().includes(state.search.trim().replace(/^@/, '').toLowerCase());
     }
 
-    /** Selects or deselects all the given rows, also those not shown yet. */
+    /**
+     * Selects or deselects all the given rows, also those not shown yet.
+     *
+     * @param {Row[]} rows
+     */
     function selectAll(rows) {
         const hidden = Math.max(0, rows.length - state.limit);
         const $input = el('input', 'form-check-input').attr({ type: 'checkbox', id: 'select-all' })
@@ -1007,7 +1174,7 @@
         return el('div', 'form-check mb-2').append(
             $input,
             el('label', 'form-check-label', t('bulk.selectAll', { shown: rows.length })).attr('for', 'select-all'),
-            hidden ? el('span', 'text-body-secondary', ' ' + t('bulk.notShown', { count: hidden })) : null
+            hidden ? el('span', 'text-body-secondary', ' ' + t('bulk.notShown', { count: hidden })) : $()
         );
     }
 
@@ -1016,13 +1183,14 @@
         const $count = el('p', 'fw-semibold mb-0 me-auto').attr('role', 'status');
         const $marks = el('div', 'd-flex flex-wrap gap-1').attr({ role: 'group', 'aria-label': t('bulk.actions') });
         const $bar = el('div', 'selection sticky-bottom d-flex flex-wrap align-items-center gap-2 bg-body border rounded shadow p-3 mt-3').append($count, $marks);
-        const apply = (status) => () => markSelected(status).catch(reportFailure);
+        const apply = (/** @type {Marker['status']} */ status) => () => markSelected(status).catch(reportFailure);
 
         const refresh = () => {
             const statuses = [...state.selected].map((username) => (App.markers.get(state.account, username) || { status: '' }).status);
             const shown = $('.account .form-check-input:checked').length;
             const outside = statuses.length - shown;
             const $selectAll = $('#select-all');
+            /** @type {string[]} */
             const matching = $selectAll.length ? $selectAll.data('usernames') : [];
             const ticked = matching.filter((username) => state.selected.has(username)).length;
 
@@ -1056,6 +1224,10 @@
     /**
      * Fills only the rows, so that typing in the fields above keeps the focus.
      * `showRecent` removes the limit on the days, which hides accounts without a visible filter.
+     *
+     * @param {JQuery} $container
+     * @param {Row[]} allRows
+     * @param {() => void} showRecent
      */
     function renderRows($container, allRows, showRecent) {
         const found = allRows.filter((row) => matchesSearch(row) && matchesFilter(row.username, state.filter));
@@ -1101,12 +1273,17 @@
         $('#main').trigger('selection');
     }
 
-    /** One button for each marker, with the accounts it would show: the other fields count too. */
+    /**
+     * One button for each marker, with the accounts it would show: the other fields count too.
+     *
+     * @param {JQuery} $filters
+     * @param {Row[]} allRows
+     */
     function renderFilters($filters, allRows) {
         const rows = allRows.filter((row) => matchesSearch(row) && isOldEnough(row));
 
         $filters.empty();
-        ['all', 'todo', ...STATUSES].forEach((filter) => {
+        FILTERS.forEach((filter) => {
             if (state.view === 'markers' && filter === 'todo') {
                 return;
             }
@@ -1125,12 +1302,16 @@
         });
     }
 
+    /**
+     * @param {JQuery} $main
+     * @param {Row[]} rows
+     */
     function renderList($main, rows) {
         const $rows = el('div');
         const $filters = el('div', 'd-flex flex-wrap gap-1 mb-3').attr({ role: 'group', 'aria-label': t('list.filter') });
         const $days = el('input', 'days form-control').attr({ type: 'number', min: 0, max: 3650 }).val(state.minDays);
-        const setDays = (value) => {
-            state.minDays = Math.max(0, Number(value) || 0);
+        const setDays = (/** @type {number} */ value) => {
+            state.minDays = Math.max(0, value || 0);
             App.storage.putAll('settings', [{ name: 'minDays', value: state.minDays }]).catch(reportFailure);
             refresh();
         };
@@ -1154,15 +1335,14 @@
             $sort
         );
 
-        ['oldest', 'newest', 'name']
-            .forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
+        SORT_ORDERS.forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
         $sort.val(state.sort).on('change', function () {
-            state.sort = this.value;
+            state.sort = SORT_ORDERS.find((order) => order === this.value) || state.sort;
             refresh();
         });
 
         if (state.view === 'notFollowingBack') {
-            $days.on('input', () => setDays($days.val()));
+            $days.on('input', () => setDays(Number($days.val())));
             $tools.append(el('label', 'd-flex align-items-center gap-2 text-body-secondary').append(document.createTextNode(t('list.minDays')), $days));
         }
 
@@ -1170,6 +1350,7 @@
         refresh();
     }
 
+    /** @param {JQuery} $main */
     function renderMarkers($main) {
         const rows = App.markers.active(state.account).map((item) => ({
             username: item.username,
@@ -1194,8 +1375,15 @@
         $actions.insertAfter($main.find('h2').first().parent());
     }
 
+    /** @param {JQuery} $main */
     function renderRenames($main) {
+        const renames = loaded().renames;
         const $list = el('ul', 'list-group');
+        /**
+         * @param {Rename} item
+         * @param {RenameDecision} decision
+         * @param {string} message
+         */
         const decide = (item, decision, message) => () => {
             App.markers.decideRename(state.account, item, decision).then(() => {
                 compute();
@@ -1204,7 +1392,7 @@
             }).catch(reportFailure);
         };
 
-        state.data.renames.forEach((item) => {
+        renames.forEach((item) => {
             const decision = App.markers.decision(state.account, item);
             const $actions = el('div', 'd-flex flex-wrap align-items-center gap-2');
 
@@ -1225,7 +1413,7 @@
                     el('p', 'fw-semibold text-break mb-0', '@' + item.from + ' → @' + item.to),
                     el('p', 'd-flex flex-wrap align-items-center gap-2 text-body-secondary mb-0').append(
                         el('span', '', t('renames.seen', { date: dayLabel(item.snapshot) })),
-                        isDeleted(item.to) ? badge(t('badge.deleted'), 'muted') : null
+                        isDeleted(item.to) ? badge(t('badge.deleted'), 'muted') : $()
                     )
                 ),
                 $actions
@@ -1234,10 +1422,11 @@
 
         $main.append(
             heading('renames', t('renames.title'), t('renames.help')),
-            state.data.renames.length ? $list : el('p', 'border rounded text-center text-body-secondary p-4', t('renames.empty'))
+            renames.length ? $list : el('p', 'border rounded text-center text-body-secondary p-4', t('renames.empty'))
         );
     }
 
+    /** @param {JQuery} $main */
     function renderSnapshots($main) {
         const $body = el('tbody');
         const $head = el('tr');
@@ -1262,7 +1451,11 @@
         );
     }
 
-    /** A given language, or the one preferred in the browser. */
+    /**
+     * A given language, or the one preferred in the browser.
+     *
+     * @param {string} choice
+     */
     function useLanguage(choice) {
         const isKnown = App.i18n.available().some((item) => item.code === choice);
 
@@ -1284,11 +1477,11 @@
         $('#language').val(state.language).find('[value="' + AUTO + '"]').text(t('language.auto'));
         $('#home').attr('title', t('overview.title'));
         renderTheme();
-        $('[data-i18n]').each((index, element) => {
-            element.textContent = t(element.dataset.i18n);
+        $('[data-i18n]').each((/** @type {number} */ index, /** @type {HTMLElement} */ element) => {
+            element.textContent = t(element.dataset.i18n || '');
         });
-        $('[data-i18n-label]').each((index, element) => {
-            element.setAttribute('aria-label', t(element.dataset.i18nLabel));
+        $('[data-i18n-label]').each((/** @type {number} */ index, /** @type {HTMLElement} */ element) => {
+            element.setAttribute('aria-label', t(element.dataset.i18nLabel || ''));
         });
     }
 
@@ -1298,7 +1491,10 @@
         renderLanguage();
         renderSelectors();
 
-        if (!state.data || (LIST_VIEWS.includes(state.view) && !state.data.lists[state.view])) {
+        /** @type {Partial<Record<View, Row[]>>} */
+        const lists = state.data ? state.data.lists : {};
+
+        if (!state.data || (LIST_VIEWS.includes(state.view) && !lists[state.view])) {
             state.view = 'overview';
         }
 
@@ -1324,12 +1520,13 @@
         } else if (state.view === 'snapshots') {
             renderSnapshots($main);
         } else {
-            renderList($main, state.data.lists[state.view]);
+            renderList($main, lists[state.view] || []);
         }
     }
 
     // --- Startup ----------------------------------------------------------
 
+    /** @param {Partial<PageState>} changes */
     function select(changes) {
         Object.assign(state, changes, { limit: PAGE_SIZE, openNote: null, selected: new Set() });
         compute();
@@ -1337,9 +1534,24 @@
     }
 
     function bindEvents() {
-        const pick = (input, fromFolder) => {
-            $(input).on('change', function () {
-                const files = [...this.files];
+        /**
+         * @param {string} selector
+         * @param {(value: string) => void} action
+         */
+        const onChoice = (selector, action) => {
+            /** @type {JQuery<HTMLSelectElement>} */
+            const $select = $(selector);
+
+            $select.on('change', function () {
+                action(this.value);
+            });
+        };
+        const pick = (/** @type {string} */ input, /** @type {boolean} */ fromFolder) => {
+            /** @type {JQuery<HTMLInputElement>} */
+            const $input = $(input);
+
+            $input.on('change', function () {
+                const files = [...this.files || []];
                 this.value = '';
 
                 if (files.length) {
@@ -1355,7 +1567,7 @@
         pick('#files-input', false);
 
         // The link also works on its own, for example to open the app in a new tab.
-        $('#home').on('click', (event) => {
+        $('#home').on('click', (/** @type {JQuery.ClickEvent} */ event) => {
             if (!event.ctrlKey && !event.metaKey && !event.shiftKey) {
                 event.preventDefault();
                 go('overview');
@@ -1367,26 +1579,20 @@
         });
         $('#theme').on('click', () => App.theme.toggle());
         App.theme.onChange(renderTheme);
-        $('#language').on('change', function () {
-            useLanguage(this.value);
-            App.storage.putAll('settings', [{ name: 'language', value: this.value }]).catch(reportFailure);
+        onChoice('#language', (value) => {
+            useLanguage(value);
+            App.storage.putAll('settings', [{ name: 'language', value: value }]).catch(reportFailure);
             $('#notice').prop('hidden', true);
             render();
         });
-        $('#account').on('change', function () {
-            select({ account: this.value, currentId: null, baseId: null });
-        });
-        $('#current').on('change', function () {
-            select({ currentId: this.value, baseId: null });
-        });
-        $('#base').on('change', function () {
-            select({ baseId: this.value });
-        });
+        onChoice('#account', (value) => select({ account: value, currentId: null, baseId: null }));
+        onChoice('#current', (value) => select({ currentId: value, baseId: null }));
+        onChoice('#base', (value) => select({ baseId: value }));
 
         document.addEventListener('dragover', (event) => event.preventDefault());
         document.addEventListener('drop', (event) => {
             event.preventDefault();
-            const files = [...event.dataTransfer.files];
+            const files = event.dataTransfer ? [...event.dataTransfer.files] : [];
 
             if (files.length) {
                 importFiles(files, false).catch(reportFailure);
@@ -1406,13 +1612,13 @@
 
         state.persistent = await App.storage.init();
         const saved = await App.storage.loadAll();
-        const setting = (name) => (saved.settings.find((item) => item.name === name) || { value: 0 }).value;
+        const setting = (/** @type {string} */ name) => (saved.settings.find((item) => item.name === name) || { value: 0 }).value;
 
         state.snapshots = saved.snapshots;
-        state.lastExport = setting('lastExport');
-        state.minDays = setting('minDays');
+        state.lastExport = Number(setting('lastExport'));
+        state.minDays = Number(setting('minDays'));
 
-        useLanguage(setting('language'));
+        useLanguage(String(setting('language')));
         App.markers.load(saved);
         compute();
         setView(viewInAddress());
@@ -1428,4 +1634,4 @@
     }
 
     $(() => start().catch(reportFailure));
-}(globalThis.App, globalThis.jQuery));
+}(globalThis.App, jQuery));

@@ -15,11 +15,15 @@
     // Languages whose month names are recognized: no name has two meanings among them.
     const MONTH_LANGUAGES = ['en', 'it', 'es', 'fr', 'de', 'pt', 'nl'];
 
-    // "Déc." and "dec" are the same name.
+    /**
+     * "Déc." and "dec" are the same name.
+     *
+     * @param {string} text
+     */
     const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f.]/g, '').toLowerCase();
 
     const monthNames = MONTH_LANGUAGES.map((language) => {
-        const names = (style) => {
+        const names = (/** @type {'long' | 'short'} */ style) => {
             const format = new Intl.DateTimeFormat(language, { month: style, timeZone: 'UTC' });
 
             return Array.from({ length: 12 }, (_, month) => normalize(format.format(Date.UTC(2026, month, 1))));
@@ -28,7 +32,12 @@
         return { long: names('long'), short: names('short') };
     });
 
-    /** Month (0-11) with this name, full or shortened. -1 when unknown. */
+    /**
+     * Month (0-11) with this name, full or shortened. -1 when unknown.
+     *
+     * @param {string} word
+     * @returns {number}
+     */
     function monthOf(word) {
         const name = normalize(word);
 
@@ -44,7 +53,12 @@
         return -1;
     }
 
-    /** Minutes since midnight, or null. */
+    /**
+     * Minutes since midnight, or null.
+     *
+     * @param {string} text
+     * @returns {number | null}
+     */
     function minutesOf(text) {
         const match = TIME.exec(text);
 
@@ -63,12 +77,15 @@
      * Minutes between the clock used in the page and UTC. The header has the
      * moment of the export both in UTC and as shown: every date in the page is
      * shifted by the same amount, whatever the time of the year.
+     *
+     * @param {string} html
+     * @returns {number | null}
      */
     function clockOffset(html) {
         const match = /<time\b[^>]*\bdatetime="\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})[^"]*Z"[^>]*>([^<]*)/i.exec(html);
         const shown = match ? minutesOf(match[3]) : null;
 
-        if (shown === null) {
+        if (!match || shown === null) {
             return null;
         }
 
@@ -78,7 +95,13 @@
         return difference > 720 ? difference - 1440 : (difference <= -720 ? difference + 1440 : difference);
     }
 
-    /** Timestamp in seconds of a date such as "Dec 24, 2026 2:47 am", or null. */
+    /**
+     * Timestamp in seconds of a date such as "Dec 24, 2026 2:47 am", or null.
+     *
+     * @param {string} text
+     * @param {number | null} offset
+     * @returns {number | null}
+     */
     function readDate(text, offset) {
         const minutes = minutesOf(text);
         const date = text.replace(TIME, ' ');
@@ -93,11 +116,22 @@
         return Date.UTC(Number(year[0]), month, Number(day[0]), 0, minutes - offset) / 1000;
     }
 
-    /** Collects the parts of one block that matter. */
+    /**
+     * The parts of one block that matter.
+     *
+     * @typedef {{ title: string, href: string, cells: string[], text: string }} Block
+     */
+
+    /** @returns {Block} */
     function newBlock() {
         return { title: '', href: '', cells: [], text: '' };
     }
 
+    /**
+     * @param {Block} block
+     * @param {number | null} offset
+     * @returns {ExportEntry}
+     */
     function toEntry(block, offset) {
         const timestamp = block.text ? readDate(block.text, offset) : 0;
 
@@ -117,6 +151,8 @@
     /**
      * Entries of a page, or null when it is not a list. An entry has a null
      * timestamp when its date is there but cannot be understood.
+     *
+     * @type {HtmlReaderModule['readEntries']}
      */
     function readEntries(html) {
         const main = /<main\b[^>]*>([\s\S]*)<\/main>/i.exec(html);
@@ -126,6 +162,7 @@
         }
 
         const offset = clockOffset(html);
+        /** @type {ExportEntry[]} */
         const entries = [];
         let block = newBlock();
         let depth = 0;

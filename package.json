@@ -6,12 +6,15 @@
   "scripts": {
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",
+    "types": "tsc",
     "test": "node --test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/jquery": "^4.0.1",
     "eslint": "^10.17.0",
-    "globals": "^17.15.1"
+    "globals": "^17.15.1",
+    "typescript": "^7.1.2"
   }
 }

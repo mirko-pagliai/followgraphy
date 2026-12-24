@@ -1,6 +1,6 @@
 name: Tests
 
-# Runs only when something the tests or ESLint read has changed.
+# Runs only when something the tests, ESLint or TypeScript read has changed.
 on:
   pull_request:
     paths: &tested
@@ -9,6 +9,7 @@ on:
       - 'eslint.config.mjs'
       - 'package.json'
       - 'package-lock.json'
+      - 'tsconfig.json'
       - 'index.html'
       - 'css/**'
       - 'img/**'
@@ -17,6 +18,7 @@ on:
       - 'locales/**'
       - 'tests/**'
       - 'tools/**'
+      - 'types/**'
   push:
     branches: [main]
     paths: *tested
@@ -49,3 +51,4 @@ jobs:
           node-version: lts/*
       - run: npm ci --ignore-scripts
       - run: npm run lint
+      - run: npm run types
