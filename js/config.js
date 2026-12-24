@@ -8,10 +8,11 @@
 (function (global) {
     'use strict';
 
+    // Keep the version equal to the VERSION file: pages opened from file:// cannot read it.
     global.App = {
         name: 'FollowGraphy',
         slug: 'followgraphy',
-        version: '0.1.0',
+        version: '1.0.0-beta1',
         databaseName: 'instagram-follow-snapshots',
         markersFormat: 'instagram-follow-markers'
     };

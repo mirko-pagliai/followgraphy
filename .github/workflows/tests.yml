@@ -5,6 +5,7 @@ on:
   pull_request:
     paths: &tested
       - '.github/workflows/tests.yml'
+      - 'VERSION'
       - 'index.html'
       - 'css/**'
       - 'img/**'

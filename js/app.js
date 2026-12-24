@@ -50,7 +50,7 @@
         renames: 'pencil-square',
         snapshots: 'camera',
         whitelist: 'shield-check',
-        unfollow: 'scissors',
+        unfollow: 'box-arrow-right',
         later: 'clock',
         deactivated: 'slash-circle'
     };
@@ -74,6 +74,8 @@
     };
 
     const number = App.i18n.number;
+    // Snapshots saved by the first versions have no format: they were all JSON.
+    const formatOf = (snapshot) => snapshot.format || 'json';
     const dayLabel = (snapshot) => App.i18n.date(new Date(snapshot.date + 'T12:00:00'));
 
     /** Creates an element whose content is always plain text. */
@@ -410,6 +412,7 @@
         const label = (item) => dayLabel(item) + (days.filter((day) => day === item.date).length > 1
             ? ' (' + (list.filter((other) => other.date === item.date).indexOf(item) + 1) + ')'
             : '');
+        const option = (item) => [item.id, label(item) + ' (' + formatOf(item) + ')'];
         const fill = ($select, items, selected) => {
             $select.empty();
             items.forEach((item) => el('option', '', item[1]).val(item[0]).appendTo($select));
@@ -420,9 +423,9 @@
         $('#selectors').prop('hidden', !hasData);
         $('#account-field').prop('hidden', accounts.length < 2);
         fill($('#account'), accounts.map((name) => [name, '@' + name]), state.account);
-        fill($('#current'), list.map((item) => [item.id, label(item)]).reverse(), state.currentId);
+        fill($('#current'), list.map(option).reverse(), state.currentId);
         fill($('#base'), index > 0
-            ? list.slice(0, index).map((item) => [item.id, label(item)]).reverse()
+            ? list.slice(0, index).map(option).reverse()
             : [['', t('header.noBase')]], state.baseId || '');
         $('#base').prop('disabled', index < 1);
         $('#export-markers')
@@ -798,13 +801,14 @@
         const $body = el('tbody');
         const $head = el('tr');
 
-        [t('snapshots.date'), t('overview.followers'), t('overview.following'), t('snapshots.file'), ''].forEach((title) => el('th', '', title).attr('scope', 'col').appendTo($head));
+        [t('snapshots.date'), t('overview.followers'), t('overview.following'), t('snapshots.format'), t('snapshots.file'), ''].forEach((title) => el('th', '', title).attr('scope', 'col').appendTo($head));
 
         accountSnapshots().reverse().forEach((item) => {
             el('tr').append(
                 el('td', '', dayLabel(item)),
                 el('td', '', number(item.lists.followers.size)),
                 el('td', '', number(item.lists.following.size)),
+                el('td').append(badge(formatOf(item).toUpperCase(), 'muted')),
                 el('td', 'small text-body-secondary text-break', item.fileName),
                 el('td').append(button(t('action.remove'), 'btn btn-sm btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
                     .on('click', () => removeSnapshot(item).catch(reportFailure)))
@@ -817,10 +821,19 @@
         );
     }
 
+    /** The button shows the theme it switches to. */
+    function renderTheme() {
+        const isDark = App.theme.current() === 'dark';
+        const label = t(isDark ? 'header.lightTheme' : 'header.darkTheme');
+
+        $('#theme').attr({ 'aria-label': label, title: label }).empty().append(icon(isDark ? 'sun' : 'moon-stars'));
+    }
+
     /** Translates the static part of the page. */
     function renderLanguage() {
         document.documentElement.lang = App.i18n.language();
         $('#language').val(App.i18n.language());
+        renderTheme();
         $('[data-i18n]').each((index, element) => {
             element.textContent = t(element.dataset.i18n);
         });
@@ -886,6 +899,8 @@
         pick('#folder-input', true);
         pick('#files-input', false);
 
+        $('#theme').on('click', () => App.theme.toggle());
+        App.theme.onChange(renderTheme);
         $('#language').on('change', function () {
             App.i18n.use(this.value);
             App.storage.putAll('settings', [{ name: 'language', value: this.value }]).catch(reportFailure);
