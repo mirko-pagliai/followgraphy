@@ -1,0 +1,60 @@
+name: Release
+
+# When a release is published on GitHub, attaches the zip of the app to it and
+# puts the same files online with GitHub Pages. Pushes to main change nothing.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Check that the tag matches the VERSION file
+        run: test "$TAG" = "v$(cat VERSION)"
+      - run: node --test
+      - name: Collect the files of the app
+        run: |
+          mkdir -p build/followgraphy
+          cp -r index.html css img js lib snapshots LICENSE CHANGELOG.md build/followgraphy/
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd build && zip -qr "followgraphy-$TAG.zip" followgraphy)
+          gh release upload "$TAG" "build/followgraphy-$TAG.zip" --clobber
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/followgraphy
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

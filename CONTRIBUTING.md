@@ -111,6 +111,12 @@ Texts that depend on a number have one entry for each plural form, such as `acco
 
 The tests also check that `js/locales.js` is up to date and that every text used in the code exists in `en.json`.
 
+## Releases
+
+Publishing a release on GitHub starts `.github/workflows/release.yml`. It attaches a zip with only the files of the app to the release, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
+
+The tag must be the content of `VERSION` with a `v` in front, such as `v1.0.0-beta1`: otherwise the workflow stops before publishing the site.
+
 ## License
 
 By contributing, you agree that your work is released under the [MIT license](LICENSE).
