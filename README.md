@@ -4,9 +4,11 @@
 
 See how your Instagram followers change over time, using the zip files you get from Instagram's "Export your information".
 
-FollowGraphy is made only of HTML, CSS and JavaScript, and runs entirely in your browser. It needs no web server, no installation and no Instagram password, and it is not allowed to connect to the internet: your data stays on your computer.
+FollowGraphy is made only of HTML, CSS and JavaScript, and runs entirely in your browser. It needs no web server, no installation and no Instagram password, and it sends your data nowhere: see [Privacy and security](#privacy-and-security).
 
 It is free and open source: anyone can use, study, change and share it, under the [MIT license](LICENSE).
+
+**FollowGraphy is not affiliated with Instagram or Meta.**
 
 ![Overview with invented data](docs/screenshot-en.png)
 
@@ -28,18 +30,41 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 Repeat steps 2 to 4 whenever you want a new snapshot. You need at least two to see who unfollowed you.
 
+## Privacy and security
+
+FollowGraphy works only on the device you use it on.
+
+- **Nothing is sent.** There is no server behind it, no account to create, no statistics or tracking. "Loading" a zip only means that the browser reads it from your disk.
+- **The browser enforces it.** The [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` blocks connections to any server and lets the page load only local files. Everything it needs, libraries included, is in this repository.
+- **It never signs in to Instagram** and never asks for your password: it reads only the followers, following, recently unfollowed and pending requests lists in the zip.
+- **Links open only when you click them.** A username opens that profile on Instagram, and the footer link opens GitHub: from then on you are on their website.
+- **You can check.** The code is public and is not minified, except for the third-party libraries.
+
+What it cannot protect you from:
+
+- Saved data is not encrypted: anyone who can use your browser profile can see it. The same goes for your zips and markers files.
+- Browser extensions that are allowed to read local files can read this page too.
+- Browsers may let other local pages (`file://`) read the same storage: only open local HTML files you trust.
+
+The zips and the markers file also contain other people's usernames: be careful where you copy them. The `.gitignore` file keeps everything in `snapshots` out of the repository.
+
 ## Where data is kept
 
-Snapshots and markers are saved in the browser. If its data is cleared:
+Snapshots, markers and settings are saved in the storage of the browser you are using, and nowhere else.
+
+**Each browser has its own data.** If you use another browser, another profile of the same browser or another device, you will not find the same data there, even if you are the same person: nothing is synchronized. To bring it over:
+
+1. In the first browser, press **Export markers**.
+2. In the other one, load the same zips and the markers file you just exported.
+
+In a private window, data is lost when you close it.
+
+If the browser data is cleared:
 
 - **Snapshots** come back by loading the folder again, so keep the original zips.
 - **Markers** come back only if you saved them: press **Export markers** and move the file to `snapshots`. It is read together with the zips. With several files, the most recent change to each account wins.
 
 To start over, open **Markers** and press **Remove all**: markers and notes of the account shown are lost, and older markers files do not bring them back. Then export the markers again: if the browser data is cleared later, the new file is what keeps them removed.
-
-Browsers may let other local pages (`file://`) read the same storage: only open local HTML files you trust.
-
-The `.gitignore` file keeps everything in `snapshots` out of the repository.
 
 ## Limits
 
@@ -48,44 +73,20 @@ The `.gitignore` file keeps everything in `snapshots` out of the repository.
 - Exports in HTML format are not supported.
 - Tested in Chrome and Brave on desktop.
 
-## Issues
+## Feedback and support
 
-To report a bug or suggest an improvement, [open an issue](https://github.com/mirko-pagliai/followgraphy/issues).
+Something does not work, or you have an idea? [Open an issue](https://github.com/mirko-pagliai/followgraphy/issues/new): you only need a free GitHub account.
 
 - **Write in English only.** Issues in any other language will not be considered.
-- Search the existing issues first: yours may already be there.
-- For a bug, include the app version (see [VERSION](VERSION)), your browser, the steps to reproduce it, what you expected and what happened instead.
-- **Never attach your export or your markers file**, and hide usernames in screenshots: issues are public, and those files contain personal data, also about other people.
+- Check the [existing issues](https://github.com/mirko-pagliai/followgraphy/issues) first: yours may already be there.
+- Say what you did, what you expected and what happened instead.
+- Tell us your browser, your device and the app version, shown at the bottom of the page.
+- **Never attach your Instagram export or your markers file**, and hide usernames in screenshots: issues are public, and those files contain personal data, also about other people.
 
-## Development
-
-There is nothing to build. Tests use invented data and need only Node.js 22 or later:
-
-```
-node --test
-```
-
-GitHub also runs them on pull requests and on `main`, when files the tests rely on change.
-
-| Path | Content |
-|---|---|
-| `VERSION` | Current version, the same as in `js/config.js` |
-| `CHANGELOG.md` | What changed in each version |
-| `js/config.js` | App name and version |
-| `js/i18n.js`, `js/lang/` | Translations |
-| `js/parser.js` | Reading the zips |
-| `js/analysis.js` | Lists and comparisons |
-| `js/markers.js` | Markers and username changes |
-| `js/storage.js` | Saving in the browser (IndexedDB) |
-| `js/app.js` | Interface |
-| `js/theme.js` | Light or dark theme |
-
-To add a language, copy `js/lang/en.js`, translate the messages and add the new file to `index.html`.
+Want to help with code or translations? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 FollowGraphy is free, open source software, released under the [MIT license](LICENSE). You can use, change and redistribute it, also commercially, as long as you keep the copyright and license notice. It comes with no warranty.
 
 The `lib` folder contains third-party libraries, also open source: Bootstrap 5.3.9, Bootstrap Icons 1.13.2, jQuery 4.1.0 (slim) and JSZip 3.10.1, each with its own license.
-
-FollowGraphy is not affiliated with Instagram or Meta.

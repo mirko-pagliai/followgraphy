@@ -1,18 +1,5 @@
 /* Only what Bootstrap does not provide. */
 
-/* Bootstrap sizes are relative to this: 18px, or more if the browser says so. */
-html {
-    font-size: 112.5%;
-}
-
-.badge {
-    --bs-badge-font-size: 0.9rem;
-}
-
-.container-xxl {
-    max-width: 96rem;
-}
-
 /* Bootstrap display utilities would otherwise win over the attribute. */
 [hidden] {
     display: none !important;
@@ -110,11 +97,6 @@ main:focus {
     --bs-btn-color: var(--bs-body-color);
     --bs-btn-border-color: transparent;
     --bs-btn-focus-shadow-rgb: 13, 110, 253;
-}
-
-/* Compact, to keep everything on one line on large screens. */
-.navbar .btn {
-    --bs-btn-padding-x: 0.6rem;
 }
 
 /* A select next to its label, instead of filling the row. */

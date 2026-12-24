@@ -1061,6 +1061,7 @@
         useLanguage(AUTO);
         document.title = App.name;
         $('#app-name').text(App.name);
+        $('#app-version').text(App.name + ' ' + App.version);
         el('option').val(AUTO).appendTo('#language');
         App.i18n.available().forEach((item) => el('option', '', item.name).val(item.code).appendTo('#language'));
         bindEvents();
