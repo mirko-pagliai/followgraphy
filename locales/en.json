@@ -22,6 +22,7 @@
         "darkTheme": "Switch to dark theme",
         "lightTheme": "Switch to light theme",
         "nav": "Lists",
+        "menu": "Lists and snapshots",
         "folderInput": "Snapshots folder",
         "filesInput": "Zip or markers files"
     },

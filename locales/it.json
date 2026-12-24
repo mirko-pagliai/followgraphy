@@ -22,6 +22,7 @@
         "darkTheme": "Passa al tema scuro",
         "lightTheme": "Passa al tema chiaro",
         "nav": "Elenchi",
+        "menu": "Elenchi e snapshot",
         "folderInput": "Cartella degli snapshot",
         "filesInput": "Zip o file dei marcatori"
     },

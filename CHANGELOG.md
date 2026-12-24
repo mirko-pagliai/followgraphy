@@ -10,5 +10,6 @@ First beta.
 - Markers, with export to a file, and username changes. Several accounts can be marked together, with a single undo. All the markers of an account can be removed at once.
 - Interface in English and Italian: follows the browser, or the language you force from the menu. Dates and numbers use the format of that language, and of your region when the browser tells it.
 - Bootstrap theme and icons. Light or dark theme: follows the system until you pick one with the button.
+- On phones and tablets, lists and snapshots open from a button, so that the open list is in sight.
 - Footer with copyright, license, version and a link to the source code. It also states that the app is not affiliated with Instagram or Meta.
 - The format of each snapshot is shown in the menus and in the list of snapshots.

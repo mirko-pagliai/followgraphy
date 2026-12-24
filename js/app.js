@@ -303,6 +303,12 @@
         state.selected.clear();
     }
 
+    /** On small screens the menu is closed until asked for. On the others it is always there. */
+    function toggleMenu(isOpen) {
+        $('#menu').toggleClass('d-none', !isOpen);
+        $('#menu-toggle').attr('aria-expanded', String(isOpen));
+    }
+
     /** Opens a view and adds it to the browser history. */
     function go(view) {
         if (viewInAddress() !== view) {
@@ -310,6 +316,7 @@
         }
 
         setView(view);
+        toggleMenu(false);
         render();
         window.scrollTo(0, 0);
         document.getElementById('main').focus({ preventScroll: true });
@@ -1338,6 +1345,7 @@
 
         $('#load-folder').on('click', () => $('#folder-input').trigger('click'));
         $('#load-files').on('click', () => $('#files-input').trigger('click'));
+        $('#menu-toggle').on('click', () => toggleMenu($('#menu').hasClass('d-none')));
         pick('#folder-input', true);
         pick('#files-input', false);
 

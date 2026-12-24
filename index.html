@@ -43,21 +43,24 @@
 
     <div class="container-xxl flex-grow-1 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start gap-4 py-4 my-2">
         <div class="sidebar" id="sidebar" hidden>
-            <div class="card card-body bg-body-tertiary gap-2 mb-3">
-                <div id="account-field">
-                    <label class="form-label mb-1" for="account" data-i18n="header.account">Account</label>
-                    <select class="form-select" id="account"></select>
+            <button type="button" class="btn btn-outline-secondary w-100 d-lg-none" id="menu-toggle" aria-expanded="false" aria-controls="menu"><i class="bi bi-list" aria-hidden="true"></i> <span data-i18n="header.menu">Lists and snapshots</span></button>
+            <div class="d-none d-lg-block mt-3 mt-lg-0" id="menu">
+                <div class="card card-body bg-body-tertiary gap-2 mb-3">
+                    <div id="account-field">
+                        <label class="form-label mb-1" for="account" data-i18n="header.account">Account</label>
+                        <select class="form-select" id="account"></select>
+                    </div>
+                    <div>
+                        <label class="form-label mb-1" for="current"><i class="bi bi-camera" aria-hidden="true"></i> <span data-i18n="header.snapshot">Snapshot</span></label>
+                        <select class="form-select" id="current"></select>
+                    </div>
+                    <div>
+                        <label class="form-label mb-1" for="base"><i class="bi bi-clock-history" aria-hidden="true"></i> <span data-i18n="header.base">Compare with</span></label>
+                        <select class="form-select" id="base"></select>
+                    </div>
                 </div>
-                <div>
-                    <label class="form-label mb-1" for="current"><i class="bi bi-camera" aria-hidden="true"></i> <span data-i18n="header.snapshot">Snapshot</span></label>
-                    <select class="form-select" id="current"></select>
-                </div>
-                <div>
-                    <label class="form-label mb-1" for="base"><i class="bi bi-clock-history" aria-hidden="true"></i> <span data-i18n="header.base">Compare with</span></label>
-                    <select class="form-select" id="base"></select>
-                </div>
+                <nav id="nav" data-i18n-label="header.nav" aria-label="Lists"></nav>
             </div>
-            <nav id="nav" data-i18n-label="header.nav" aria-label="Lists"></nav>
         </div>
         <main class="flex-grow-1" id="main" tabindex="-1"></main>
     </div>
