@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest an idea or an improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⚠️ Issues are public: keep personal data out
+
+        - **Never attach your Instagram export (the zip or its files) or your markers file.** They contain personal data, also about other people.
+        - **Hide all usernames** in screenshots and text.
+
+        Please write in English only, and check the [existing issues](https://github.com/mirko-pagliai/followgraphy/issues) first: yours may already be there.
+
+        FollowGraphy works offline, only on your device and without signing in to Instagram: ideas that need a server or your Instagram password cannot be accepted.
+
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Tell us what you need and why. What is missing, or harder than it should be?
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: Optional. Describe your idea in your own words. You can add a sketch or a screenshot, with all usernames hidden.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not attached my Instagram export or my markers file, and I have hidden all usernames.
+          required: true
