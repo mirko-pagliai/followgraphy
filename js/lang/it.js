@@ -17,6 +17,7 @@
         'header.language': 'Lingua',
         'header.darkTheme': 'Passa al tema scuro',
         'header.lightTheme': 'Passa al tema chiaro',
+        'language.auto': 'Auto',
         'header.nav': 'Elenchi',
         'header.folderInput': 'Cartella degli snapshot',
         'header.filesInput': 'Zip o file dei marcatori',

@@ -6,6 +6,7 @@
 
     const t = App.i18n.t;
     const PAGE_SIZE = 100;
+    const AUTO = 'auto';
     const DAY_MS = 24 * 60 * 60 * 1000;
     const ROW_CLASS = 'account list-group-item d-flex flex-wrap align-items-center gap-2';
     const MAX_JSON_BYTES = 20 * 1024 * 1024;
@@ -77,6 +78,7 @@
         minDays: 0,
         limit: PAGE_SIZE,
         lastExport: 0,
+        language: AUTO,
         persistent: true,
         openNote: null,
         data: null
@@ -843,6 +845,14 @@
         );
     }
 
+    /** A given language, or the one preferred in the browser. */
+    function useLanguage(choice) {
+        const isKnown = App.i18n.available().some((item) => item.code === choice);
+
+        state.language = isKnown ? choice : AUTO;
+        App.i18n.use(isKnown ? choice : App.i18n.detect(navigator.languages));
+    }
+
     /** The button shows the theme it switches to. */
     function renderTheme() {
         const isDark = App.theme.current() === 'dark';
@@ -854,7 +864,8 @@
     /** Translates the static part of the page. */
     function renderLanguage() {
         document.documentElement.lang = App.i18n.language();
-        $('#language').val(App.i18n.language());
+        $('#language').val(state.language).find('[value="' + AUTO + '"]').text(t('language.auto'));
+        $('#home').attr('title', t('overview.title'));
         renderTheme();
         $('[data-i18n]').each((index, element) => {
             element.textContent = t(element.dataset.i18n);
@@ -921,10 +932,23 @@
         pick('#folder-input', true);
         pick('#files-input', false);
 
+        // The link also works on its own, for example to open the app in a new tab.
+        $('#home').on('click', (event) => {
+            if (!event.ctrlKey && !event.metaKey && !event.shiftKey) {
+                event.preventDefault();
+                go('overview');
+            }
+        });
+        window.addEventListener('languagechange', () => {
+            if (state.language === AUTO) {
+                useLanguage(AUTO);
+                render();
+            }
+        });
         $('#theme').on('click', () => App.theme.toggle());
         App.theme.onChange(renderTheme);
         $('#language').on('change', function () {
-            App.i18n.use(this.value);
+            useLanguage(this.value);
             App.storage.putAll('settings', [{ name: 'language', value: this.value }]).catch(reportFailure);
             $('#notice').prop('hidden', true);
             render();
@@ -951,9 +975,10 @@
     }
 
     async function start() {
-        App.i18n.use(App.i18n.detect(navigator.languages));
+        useLanguage(AUTO);
         document.title = App.name;
         $('#app-name').text(App.name);
+        el('option').val(AUTO).appendTo('#language');
         App.i18n.available().forEach((item) => el('option', '', item.name).val(item.code).appendTo('#language'));
         bindEvents();
         renderLanguage();
@@ -966,10 +991,7 @@
         state.lastExport = setting('lastExport');
         state.minDays = setting('minDays');
 
-        if (setting('language')) {
-            App.i18n.use(setting('language'));
-        }
-
+        useLanguage(setting('language'));
         App.markers.load(saved);
         compute();
         render();

@@ -17,6 +17,7 @@
         'header.language': 'Language',
         'header.darkTheme': 'Switch to dark theme',
         'header.lightTheme': 'Switch to light theme',
+        'language.auto': 'Auto',
         'header.nav': 'Lists',
         'header.folderInput': 'Snapshots folder',
         'header.filesInput': 'Zip or markers files',
