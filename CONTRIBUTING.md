@@ -58,7 +58,17 @@ GitHub runs the tests, ESLint and the type check on pull requests and on `main`,
 | `js/analysis.js` | Lists and comparisons |
 | `js/markers.js` | Markers and username changes |
 | `js/storage.js` | Saving in the browser (IndexedDB) |
-| `js/app.js` | Interface |
+| `js/app.js` | Startup and events of the page |
+| `js/ui/page.js` | What the page shows: its state and the data computed from the snapshots |
+| `js/ui/elements.js` | Icons, buttons, badges and other building blocks |
+| `js/ui/notices.js` | Messages at the top of the page |
+| `js/ui/navigation.js` | Moving between the views |
+| `js/ui/marking.js` | Marker buttons, notes and their undo |
+| `js/ui/history.js` | Dialog with the history of an account |
+| `js/ui/list.js` | Lists of accounts: search, filters, order and selection |
+| `js/ui/files.js` | Loading files, exporting markers, removing snapshots |
+| `js/ui/pages.js` | Welcome, overview, markers, username changes and snapshots |
+| `js/ui/layout.js` | Menus and drawing of the whole page |
 | `js/theme.js` | Light or dark theme |
 
 ## Translations

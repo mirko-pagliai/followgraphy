@@ -302,6 +302,97 @@ interface ThemeModule {
     onChange(listener: () => void): void;
 }
 
+// Modules of the interface, in js/ui/. Each one uses only those before it, with one
+// exception: `App.layout.render()`, called by whoever changes what the page shows.
+
+interface PageModule {
+    /** Language choice that follows the browser. */
+    AUTO: string;
+    /** Accounts shown at a time in a list. */
+    PAGE_SIZE: number;
+    STATUSES: MarkerStatus[];
+    SORT_ORDERS: SortOrder[];
+    FILTERS: Filter[];
+    SECTIONS: { situation: SituationList[]; changes: ChangesList[] };
+    LIST_VIEWS: View[];
+    VIEWS: View[];
+    state: PageState;
+    accountSnapshots(): Snapshot[];
+    find(id: string | null): Snapshot | null;
+    loaded(): PageData;
+    compute(): void;
+    checkOf(username: string, marker: Marker): UnfollowCheck;
+    isOldEnough(row: Row): boolean;
+    matchesFilter(username: string, filter: Filter): boolean;
+    sortRows(rows: Row[]): Row[];
+}
+
+interface ElementsModule {
+    ROW_CLASS: string;
+    ICONS: Record<View | Filter | FollowList, string>;
+    formatOf(snapshot: Snapshot): ExportFormat;
+    dayLabel(snapshot: Snapshot): string;
+    el<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, className?: string, text?: string): JQuery<HTMLElementTagNameMap[Tag]>;
+    icon(name: string): JQuery;
+    button(text: string, className?: string, iconName?: string): JQuery<HTMLButtonElement>;
+    toggleClass(name: string, active: boolean): string;
+    badge(text: string, tone: Tone, iconName?: string): JQuery;
+    heading(view: View | null, title: string, help?: string): JQuery;
+    isDeleted(username: string): boolean;
+    profileLink(username: string, className: string, ...content: (JQuery | Text | string)[]): JQuery;
+}
+
+interface NoticesModule {
+    notify(lines: string | string[], undo?: () => void): void;
+    reportFailure(error: unknown): void;
+}
+
+interface NavigationModule {
+    viewInAddress(): View;
+    setView(view: View): void;
+    toggleMenu(isOpen: boolean): void;
+    focusMain(): void;
+    go(view: View): void;
+}
+
+interface MarkingModule {
+    CHECK_TONES: Record<UnfollowCheck, Tone>;
+    markSelected(status: Marker['status']): Promise<void>;
+    confirmClearMarkers(): void;
+    markerButtons(username: string): JQuery[];
+    checkBadge(username: string): JQuery;
+    noteEditor(username: string, note: string): JQuery;
+}
+
+interface HistoryModule {
+    showHistory(clicked: string): void;
+}
+
+interface ListModule {
+    renderList($main: JQuery, rows: Row[]): void;
+}
+
+interface FilesModule {
+    importFiles(files: File[], fromFolder: boolean): Promise<void>;
+    exportMarkers(): Promise<void>;
+    removeSnapshot(snapshot: Snapshot): Promise<void>;
+}
+
+interface PagesModule {
+    renderWelcome($main: JQuery): void;
+    renderOverview($main: JQuery): void;
+    renderMarkers($main: JQuery): void;
+    renderRenames($main: JQuery): void;
+    renderSnapshots($main: JQuery): void;
+}
+
+interface LayoutModule {
+    useLanguage(choice: string): void;
+    renderTheme(): void;
+    renderLanguage(): void;
+    render(): void;
+}
+
 interface AppModules {
     name: string;
     slug: string;
@@ -315,6 +406,16 @@ interface AppModules {
     analysis: AnalysisModule;
     storage: StorageModule;
     markers: MarkersModule;
+    page: PageModule;
+    elements: ElementsModule;
+    notices: NoticesModule;
+    navigation: NavigationModule;
+    marking: MarkingModule;
+    history: HistoryModule;
+    list: ListModule;
+    files: FilesModule;
+    pages: PagesModule;
+    layout: LayoutModule;
 }
 
 declare var App: AppModules;

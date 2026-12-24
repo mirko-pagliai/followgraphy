@@ -24,8 +24,8 @@ test('js/locales.js is up to date', () => {
 test('every message used by the app exists in en.json', () => {
     const { messages } = readLocales().find(({ code }) => code === 'en');
     const has = (key) => key in messages || key + '_other' in messages;
-    const scripts = fs.readdirSync(path.join(root, 'js'))
-        .filter((name) => !['i18n.js', 'locales.js'].includes(name))
+    const scripts = fs.readdirSync(path.join(root, 'js'), { recursive: true })
+        .filter((name) => name.endsWith('.js') && !['i18n.js', 'locales.js'].includes(name))
         .map((name) => read('js/' + name))
         .join('\n');
     const keys = [

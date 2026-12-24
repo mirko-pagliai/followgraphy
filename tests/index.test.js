@@ -24,7 +24,7 @@ test('the VERSION file matches the version in the app', () => {
 
 test('every icon used by the interface exists', () => {
     const css = read('lib/bootstrap-icons/bootstrap-icons.min.css');
-    const app = read('js/app.js');
+    const app = fs.readdirSync(path.join(root, 'js/ui')).map((name) => read('js/ui/' + name)).join('\n');
     const mapOf = (name) => {
         const start = app.indexOf('const ' + name + ' = {');
 

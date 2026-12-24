@@ -1,0 +1,188 @@
+/**
+ * Draws the whole page: menus, texts, theme button and the open view.
+ */
+(function (App, $) {
+    'use strict';
+
+    const t = App.i18n.t;
+    const number = App.i18n.number;
+    const { AUTO, SECTIONS, LIST_VIEWS, state, accountSnapshots } = App.page;
+    const { ICONS, formatOf, dayLabel, el, icon, button } = App.elements;
+    const { go } = App.navigation;
+    const { renderList } = App.list;
+    const { renderWelcome, renderOverview, renderMarkers, renderRenames, renderSnapshots } = App.pages;
+
+    /** Account and snapshots to look at, above the lists they change. */
+    function renderSelectors() {
+        const accounts = [...new Set(state.snapshots.map((item) => item.account))].sort();
+        const list = accountSnapshots();
+        const index = list.findIndex((item) => item.id === state.currentId);
+        const days = list.map((item) => item.date);
+        const label = (/** @type {Snapshot} */ item) => dayLabel(item) + (days.filter((day) => day === item.date).length > 1
+            ? ' (' + (list.filter((other) => other.date === item.date).indexOf(item) + 1) + ')'
+            : '');
+        /** @type {(item: Snapshot) => [string, string]} */
+        const option = (item) => [item.id, label(item) + ' (' + formatOf(item) + ')'];
+        /**
+         * @param {JQuery} $select
+         * @param {[string, string][]} items
+         * @param {string | null} selected
+         */
+        const fill = ($select, items, selected) => {
+            $select.empty();
+            items.forEach((item) => el('option', '', item[1]).val(item[0]).appendTo($select));
+            $select.val(selected || '');
+        };
+
+        $('#sidebar').prop('hidden', !state.data);
+        $('#account-field').prop('hidden', accounts.length < 2);
+        fill($('#account'), accounts.map((name) => [name, '@' + name]), state.account);
+        fill($('#current'), list.map(option).reverse(), state.currentId);
+        fill($('#base'), index > 0
+            ? list.slice(0, index).map(option).reverse()
+            : [['', t('header.noBase')]], state.baseId);
+        $('#base').prop('disabled', index < 1);
+    }
+
+    function renderNav() {
+        const $nav = $('#nav').empty();
+        const data = state.data;
+
+        if (!data) {
+            return;
+        }
+
+        /**
+         * @param {JQuery} $list
+         * @param {View} view
+         * @param {string} title
+         * @param {number} [count]
+         */
+        const addItem = ($list, view, title, count) => {
+            const $button = button(title, 'nav-link' + (state.view === view ? ' active' : ''), ICONS[view]);
+
+            if (count !== undefined) {
+                $button.append(el('span', 'count', number(count)));
+            }
+
+            if (state.view === view) {
+                $button.attr('aria-current', 'page');
+            }
+
+            $button.on('click', () => go(view)).appendTo(el('li', 'nav-item').appendTo($list));
+        };
+        const addGroup = (/** @type {string} */ title) => {
+            if (title) {
+                el('h2', 'h6 text-body-secondary mt-3 mb-1 px-3', title).appendTo($nav);
+            }
+
+            return el('ul', 'nav nav-pills flex-column').appendTo($nav);
+        };
+
+        addItem(addGroup(''), 'overview', t('overview.title'));
+
+        Object.entries(SECTIONS).forEach(([section, views]) => {
+            if (section === 'changes' && !data.base) {
+                return;
+            }
+
+            const $list = addGroup(t('section.' + section));
+
+            views.forEach((view) => addItem($list, view, t(view + '.title'), (data.lists[view] || []).length));
+        });
+
+        const $manage = addGroup(t('section.manage'));
+        addItem($manage, 'markers', t('markers.title'), App.markers.active(state.account).length);
+        addItem($manage, 'renames', t('renames.title'), data.renames.length);
+        addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
+    }
+
+    /**
+     * A given language, or the one preferred in the browser.
+     *
+     * @type {LayoutModule['useLanguage']}
+     */
+    function useLanguage(choice) {
+        const isKnown = App.i18n.available().some((item) => item.code === choice);
+
+        state.language = isKnown ? choice : AUTO;
+        App.i18n.use(isKnown ? choice : App.i18n.detect(navigator.languages), navigator.languages);
+    }
+
+    /**
+     * The button shows the theme it switches to.
+     *
+     * @type {LayoutModule['renderTheme']}
+     */
+    function renderTheme() {
+        const isDark = App.theme.current() === 'dark';
+        const label = t(isDark ? 'header.lightTheme' : 'header.darkTheme');
+
+        $('#theme').attr({ 'aria-label': label, title: label }).empty().append(icon(isDark ? 'sun' : 'moon-stars'));
+    }
+
+    /**
+     * Translates the static part of the page.
+     *
+     * @type {LayoutModule['renderLanguage']}
+     */
+    function renderLanguage() {
+        document.documentElement.lang = App.i18n.language();
+        $('#language').val(state.language).find('[value="' + AUTO + '"]').text(t('language.auto'));
+        $('#home').attr('title', t('overview.title'));
+        renderTheme();
+        $('[data-i18n]').each((/** @type {number} */ index, /** @type {HTMLElement} */ element) => {
+            element.textContent = t(element.dataset.i18n || '');
+        });
+        $('[data-i18n-label]').each((/** @type {number} */ index, /** @type {HTMLElement} */ element) => {
+            element.setAttribute('aria-label', t(element.dataset.i18nLabel || ''));
+        });
+    }
+
+    /** @type {LayoutModule['render']} */
+    function render() {
+        const $main = $('#main').empty();
+
+        renderLanguage();
+        renderSelectors();
+
+        /** @type {Partial<Record<View, Row[]>>} */
+        const lists = state.data ? state.data.lists : {};
+
+        if (!state.data || (LIST_VIEWS.includes(state.view) && !lists[state.view])) {
+            state.view = 'overview';
+        }
+
+        // Corrects an address that names something else, without a new history entry.
+        if (window.location.hash && window.location.hash !== '#' + state.view) {
+            window.location.replace('#' + state.view);
+        }
+
+        renderNav();
+
+        if (!state.persistent) {
+            $main.append(el('p', 'alert alert-warning', t('notice.notPersistent')));
+        }
+
+        if (!state.data) {
+            renderWelcome($main);
+        } else if (state.view === 'overview') {
+            renderOverview($main);
+        } else if (state.view === 'markers') {
+            renderMarkers($main);
+        } else if (state.view === 'renames') {
+            renderRenames($main);
+        } else if (state.view === 'snapshots') {
+            renderSnapshots($main);
+        } else {
+            renderList($main, lists[state.view] || []);
+        }
+    }
+
+    App.layout = {
+        useLanguage: useLanguage,
+        renderTheme: renderTheme,
+        renderLanguage: renderLanguage,
+        render: render
+    };
+}(globalThis.App, jQuery));
