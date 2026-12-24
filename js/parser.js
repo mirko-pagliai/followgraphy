@@ -39,14 +39,14 @@
 
     /** Instagram writes UTF-8 bytes as if they were Latin-1 characters. */
     function fixEncoding(text) {
-        if (!/[\u0080-\u00ff]/.test(text) || /[^\u0000-\u00ff]/.test(text)) {
+        if (!/[\u0080-\u00ff]/.test(text) || /[\u0100-\uffff]/.test(text)) {
             return text;
         }
 
         try {
             return new TextDecoder('utf-8', { fatal: true })
                 .decode(Uint8Array.from(text, (char) => char.charCodeAt(0)));
-        } catch (error) {
+        } catch {
             return text;
         }
     }
@@ -118,7 +118,7 @@
 
         try {
             zip = await JSZip.loadAsync(await file.arrayBuffer());
-        } catch (error) {
+        } catch {
             throw new ImportError('error.badZip');
         }
 
@@ -133,7 +133,7 @@
 
                 try {
                     json = JSON.parse(await entry.async('string'));
-                } catch (error) {
+                } catch {
                     throw new ImportError('error.badJson', { entry: entry.name.split('/').pop() });
                 }
 

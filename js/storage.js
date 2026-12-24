@@ -44,7 +44,7 @@
         async init() {
             try {
                 database = await open();
-            } catch (error) {
+            } catch {
                 database = null;
             }
 

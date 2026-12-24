@@ -147,7 +147,7 @@
 
         try {
             json = JSON.parse(text);
-        } catch (error) {
+        } catch {
             return null;
         }
 

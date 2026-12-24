@@ -24,7 +24,7 @@
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
         chosen = ['light', 'dark'].includes(saved) ? saved : null;
-    } catch (error) {
+    } catch {
         // Storage is not available: the choice lasts until the page is closed.
     }
 
@@ -36,7 +36,7 @@
 
             try {
                 localStorage.setItem(STORAGE_KEY, chosen);
-            } catch (error) {
+            } catch {
                 // See above.
             }
 

@@ -5,3 +5,4 @@ instagram-*.zip
 *-markers-*.json
 *-marcatori-*.json
 /.idea/
+/node_modules/
