@@ -73,6 +73,36 @@
             return new Intl.DateTimeFormat(tag || locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
         },
 
+        /** Two days as one text, from the first to the last included. */
+        dateRange(from, to) {
+            return new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).formatRange(from, to);
+        },
+
+        shortDate(date) {
+            return new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit' }).format(date);
+        },
+
+        month(date) {
+            return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date);
+        },
+
+        shortMonth(date) {
+            return new Intl.DateTimeFormat(locale, { month: '2-digit', year: 'numeric' }).format(date);
+        },
+
+        percent(value) {
+            return new Intl.NumberFormat(locale, { style: 'percent' }).format(value);
+        },
+
+        /** As in `Date.getDay`: 0 is Sunday. Monday when the browser cannot tell. */
+        firstWeekday() {
+            /** @type {Intl.Locale & { getWeekInfo?: () => { firstDay: number }, weekInfo?: { firstDay: number } }} */
+            const region = new Intl.Locale(locale);
+            const week = region.getWeekInfo ? region.getWeekInfo() : region.weekInfo;
+
+            return (week ? week.firstDay : 1) % 7;
+        },
+
         t(key, params) {
             const values = params || {};
             const text = lookup(current, key, values.count) ?? lookup(FALLBACK, key, values.count);

@@ -71,6 +71,7 @@ test.describe('on a small screen', () => {
 
         const headings = {
             overview: '@demo.account',
+            trends: 'Trends',
             notFollowingBack: 'Not following back',
             markers: 'Markers',
             renames: 'Username changes',

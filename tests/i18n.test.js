@@ -92,3 +92,21 @@ test('writes dates in the format of the language, or of the region set in the br
     App.i18n.use('it');
     assert.equal(App.i18n.date(new Date(2026, 0, 5)), '05/01/2026');
 });
+
+test('writes periods and percentages in the format of the region', () => {
+    const plain = (text) => text.replace(/\s/g, ' ');
+
+    App.i18n.use('it', ['it-IT']);
+    assert.equal(App.i18n.dateRange(new Date(2026, 9, 5), new Date(2026, 9, 11)).replace(/\s/g, ''), '05/10/2026–11/10/2026');
+    assert.equal(App.i18n.month(new Date(2026, 9, 1)), 'ottobre 2026');
+    assert.equal(App.i18n.shortMonth(new Date(2026, 9, 1)), '10/2026');
+    assert.equal(App.i18n.shortDate(new Date(2026, 9, 5)), '05/10');
+    assert.equal(plain(App.i18n.percent(0.5)), '50%');
+    assert.equal(App.i18n.firstWeekday(), 1);
+
+    App.i18n.use('en', ['en-US']);
+    assert.equal(App.i18n.shortDate(new Date(2026, 9, 5)), '10/05');
+    assert.equal(App.i18n.firstWeekday(), 0);
+    App.i18n.use('en', ['en-GB']);
+    assert.equal(App.i18n.firstWeekday(), 1);
+});
