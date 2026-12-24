@@ -5,7 +5,7 @@
 First beta.
 
 - App icon.
-- Zip import, lists and comparison between two snapshots.
+- Zip import, lists and comparison between two snapshots. Reloading the page keeps the open section, and Back and Forward move between sections.
 - Markers, with export to a file, and username changes. All the markers of an account can be removed at once.
 - Interface in English and Italian: follows the browser, or the language you force from the menu.
 - Bootstrap theme and icons. Light or dark theme: follows the system until you pick one with the button.

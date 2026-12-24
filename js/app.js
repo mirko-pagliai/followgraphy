@@ -65,6 +65,7 @@
         deactivated: 'slash-circle'
     };
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
+    const VIEWS = ['overview', ...LIST_VIEWS, 'markers', 'renames', 'snapshots'];
 
     const state = {
         snapshots: [],
@@ -114,9 +115,9 @@
         return $button.append(document.createTextNode(text));
     }
 
-    /** Outlined in its color when active, otherwise only text and icon. */
+    /** Outlined in its color when active, otherwise only text and icon until hovered. */
     function toggleClass(name, active) {
-        return 'btn marker ' + (active ? 'btn-outline-' + (COLORS[name] || 'secondary') : 'btn-plain');
+        return 'btn marker btn-outline-' + (COLORS[name] || 'secondary') + (active ? '' : ' btn-plain');
     }
 
     function badge(text, tone) {
@@ -253,12 +254,28 @@
 
     // --- Actions ----------------------------------------------------------
 
-    function go(view) {
+    /** The view named in the address (`index.html#markers`), or the overview. */
+    function viewInAddress() {
+        const name = window.location.hash.slice(1);
+
+        return VIEWS.includes(name) ? name : 'overview';
+    }
+
+    function setView(view) {
         state.view = view;
         state.filter = view === 'notFollowingBack' ? 'todo' : 'all';
         state.search = '';
         state.limit = PAGE_SIZE;
         state.openNote = null;
+    }
+
+    /** Opens a view and adds it to the browser history. */
+    function go(view) {
+        if (viewInAddress() !== view) {
+            window.location.hash = view;
+        }
+
+        setView(view);
         render();
         window.scrollTo(0, 0);
         document.getElementById('main').focus({ preventScroll: true });
@@ -942,8 +959,13 @@
         renderLanguage();
         renderHeader();
 
-        if (state.data && LIST_VIEWS.includes(state.view) && !state.data.lists[state.view]) {
+        if (!state.data || (LIST_VIEWS.includes(state.view) && !state.data.lists[state.view])) {
             state.view = 'overview';
+        }
+
+        // Corrects an address that names something else, without a new history entry.
+        if (window.location.hash && window.location.hash !== '#' + state.view) {
+            window.location.replace('#' + state.view);
         }
 
         renderNav();
@@ -1055,7 +1077,16 @@
         useLanguage(setting('language'));
         App.markers.load(saved);
         compute();
+        setView(viewInAddress());
         render();
+
+        // Back, Forward, or an address changed by hand. After `go` there is nothing to do.
+        window.addEventListener('hashchange', () => {
+            if (viewInAddress() !== state.view) {
+                $('dialog').remove();
+                go(viewInAddress());
+            }
+        });
     }
 
     $(() => start().catch(reportFailure));
