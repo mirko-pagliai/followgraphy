@@ -6,3 +6,6 @@ instagram-*.zip
 *-marcatori-*.json
 /.idea/
 /node_modules/
+
+# Patches to apply: never commit them
+*.patch

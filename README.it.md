@@ -1,4 +1,4 @@
-# <img src="img/icon.svg" width="40" height="40" alt=""> FollowGraphy
+# <img src="img/icon.svg" width="40" height="40" alt="" align="absmiddle"> FollowGraphy
 
 *[Read in English](README.md)*
 
