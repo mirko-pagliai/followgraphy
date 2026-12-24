@@ -180,6 +180,39 @@
         "noMatch": "No accounts match these filters.",
         "empty": "No accounts in this list."
     },
+    "history": {
+        "open": "Show the history of this account",
+        "profile": "Open @{{username}} on Instagram",
+        "instagram": "Open on Instagram",
+        "title": "History",
+        "empty": "This account is not in any of the loaded snapshots.",
+        "basis_one": "Based on {{count}} loaded snapshot.",
+        "basis_other": "Based on {{count}} loaded snapshots.",
+        "help": "When the exact day is not known, you see the two snapshots it happened between. Anything that started and ended between two snapshots cannot be seen.",
+        "between": "Between {{from}} and {{to}}",
+        "by": "By {{date}}",
+        "toConfirm": "to confirm",
+        "requested": "You sent a follow request",
+        "renamed": "Changed username from @{{from}} to @{{to}}",
+        "followers": {
+            "yes": "Follows you",
+            "no": "Does not follow you",
+            "started": "Started following you",
+            "restarted": "Followed you again",
+            "stopped": "Stopped following you",
+            "missing": "Disappeared from your followers",
+            "reappeared": "Reappeared among your followers with the same follow date: the account was probably deactivated"
+        },
+        "following": {
+            "yes": "You follow it",
+            "no": "You do not follow it",
+            "started": "You started following it",
+            "restarted": "You followed it again",
+            "stopped": "You stopped following it",
+            "missing": "Disappeared from the accounts you follow",
+            "reappeared": "Reappeared among the accounts you follow with the same follow date: the account was probably deactivated"
+        }
+    },
     "sort": {
         "newest": "Newest first",
         "oldest": "Oldest first",

@@ -57,3 +57,83 @@ test('checks "to unfollow" markers', () => {
     assert.equal(check('gone'), 'vanished');
     assert.equal(check('old_name', ['old_name']), 'renamed');
 });
+
+/** Events as short text: list, type and either the exact time or the two limits. */
+const story = (snapshots, username, rejected) => App.analysis.accountHistory(snapshots, username, new Set(rejected)).events
+    .map((item) => [item.list, item.type, item.time ? item.time / DAY : [item.from && item.from.time / DAY, item.to.time / DAY].join('-')]
+        .filter(Boolean).join(' '));
+const day = (value) => value * DAY / 1000;
+
+test('tells when an account followed, stopped and came back', () => {
+    const snapshots = [
+        snapshot(10 * DAY, [['ann', day(5)]], []),
+        snapshot(20 * DAY, [], []),
+        snapshot(30 * DAY, [], []),
+        snapshot(40 * DAY, [['ann', day(33)]], []),
+        snapshot(50 * DAY, [['ann', day(44)]], [])
+    ];
+
+    assert.deepEqual(story(snapshots, 'ann'), [
+        'followers started 5',
+        'followers stopped 10-20',
+        'followers restarted 33',
+        'followers stopped 40-44',
+        'followers restarted 44'
+    ]);
+    assert.deepEqual(story(snapshots, 'nobody'), []);
+});
+
+test('uses the exact day you stopped following only when it fits the snapshots', () => {
+    const before = snapshot(10 * DAY, [], [['ann', day(5)], ['bob', day(5)]]);
+    const after = snapshot(20 * DAY, [], [], [['ann', day(12)], ['bob', day(3)]]);
+
+    assert.deepEqual(story([before, after], 'ann'), ['following started 5', 'following stopped 12']);
+    assert.deepEqual(story([before, after], 'bob'), ['following started 5', 'following stopped 10-20']);
+    assert.deepEqual(story([before, snapshot(20 * DAY, [], [])], 'ann'), ['following started 5', 'following missing 10-20']);
+});
+
+test('recognizes an account that was only missing for a while', () => {
+    const present = (time) => snapshot(time * DAY, [['ann', day(5)]], [], []);
+    const snapshots = [present(10), snapshot(20 * DAY, [], [], []), present(30)];
+
+    assert.deepEqual(story(snapshots, 'ann'),
+        ['followers started 5', 'followers missing 10-20', 'followers reappeared 20-30']);
+});
+
+test('follows an account through its username changes, from any of its names', () => {
+    const snapshots = [
+        snapshot(10 * DAY, [['ann', day(5)]], []),
+        snapshot(20 * DAY, [['anna', day(5)]], []),
+        snapshot(30 * DAY, [['annie', day(5)]], []),
+        snapshot(40 * DAY, [], [])
+    ];
+    const expected = ['followers started 5', 'renamed 10-20', 'renamed 20-30', 'followers stopped 30-40'];
+
+    ['ann', 'anna', 'annie'].forEach((name) => {
+        assert.deepEqual(story(snapshots, name), expected);
+        assert.equal(App.analysis.accountHistory(snapshots, name, new Set()).username, 'annie');
+    });
+
+    const rejected = [App.analysis.renameKey('ann', 'anna')];
+
+    assert.deepEqual(story(snapshots, 'ann', rejected), ['followers started 5', 'followers stopped 10-20']);
+    assert.deepEqual(story(snapshots, 'anna', rejected),
+        ['followers started 5', 'renamed 20-30', 'followers stopped 30-40']);
+});
+
+test('does not invent the date of a follow that has none', () => {
+    const snapshots = [snapshot(10 * DAY, [['ann', 0]], []), snapshot(20 * DAY, [['ann', 0], ['bob', 0]], [])];
+
+    assert.deepEqual(story(snapshots, 'ann'), ['followers started -10']);
+    assert.deepEqual(story(snapshots, 'bob'), ['followers started 10-20']);
+});
+
+test('includes the follow requests, once each', () => {
+    const waiting = snapshot(10 * DAY, [], []);
+    const accepted = snapshot(30 * DAY, [], [['ann', day(25)]]);
+
+    waiting.lists.pendingRequests = new Map([['ann', day(5)]]);
+
+    assert.deepEqual(story([waiting, Object.assign({}, waiting, { time: 20 * DAY }), accepted], 'ann'),
+        ['requested 5', 'following started 25']);
+});

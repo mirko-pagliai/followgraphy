@@ -16,6 +16,7 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 
 - **Elenchi:** chi non ricambia, chi ti segue e tu no, reciproci, richieste in attesa.
 - **Confronto tra due snapshot:** chi ti ha defollowato, nuovi follower, chi ti ha riseguito, chi non segui più.
+- **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti gli snapshot caricati. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
 - **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti.
 - **Cambi di nome:** l'app li propone; se confermi, il marcatore passa al nuovo nome.
 - **Lingue:** inglese e italiano. Di norma l'app segue il browser, oppure puoi forzarne una dal menu.
@@ -39,7 +40,7 @@ FollowGraphy lavora solo sul dispositivo su cui la usi.
 - **Non invia nulla.** Non ha un server, non richiede un account e non raccoglie statistiche né ti traccia. "Caricare" uno zip significa solo che il browser lo legge dal tuo disco.
 - **È il browser a impedirlo.** La [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` blocca le connessioni a qualsiasi server e permette alla pagina di caricare solo file locali. Tutto ciò che le serve, librerie comprese, è in questo repository.
 - **Non accede a Instagram** e non chiede mai la password: dallo zip legge solo gli elenchi dei follower, dei seguiti, degli account che hai smesso di seguire di recente e delle richieste in attesa.
-- **I link si aprono solo se li clicchi.** Uno username apre quel profilo su Instagram e i link in fondo alla pagina aprono GitHub e il profilo Instagram dell'autore: da lì in poi sei sul loro sito.
+- **I link si aprono solo se li clicchi.** L'icona accanto a uno username apre quel profilo su Instagram e i link in fondo alla pagina aprono GitHub e il profilo Instagram dell'autore: da lì in poi sei sul loro sito.
 - **Puoi verificarlo.** Il codice è pubblico e non è minificato, tranne le librerie di terze parti.
 
 Da cosa non può proteggerti:

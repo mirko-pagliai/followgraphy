@@ -64,6 +64,25 @@
         later: 'clock',
         deactivated: 'slash-circle'
     };
+    // Icons of the history of an account, by event.
+    const EVENT_ICONS = {
+        requested: ICONS.pendingRequests,
+        renamed: ICONS.renames,
+        followers: {
+            started: ICONS.newFollowers,
+            restarted: ICONS.returnedFollowers,
+            stopped: ICONS.lostFollowers,
+            missing: ICONS.deactivated,
+            reappeared: ICONS.returnedFollowers
+        },
+        following: {
+            started: ICONS.newFollowing,
+            restarted: ICONS.newFollowing,
+            stopped: ICONS.stoppedFollowing,
+            missing: ICONS.deactivated,
+            reappeared: ICONS.returnedFollowers
+        }
+    };
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
     const VIEWS = ['overview', ...LIST_VIEWS, 'markers', 'renames', 'snapshots'];
 
@@ -288,6 +307,7 @@
         await App.markers.update(account, username, changes, latest().time);
         compute();
         render();
+        $('dialog').trigger('markers', [message]);
         notify(message, () => {
             App.markers.restore(account, username, known).then(() => {
                 compute();
@@ -679,6 +699,44 @@
         }
     }
 
+    const isDeleted = (username) => username.startsWith(App.analysis.DELETED_PREFIX);
+
+    /** `content` is what is shown: an icon, a text or both. */
+    function profileLink(username, className, content) {
+        return el('a', className).attr({
+            href: 'https://www.instagram.com/' + encodeURIComponent(username) + '/',
+            target: '_blank',
+            rel: 'noopener noreferrer'
+        }).append(content);
+    }
+
+    /** One button for each marker: the active one, pressed again, is removed. */
+    function markerButtons(username) {
+        const marker = App.markers.get(state.account, username) || { status: '' };
+
+        return STATUSES.map((status) => {
+            const active = marker.status === status;
+            const params = { username: username, marker: t('status.' + status) };
+
+            return button(params.marker, toggleClass(status, active), ICONS[status]).attr('aria-pressed', String(active)).on('click', () => {
+                setMarker(username, { status: active ? '' : status },
+                    t(active ? 'notice.unmarked' : 'notice.marked', params)).catch(reportFailure);
+            });
+        });
+    }
+
+    function checkBadge(username) {
+        const marker = App.markers.get(state.account, username);
+
+        if (!marker || marker.status !== 'unfollow') {
+            return null;
+        }
+
+        const check = checkOf(username, marker);
+
+        return badge(t('check.' + check), CHECK_TONES[check]);
+    }
+
     function noteEditor(username, note) {
         const $input = el('input', 'form-control').attr({
             type: 'text',
@@ -700,15 +758,18 @@
         const $meta = el('p', 'd-flex flex-wrap align-items-center gap-2 text-body-secondary mb-0');
         const $actions = el('div', 'marks d-flex flex-wrap gap-1').attr({ role: 'group', 'aria-label': t('markers.of', { username: row.username }) });
 
-        if (row.username.startsWith(App.analysis.DELETED_PREFIX)) {
-            $info.append(el('span', 'username fw-semibold text-break', '@' + row.username));
+        const $name = el('p', 'd-flex align-items-center gap-2 mb-0').append(
+            el('button', 'username btn btn-link border-0 p-0 fw-semibold text-start text-break link-body-emphasis link-underline-opacity-0 link-underline-opacity-100-hover', '@' + row.username)
+                .attr({ type: 'button', title: t('history.open'), 'aria-haspopup': 'dialog' })
+                .on('click', () => showHistory(row.username))
+        ).appendTo($info);
+
+        if (isDeleted(row.username)) {
             $meta.append(badge(t('badge.deleted'), 'muted'));
         } else {
-            $info.append(el('a', 'username fw-semibold text-break link-body-emphasis link-underline-opacity-0 link-underline-opacity-100-hover', '@' + row.username).attr({
-                href: 'https://www.instagram.com/' + encodeURIComponent(row.username) + '/',
-                target: '_blank',
-                rel: 'noopener noreferrer'
-            }));
+            const label = t('history.profile', { username: row.username });
+
+            $name.append(profileLink(row.username, 'link-secondary', icon('box-arrow-up-right')).attr({ 'aria-label': label, title: label }));
         }
 
         if (row.timestamp) {
@@ -723,26 +784,14 @@
             $meta.append(badge(t('badge.maybeVanished'), 'warn'));
         }
 
-        if (marker.status === 'unfollow') {
-            const check = checkOf(row.username, marker);
-            $meta.append(badge(t('check.' + check), CHECK_TONES[check]));
-        }
-
+        $meta.append(checkBadge(row.username));
         $info.append($meta);
 
         if (marker.note && state.openNote !== row.username) {
             $info.append(el('p', 'note text-break mb-0', marker.note));
         }
 
-        STATUSES.forEach((status) => {
-            const active = marker.status === status;
-            const params = { username: row.username, marker: t('status.' + status) };
-
-            button(params.marker, toggleClass(status, active), ICONS[status]).attr('aria-pressed', String(active)).on('click', () => {
-                setMarker(row.username, { status: active ? '' : status },
-                    t(active ? 'notice.unmarked' : 'notice.marked', params)).catch(reportFailure);
-            }).appendTo($actions);
-        });
+        $actions.append(markerButtons(row.username));
 
         const hasNote = Boolean(marker.note);
         const $note = button(t('action.note'), toggleClass('note', hasNote), hasNote ? 'chat-left-text-fill' : 'chat-left-text');
@@ -761,6 +810,110 @@
         const $row = el('li', ROW_CLASS).append($info, $actions);
 
         return state.openNote === row.username ? $row.append(noteEditor(row.username, marker.note)) : $row;
+    }
+
+    /** When an event happened: the day, or the two snapshots it happened between. */
+    function eventDate(event) {
+        const label = (item) => (item.date ? dayLabel(item) : App.i18n.date(new Date(item.time)));
+
+        if (event.time) {
+            return label({ time: event.time });
+        }
+
+        const to = label(event.to);
+
+        if (!event.from) {
+            return t('history.by', { date: to });
+        }
+
+        const from = label(event.from);
+
+        return from === to ? to : t('history.between', { from: from, to: to });
+    }
+
+    function historyEvent(event) {
+        const name = event.list ? event.list + '.' + event.type : event.type;
+        const iconName = (event.list ? EVENT_ICONS[event.list] : EVENT_ICONS)[event.type];
+        const $what = el('p', 'text-break mb-0', t('history.' + name, event.rename));
+        const $when = el('p', 'd-flex flex-wrap align-items-center gap-2 text-body-secondary mb-0').append(el('span', '', eventDate(event)));
+
+        if (event.rename && App.markers.decision(state.account, event.rename) !== 'confirmed') {
+            $when.append(badge(t('history.toConfirm'), 'warn'));
+        }
+
+        if (event.reason === 'vanished') {
+            $when.append(badge(t('badge.maybeVanished'), 'warn'));
+        }
+
+        return el('li', 'd-flex gap-3 mb-3').append(icon(iconName), el('div').append($what, $when));
+    }
+
+    /**
+     * Everything the snapshots tell about an account, in a dialog: the list
+     * below stays where it was. All the snapshots count, not only the compared ones.
+     */
+    function showHistory(clicked) {
+        const snapshots = accountSnapshots();
+        const last = latest();
+        const history = App.analysis.accountHistory(snapshots, clicked, App.markers.rejectedKeys(state.account));
+        // Markers are tied to the name in the row: after a rename to be confirmed they are still there.
+        const hasMarker = App.markers.isActive(App.markers.get(state.account, clicked));
+        const marked = hasMarker ? clicked : history.username;
+        const marker = App.markers.get(state.account, marked) || { note: '' };
+        const $dialog = el('dialog', 'history bg-body text-body border rounded-3 shadow p-0').attr('aria-labelledby', 'history-title');
+        const $marks = el('div', 'd-flex flex-wrap align-items-center gap-1 mb-3').attr({ role: 'group', 'aria-label': t('markers.of', { username: marked }) });
+        const fillMarks = () => $marks.empty().append(markerButtons(marked), checkBadge(marked));
+        const status = (list) => badge(t('history.' + list + (last.lists[list].has(history.username) ? '.yes' : '.no')),
+            last.lists[list].has(history.username) ? 'ok' : 'muted');
+
+        const $saved = el('p', 'text-success-emphasis mt-2 mb-0').attr('role', 'status');
+        const $note = noteEditor(marked, marker.note).on('submit', () => {
+            // The notice is behind the dialog: it is repeated here.
+            $dialog.one('markers', (event, message) => $saved.text(message));
+        });
+
+        fillMarks();
+        // The buttons are drawn again after each change: the focus goes back to the same one.
+        $marks.on('click', 'button', function () {
+            const index = $(this).index();
+
+            $saved.text('');
+            $dialog.one('markers', () => {
+                fillMarks();
+                $marks.children().eq(index).trigger('focus');
+            });
+        });
+
+        $dialog.append(
+            el('div', 'd-flex align-items-start gap-2 border-bottom p-3').append(
+                el('h2', 'h5 text-break flex-grow-1 my-1', '@' + history.username).attr('id', 'history-title'),
+                button(t('action.close'), '', 'x-lg').on('click', () => $dialog[0].close())
+            ),
+            el('div', 'p-3').append(
+                el('p', 'd-flex flex-wrap align-items-center gap-2 mb-3').append(
+                    status('followers'),
+                    status('following'),
+                    isDeleted(history.username)
+                        ? badge(t('badge.deleted'), 'muted')
+                        : profileLink(history.username, 'ms-sm-auto', [icon('box-arrow-up-right'), ' ', document.createTextNode(t('history.instagram'))])
+                ),
+                el('h3', 'h6', t('history.title')),
+                history.events.length
+                    ? el('ol', 'list-unstyled mb-0').append(history.events.map(historyEvent))
+                    : el('p', '', t('history.empty')),
+                el('p', 'text-body-secondary', t('history.basis', { count: snapshots.length }) + ' ' + t('history.help')),
+                el('h3', 'h6', t('markers.title')),
+                $marks,
+                el('h3', 'h6', t('action.note')),
+                $note,
+                $saved
+            )
+        ).on('close', () => {
+            $dialog.remove();
+            // The row may have been drawn again, so the browser cannot give the focus back by itself.
+            $('.username').filter((index, element) => element.textContent === '@' + clicked).trigger('focus');
+        }).appendTo(document.body);
+        $dialog[0].showModal();
     }
 
     /** Fills only the rows, so that typing in the search box keeps the focus. */
@@ -878,7 +1031,6 @@
 
         state.data.renames.forEach((item) => {
             const decision = App.markers.decision(state.account, item);
-            const isDeleted = item.to.startsWith(App.analysis.DELETED_PREFIX);
             const $actions = el('div', 'd-flex flex-wrap align-items-center gap-2');
 
             if (decision) {
@@ -898,7 +1050,7 @@
                     el('p', 'fw-semibold text-break mb-0', '@' + item.from + ' → @' + item.to),
                     el('p', 'd-flex flex-wrap align-items-center gap-2 text-body-secondary mb-0').append(
                         el('span', '', t('renames.seen', { date: dayLabel(item.snapshot) })),
-                        isDeleted ? badge(t('badge.deleted'), 'muted') : null
+                        isDeleted(item.to) ? badge(t('badge.deleted'), 'muted') : null
                     )
                 ),
                 $actions

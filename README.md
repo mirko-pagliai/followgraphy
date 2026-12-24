@@ -16,6 +16,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 - **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests.
 - **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
+- **Account history:** click a username to see when that account followed you, stopped and came back, using all the snapshots you loaded. When the exact day is not known, you see the two snapshots it happened between.
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you.
 - **Username changes:** suggested by the app; once confirmed, the marker moves to the new username.
 - **Languages:** English and Italian. By default the app follows the browser, or you can force one from the menu.
@@ -39,7 +40,7 @@ FollowGraphy works only on the device you use it on.
 - **Nothing is sent.** There is no server behind it, no account to create, no statistics or tracking. "Loading" a zip only means that the browser reads it from your disk.
 - **The browser enforces it.** The [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` blocks connections to any server and lets the page load only local files. Everything it needs, libraries included, is in this repository.
 - **It never signs in to Instagram** and never asks for your password: it reads only the followers, following, recently unfollowed and pending requests lists in the zip.
-- **Links open only when you click them.** A username opens that profile on Instagram, and the footer links open GitHub and the author's Instagram profile: from then on you are on their website.
+- **Links open only when you click them.** The icon next to a username opens that profile on Instagram, and the footer links open GitHub and the author's Instagram profile: from then on you are on their website.
 - **You can check.** The code is public and is not minified, except for the third-party libraries.
 
 What it cannot protect you from:

@@ -180,6 +180,39 @@
         "noMatch": "Nessun account con questi filtri.",
         "empty": "Nessun account in questo elenco."
     },
+    "history": {
+        "open": "Mostra la storia di questo account",
+        "profile": "Apri @{{username}} su Instagram",
+        "instagram": "Apri su Instagram",
+        "title": "Storia",
+        "empty": "Questo account non è in nessuno degli snapshot caricati.",
+        "basis_one": "Ricostruita da {{count}} snapshot caricato.",
+        "basis_other": "Ricostruita da {{count}} snapshot caricati.",
+        "help": "Quando il giorno esatto non si conosce, vedi i due snapshot tra cui è successo. Ciò che è iniziato e finito tra due snapshot non si può vedere.",
+        "between": "Tra il {{from}} e il {{to}}",
+        "by": "Entro il {{date}}",
+        "toConfirm": "da confermare",
+        "requested": "Gli hai inviato una richiesta di follow",
+        "renamed": "Ha cambiato nome da @{{from}} a @{{to}}",
+        "followers": {
+            "yes": "Ti segue",
+            "no": "Non ti segue",
+            "started": "Ha iniziato a seguirti",
+            "restarted": "Ti ha riseguito",
+            "stopped": "Ha smesso di seguirti",
+            "missing": "È sparito dai tuoi follower",
+            "reappeared": "È ricomparso tra i tuoi follower con la stessa data di follow: probabilmente l'account era disattivato"
+        },
+        "following": {
+            "yes": "Lo segui",
+            "no": "Non lo segui",
+            "started": "Hai iniziato a seguirlo",
+            "restarted": "Lo hai riseguito",
+            "stopped": "Hai smesso di seguirlo",
+            "missing": "È sparito dagli account che segui",
+            "reappeared": "È ricomparso tra gli account che segui con la stessa data di follow: probabilmente l'account era disattivato"
+        }
+    },
     "sort": {
         "newest": "Più recenti",
         "oldest": "Meno recenti",

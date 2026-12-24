@@ -104,11 +104,13 @@ main:focus {
     width: auto;
 }
 
-.confirm {
+.confirm,
+.history {
     width: min(36rem, calc(100% - 2rem));
 }
 
-.confirm::backdrop {
+.confirm::backdrop,
+.history::backdrop {
     background: rgb(0 0 0 / 50%);
 }
 

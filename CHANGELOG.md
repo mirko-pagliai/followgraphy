@@ -6,6 +6,7 @@ First beta.
 
 - App icon.
 - Zip import, lists and comparison between two snapshots. Reloading the page keeps the open section, and Back and Forward move between sections.
+- History of an account through all the snapshots, by clicking its username. The icon next to it opens the profile on Instagram.
 - Markers, with export to a file, and username changes. All the markers of an account can be removed at once.
 - Interface in English and Italian: follows the browser, or the language you force from the menu. Dates and numbers use the format of that language, and of your region when the browser tells it.
 - Bootstrap theme and icons. Light or dark theme: follows the system until you pick one with the button.
