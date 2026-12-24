@@ -22,16 +22,16 @@
                 <span id="app-name"></span>
             </h1>
             <div class="d-flex flex-wrap align-items-center gap-2" id="selectors" hidden>
-                <label class="d-flex align-items-center gap-1 small" id="account-field"><span data-i18n="header.account">Account</span> <select class="form-select form-select-sm select-auto" id="account"></select></label>
-                <label class="d-flex align-items-center gap-1 small"><span data-i18n="header.snapshot">Snapshot</span> <select class="form-select form-select-sm select-auto" id="current"></select></label>
-                <label class="d-flex align-items-center gap-1 small"><span data-i18n="header.base">Compare with</span> <select class="form-select form-select-sm select-auto" id="base"></select></label>
+                <label class="d-flex align-items-center gap-1" id="account-field"><span data-i18n="header.account">Account</span> <select class="form-select select-auto" id="account"></select></label>
+                <label class="d-flex align-items-center gap-1"><span data-i18n="header.snapshot">Snapshot</span> <select class="form-select select-auto" id="current"></select></label>
+                <label class="d-flex align-items-center gap-1"><span data-i18n="header.base">Compare with</span> <select class="form-select select-auto" id="base"></select></label>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-1 ms-lg-auto">
-                <button type="button" class="btn btn-sm btn-primary" id="load-folder"><i class="bi bi-folder2-open" aria-hidden="true"></i> <span data-i18n="action.loadFolder">Load folder</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="load-files"><i class="bi bi-file-earmark-plus" aria-hidden="true"></i> <span data-i18n="action.addFiles">Add files</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="export-markers" hidden><i class="bi bi-download" aria-hidden="true"></i> <span id="export-label">Export markers</span></button>
-                <select class="form-select form-select-sm select-auto" id="language" data-i18n-label="header.language" aria-label="Language"></select>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="theme" aria-label="Switch theme"></button>
+                <button type="button" class="btn btn-primary" id="load-folder"><i class="bi bi-folder2-open" aria-hidden="true"></i> <span data-i18n="action.loadFolder">Load folder</span></button>
+                <button type="button" class="btn btn-outline-secondary" id="load-files"><i class="bi bi-file-earmark-plus" aria-hidden="true"></i> <span data-i18n="action.addFiles">Add files</span></button>
+                <button type="button" class="btn btn-outline-secondary" id="export-markers" hidden><i class="bi bi-download" aria-hidden="true"></i> <span id="export-label">Export markers</span></button>
+                <select class="form-select select-auto" id="language" data-i18n-label="header.language" aria-label="Language"></select>
+                <button type="button" class="btn btn-outline-secondary" id="theme" aria-label="Switch theme"></button>
             </div>
         </div>
         <input type="file" id="folder-input" webkitdirectory hidden data-i18n-label="header.folderInput" aria-label="Snapshots folder">

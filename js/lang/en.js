@@ -94,6 +94,8 @@
         'badge.deleted': 'deleted account',
         'badge.maybeVanished': 'account may be gone',
         'note.label': 'Note for @{username}',
+        'note.edit': 'Edit the note',
+        'note.present': 'there is a note',
         'note.saved': 'Note saved for @{username}.',
         'list.count': { one: '{count} account', other: '{count} accounts' },
         'list.search': 'Search username',

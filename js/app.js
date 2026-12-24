@@ -12,6 +12,15 @@
 
     const STATUSES = ['whitelist', 'unfollow', 'later', 'deactivated'];
 
+    // Bootstrap color of the buttons of each marker, also used by the filters.
+    const COLORS = {
+        whitelist: 'success',
+        unfollow: 'danger',
+        later: 'warning',
+        deactivated: 'secondary',
+        note: 'info'
+    };
+
     // Tone of the automatic check on "to unfollow" markers, by outcome.
     const CHECK_TONES = {
         waiting: 'muted',
@@ -94,13 +103,18 @@
     }
 
     function button(text, className, iconName) {
-        const $button = el('button', className || 'btn btn-sm btn-outline-secondary').attr('type', 'button');
+        const $button = el('button', className || 'btn btn-outline-secondary').attr('type', 'button');
 
         if (iconName) {
             $button.append(icon(iconName), ' ');
         }
 
         return $button.append(document.createTextNode(text));
+    }
+
+    /** Outlined in its color when active, otherwise only text and icon. */
+    function toggleClass(name, active) {
+        return 'btn marker ' + (active ? 'btn-outline-' + (COLORS[name] || 'secondary') : 'btn-plain');
     }
 
     function badge(text, tone) {
@@ -224,10 +238,10 @@
         [].concat(lines).forEach((line) => el('p', 'mb-0', line).appendTo($text));
 
         if (undo) {
-            button(t('action.undo'), 'btn btn-sm btn-outline-secondary text-nowrap', 'arrow-counterclockwise').on('click', undo).appendTo($notice);
+            button(t('action.undo'), 'btn btn-outline-secondary text-nowrap', 'arrow-counterclockwise').on('click', undo).appendTo($notice);
         }
 
-        button(t('action.close'), 'btn btn-sm btn-outline-secondary text-nowrap', 'x-lg').on('click', () => $notice.prop('hidden', true)).appendTo($notice);
+        button(t('action.close'), 'btn btn-outline-secondary text-nowrap', 'x-lg').on('click', () => $notice.prop('hidden', true)).appendTo($notice);
     }
 
     function reportFailure(error) {
@@ -589,13 +603,13 @@
     }
 
     function noteEditor(username, note) {
-        const $input = el('input', 'form-control form-control-sm').attr({
+        const $input = el('input', 'form-control').attr({
             type: 'text',
             maxlength: App.markers.MAX_NOTE,
             'aria-label': t('note.label', { username: username })
         }).val(note);
 
-        return el('form', 'note-form d-flex gap-2 w-100').append($input, el('button', 'btn btn-sm btn-primary', t('action.save')).attr('type', 'submit'))
+        return el('form', 'note-form d-flex gap-2 w-100').append($input, el('button', 'btn btn-primary', t('action.save')).attr('type', 'submit'))
             .on('submit', (event) => {
                 event.preventDefault();
                 state.openNote = null;
@@ -605,8 +619,8 @@
 
     function renderRow(row) {
         const marker = App.markers.get(state.account, row.username) || { status: '', note: '' };
-        const $info = el('div', 'who flex-grow-1');
-        const $meta = el('p', 'd-flex flex-wrap align-items-center gap-2 small text-body-secondary mb-0');
+        const $info = el('div', 'who');
+        const $meta = el('p', 'd-flex flex-wrap align-items-center gap-2 text-body-secondary mb-0');
         const $actions = el('div', 'marks d-flex flex-wrap gap-1').attr({ role: 'group', 'aria-label': t('markers.of', { username: row.username }) });
 
         if (row.username.startsWith(App.analysis.DELETED_PREFIX)) {
@@ -640,20 +654,28 @@
         $info.append($meta);
 
         if (marker.note && state.openNote !== row.username) {
-            $info.append(el('p', 'note small text-break mb-0', marker.note));
+            $info.append(el('p', 'note text-break mb-0', marker.note));
         }
 
         STATUSES.forEach((status) => {
             const active = marker.status === status;
             const params = { username: row.username, marker: t('status.' + status) };
 
-            button(params.marker, 'btn btn-sm ' + (active ? 'btn-primary' : 'btn-outline-secondary'), ICONS[status]).attr('aria-pressed', String(active)).on('click', () => {
+            button(params.marker, toggleClass(status, active), ICONS[status]).attr('aria-pressed', String(active)).on('click', () => {
                 setMarker(row.username, { status: active ? '' : status },
                     t(active ? 'notice.unmarked' : 'notice.marked', params)).catch(reportFailure);
             }).appendTo($actions);
         });
 
-        button(t('action.note'), '', 'chat-left-text').attr('aria-expanded', String(state.openNote === row.username)).on('click', () => {
+        const hasNote = Boolean(marker.note);
+        const $note = button(t('action.note'), toggleClass('note', hasNote), hasNote ? 'chat-left-text-fill' : 'chat-left-text');
+
+        // It opens the editor, so it is not a pressed button: the state is told in words.
+        if (hasNote) {
+            $note.attr('title', t('note.edit')).append(el('span', 'visually-hidden', ' (' + t('note.present') + ')'));
+        }
+
+        $note.attr('aria-expanded', String(state.openNote === row.username)).on('click', () => {
             state.openNote = state.openNote === row.username ? null : row.username;
             render();
             $('.note-form input').trigger('focus');
@@ -670,7 +692,7 @@
         const rows = sortRows(allRows.filter((row) => isOldEnough(row) && matchesFilter(row.username, state.filter)
             && row.username.toLowerCase().includes(search)));
 
-        $container.empty().append(el('p', 'result-count small text-body-secondary mb-2', t('list.count', { count: rows.length })));
+        $container.empty().append(el('p', 'result-count text-body-secondary mb-2', t('list.count', { count: rows.length })));
 
         if (!rows.length) {
             $container.append(el('p', 'border rounded text-center text-body-secondary p-4', t(allRows.length ? 'list.noMatch' : 'list.empty')));
@@ -730,7 +752,7 @@
 
             button(
                 t('status.' + filter) + ' ' + number(count),
-                'btn btn-sm ' + (state.filter === filter ? 'btn-secondary' : 'btn-outline-secondary'),
+                toggleClass(filter, state.filter === filter),
                 ICONS[filter]
             ).attr('aria-pressed', String(state.filter === filter)).on('click', () => {
                 state.filter = filter;
@@ -774,7 +796,7 @@
                 );
             } else {
                 $actions.append(
-                    button(t('renames.confirm'), 'btn btn-sm btn-primary', 'check-lg').on('click', decide(item, 'confirmed', t('renames.confirmDone'))),
+                    button(t('renames.confirm'), 'btn btn-primary', 'check-lg').on('click', decide(item, 'confirmed', t('renames.confirmDone'))),
                     button(t('renames.reject'), '', 'x-lg').on('click', decide(item, 'rejected', t('renames.rejectDone')))
                 );
             }
@@ -782,7 +804,7 @@
             $list.append(el('li', ROW_CLASS).append(
                 el('div', 'flex-grow-1').append(
                     el('p', 'fw-semibold text-break mb-0', '@' + item.from + ' → @' + item.to),
-                    el('p', 'd-flex flex-wrap align-items-center gap-2 small text-body-secondary mb-0').append(
+                    el('p', 'd-flex flex-wrap align-items-center gap-2 text-body-secondary mb-0').append(
                         el('span', '', t('renames.seen', { date: dayLabel(item.snapshot) })),
                         isDeleted ? badge(t('badge.deleted'), 'muted') : null
                     )
@@ -809,8 +831,8 @@
                 el('td', '', number(item.lists.followers.size)),
                 el('td', '', number(item.lists.following.size)),
                 el('td').append(badge(formatOf(item).toUpperCase(), 'muted')),
-                el('td', 'small text-body-secondary text-break', item.fileName),
-                el('td').append(button(t('action.remove'), 'btn btn-sm btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
+                el('td', 'text-body-secondary text-break', item.fileName),
+                el('td').append(button(t('action.remove'), 'btn btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
                     .on('click', () => removeSnapshot(item).catch(reportFailure)))
             ).appendTo($body);
         });
