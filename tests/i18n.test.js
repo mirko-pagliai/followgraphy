@@ -47,3 +47,21 @@ test('picks plural forms and formats numbers', () => {
     assert.equal(App.i18n.t('list.count', { count: 1 }), '1 account');
     assert.equal(App.i18n.t('list.count', { count: 2 }), '2 accounts');
 });
+
+test('writes dates in the format of the language, or of the region set in the browser', () => {
+    const date = new Date(2026, 11, 31);
+    const format = (code, preferred) => {
+        App.i18n.use(code, preferred);
+
+        return App.i18n.date(date);
+    };
+
+    assert.equal(format('it'), '31/12/2026');
+    assert.equal(format('en'), '12/31/2026');
+    assert.equal(format('en', ['it-IT', 'it']), '12/31/2026');
+    assert.equal(format('en', ['it-IT', 'en-GB', 'en-US']), '31/12/2026');
+    assert.equal(format('it', ['en-US', 'it-CH']), '31.12.2026');
+
+    App.i18n.use('it');
+    assert.equal(App.i18n.date(new Date(2026, 0, 5)), '05/01/2026');
+});

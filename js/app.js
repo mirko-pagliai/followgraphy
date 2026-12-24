@@ -928,7 +928,7 @@
         const isKnown = App.i18n.available().some((item) => item.code === choice);
 
         state.language = isKnown ? choice : AUTO;
-        App.i18n.use(isKnown ? choice : App.i18n.detect(navigator.languages));
+        App.i18n.use(isKnown ? choice : App.i18n.detect(navigator.languages), navigator.languages);
     }
 
     /** The button shows the theme it switches to. */
@@ -1023,10 +1023,8 @@
             }
         });
         window.addEventListener('languagechange', () => {
-            if (state.language === AUTO) {
-                useLanguage(AUTO);
-                render();
-            }
+            useLanguage(state.language);
+            render();
         });
         $('#theme').on('click', () => App.theme.toggle());
         App.theme.onChange(renderTheme);

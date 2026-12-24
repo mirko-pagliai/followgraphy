@@ -10,9 +10,13 @@
     const FALLBACK = 'en';
     const languages = new Map();
     let current = FALLBACK;
+    // The current language, with a region when the browser has one (such as en-GB).
+    let locale = FALLBACK;
+
+    const baseOf = (tag) => String(tag).toLowerCase().split('-')[0];
 
     function number(value) {
-        return new Intl.NumberFormat(current).format(value);
+        return new Intl.NumberFormat(locale).format(value);
     }
 
     function lookup(key) {
@@ -39,20 +43,23 @@
         /** First available language among the ones preferred in the browser. */
         detect(preferred) {
             return (preferred || [])
-                .map((tag) => String(tag).toLowerCase().split('-')[0])
+                .map(baseOf)
                 .find((code) => languages.has(code)) || FALLBACK;
         },
 
-        use(code) {
+        /** `preferred` are the languages of the browser: they tell the regional format. */
+        use(code, preferred) {
             current = languages.has(code) ? code : FALLBACK;
+            locale = (preferred || []).find((tag) => baseOf(tag) === current) || current;
         },
 
         language() {
             return current;
         },
 
+        /** Only digits. Order and separators are the ones of the locale. */
         date(date) {
-            return new Intl.DateTimeFormat(current, { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+            return new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
         },
 
         t(key, params) {
