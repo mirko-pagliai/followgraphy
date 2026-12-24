@@ -14,7 +14,9 @@ on:
       - 'img/**'
       - 'js/**'
       - 'lib/**'
+      - 'locales/**'
       - 'tests/**'
+      - 'tools/**'
   push:
     branches: [main]
     paths: *tested

@@ -1,8 +1,9 @@
 /**
- * Translations. Each language is a file in js/lang that calls App.i18n.add().
+ * Translations. They come from the JSON files in locales/, through js/locales.js,
+ * and follow the i18next format.
  *
- * A message is a string, or an object with plural forms (see Intl.PluralRules)
- * selected by the `count` parameter. {name} is replaced by the given parameter.
+ * {{name}} is replaced by the given parameter. Plural messages have one key for each
+ * form, such as key_one and key_other (see Intl.PluralRules), selected by `count`.
  */
 (function (App) {
     'use strict';
@@ -19,25 +20,24 @@
         return new Intl.NumberFormat(locale).format(value);
     }
 
-    function lookup(key) {
-        const own = languages.get(current);
+    function lookup(code, key, count) {
+        const messages = languages.get(code);
+        const names = count === undefined
+            ? [key]
+            : [key + '_' + new Intl.PluralRules(code).select(count), key + '_other', key];
 
-        return own && key in own.messages ? own.messages[key] : languages.get(FALLBACK).messages[key];
+        return messages[names.find((name) => name in messages)];
     }
 
     App.i18n = {
         number: number,
 
-        add(code, name, messages) {
-            languages.set(code, { name: name, messages: messages });
+        add(code, messages) {
+            languages.set(code, messages);
         },
 
         available() {
-            return [...languages].map(([code, language]) => ({ code: code, name: language.name }));
-        },
-
-        messages(code) {
-            return languages.get(code).messages;
+            return [...languages].map(([code, messages]) => ({ code: code, name: messages['language.name'] }));
         },
 
         /** First available language among the ones preferred in the browser. */
@@ -64,17 +64,13 @@
 
         t(key, params) {
             const values = params || {};
-            const entry = lookup(key);
+            const text = lookup(current, key, values.count) ?? lookup(FALLBACK, key, values.count);
 
-            if (entry === undefined) {
+            if (text === undefined) {
                 return key;
             }
 
-            const text = typeof entry === 'string'
-                ? entry
-                : entry[new Intl.PluralRules(current).select(values.count)] || entry.other;
-
-            return text.replace(/\{(\w+)\}/g, (match, name) => {
+            return text.replace(/\{\{(\w+)\}\}/g, (match, name) => {
                 if (!(name in values)) {
                     return match;
                 }

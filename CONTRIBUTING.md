@@ -4,7 +4,7 @@ Issues, pull requests and comments must be in English.
 
 ## Bug reports
 
-[Open an issue](https://github.com/mirko-pagliai/followgraphy/issues/new) with:
+[Open an issue](https://github.com/mirko-pagliai/followgraphy/issues/new/choose) with:
 
 - the app version, shown at the bottom of the page, and your browser with its version;
 - the steps to reproduce the bug, with invented data if you can;
@@ -22,7 +22,7 @@ Issues, pull requests and comments must be in English.
 
 ## Development
 
-There is nothing to build: edit the files and reload `index.html`. Tests use invented data and need only Node.js 22 or later:
+Edit the files and reload `index.html`: there is nothing to build, except for the [translations](#translations). Tests use invented data and need only Node.js 22 or later:
 
 ```
 node --test
@@ -45,7 +45,10 @@ GitHub runs both the tests and ESLint on pull requests and on `main`, when the f
 | `CHANGELOG.md` | What changed in each version |
 | `package.json`, `eslint.config.mjs` | Development tools: the app does not use them |
 | `js/config.js` | App name and version |
-| `js/i18n.js`, `js/lang/` | Translations |
+| `locales/` | Translations, one JSON file per language |
+| `tools/build-locales.js` | Checks the translations and writes `js/locales.js` |
+| `js/locales.js` | Generated translations, the ones the app loads: do not edit |
+| `js/i18n.js` | Choice of the language, plurals, numbers and dates |
 | `js/parser.js` | Reading the zips |
 | `js/analysis.js` | Lists and comparisons |
 | `js/markers.js` | Markers and username changes |
@@ -55,10 +58,24 @@ GitHub runs both the tests and ESLint on pull requests and on `main`, when the f
 
 ## Translations
 
-- **To fix a language,** edit its file in `js/lang`.
-- **To add one,** copy `js/lang/en.js`, change the language code and name, translate the messages and add the new file to `index.html`.
+Each language is a JSON file in `locales`, in the [i18next](https://www.i18next.com/misc/json-format) format. `en.json` holds the original texts.
 
-Keep the message names and the parts in braces, such as `{count}`, as they are: the tests check them.
+1. **To fix a language,** edit its file. **To add one,** copy `en.json` to a file named after the language code, such as `fr.json`, and translate the texts. `language.name` is the name of the language as its speakers write it.
+2. Update the file the app loads. It needs only Node.js, with nothing to install:
+
+   ```
+   node tools/build-locales.js
+   ```
+
+   If something is missing or wrong, it tells you what and changes nothing.
+3. Reload `index.html`, pick the language from the menu and look at the result. A new language appears there by itself.
+4. Commit both the JSON file and `js/locales.js`.
+
+Translate only the texts, not their names on the left, and keep the parts in double braces, such as `{{count}}`, as they are.
+
+Texts that depend on a number have one entry for each plural form, such as `account_one` and `account_other`. Use the forms [your language needs](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html), adding or removing `_zero`, `_one`, `_two`, `_few` and `_many`; `_other` is always required.
+
+The tests also check that `js/locales.js` is up to date and that every text used in the code exists in `en.json`.
 
 ## License
 

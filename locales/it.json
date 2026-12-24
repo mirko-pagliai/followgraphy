@@ -1,0 +1,246 @@
+{
+    "language": {
+        "name": "Italiano",
+        "auto": "Auto"
+    },
+    "action": {
+        "loadFolder": "Carica cartella",
+        "addFiles": "Aggiungi file",
+        "exportMarkers": "Esporta marcatori",
+        "undo": "Annulla",
+        "close": "Chiudi",
+        "save": "Salva",
+        "note": "Nota",
+        "remove": "Rimuovi"
+    },
+    "header": {
+        "account": "Account",
+        "snapshot": "Snapshot",
+        "base": "Confronta con",
+        "noBase": "nessuno precedente",
+        "language": "Lingua",
+        "darkTheme": "Passa al tema scuro",
+        "lightTheme": "Passa al tema chiaro",
+        "nav": "Elenchi",
+        "folderInput": "Cartella degli snapshot",
+        "filesInput": "Zip o file dei marcatori"
+    },
+    "footer": {
+        "license": "Licenza MIT",
+        "disclaimer": "Non affiliata a Instagram o Meta",
+        "source": "Codice sorgente su GitHub"
+    },
+    "section": {
+        "situation": "Situazione",
+        "changes": "Cambiamenti",
+        "manage": "Gestione"
+    },
+    "welcome": {
+        "title": "Carica il primo snapshot",
+        "step1": "Su Instagram apri Centro gestione account, poi \"Le tue informazioni e autorizzazioni\" ed \"Esporta le tue informazioni\".",
+        "step2": "Scegli solo \"Follower e persone/Pagine seguite\", formato JSON e l'intervallo di date più ampio (\"Sempre\" o \"Dall'inizio\").",
+        "step3": "Metti lo zip, così com'è, nella cartella \"snapshots\" dell'app.",
+        "step4": "Premi \"Carica cartella\" e seleziona quella cartella.",
+        "privacy": "Puoi anche trascinare qui gli zip. Il browser può parlare di \"caricamento\": i file vengono solo letti e restano sul tuo computer."
+    },
+    "overview": {
+        "title": "Riepilogo",
+        "followers": "Follower",
+        "following": "Seguiti",
+        "unchanged": "invariati",
+        "alerts": "Da vedere",
+        "compared": "Snapshot del {{date}}, confrontato con quello del {{base}}.",
+        "single": "Snapshot del {{date}}. Aggiungine un altro per vedere chi ti ha defollowato."
+    },
+    "alert": {
+        "whitelistLost_one": "{{count}} account in whitelist non ti segue più",
+        "whitelistLost_other": "{{count}} account in whitelist non ti seguono più",
+        "lost_one": "{{count}} account ti ha defollowato",
+        "lost_other": "{{count}} account ti hanno defollowato",
+        "todo_one": "{{count}} account che non ricambia è da valutare",
+        "todo_other": "{{count}} account che non ricambiano sono da valutare",
+        "pending_one": "{{count}} marcatore \"Da unfolloware\" è da controllare",
+        "pending_other": "{{count}} marcatori \"Da unfolloware\" sono da controllare",
+        "done_one": "{{count}} marcatore \"Da unfolloware\" risulta completato",
+        "done_other": "{{count}} marcatori \"Da unfolloware\" risultano completati",
+        "renames_one": "{{count}} possibile cambio di nome da confermare",
+        "renames_other": "{{count}} possibili cambi di nome da confermare",
+        "unsaved_one": "{{count}} modifica ai marcatori da esportare",
+        "unsaved_other": "{{count}} modifiche ai marcatori da esportare"
+    },
+    "notFollowingBack": {
+        "title": "Non ricambiano",
+        "help": "Account che segui e che non ti seguono.",
+        "date": "Lo segui dal {{date}}"
+    },
+    "fans": {
+        "title": "Ti seguono, tu no",
+        "help": "Follower che non segui a tua volta.",
+        "date": "Ti segue dal {{date}}"
+    },
+    "mutuals": {
+        "title": "Reciproci",
+        "help": "Vi seguite a vicenda.",
+        "date": "Lo segui dal {{date}}"
+    },
+    "pendingRequests": {
+        "title": "Richieste in attesa",
+        "help": "Richieste di follow che hai inviato e che non sono ancora state accettate.",
+        "date": "Richiesta del {{date}}"
+    },
+    "lostFollowers": {
+        "title": "Ti hanno defollowato",
+        "help": "Ti seguivano nello snapshot precedente e ora non più. Può comparire anche chi ha disattivato l'account o è stato rimosso da te.",
+        "date": "Ti seguiva dal {{date}}"
+    },
+    "newFollowers": {
+        "title": "Nuovi follower",
+        "help": "Non ti seguivano nello snapshot precedente.",
+        "date": "Ti segue dal {{date}}"
+    },
+    "returnedFollowers": {
+        "title": "Ti hanno riseguito",
+        "help": "Tra i due snapshot hanno smesso di seguirti e poi hanno ricominciato.",
+        "date": "Ti segue di nuovo dal {{date}}"
+    },
+    "stoppedFollowing": {
+        "title": "Non segui più",
+        "help": "Li seguivi nello snapshot precedente e ora non più.",
+        "date": "Lo seguivi dal {{date}}"
+    },
+    "newFollowing": {
+        "title": "Nuovi seguiti",
+        "help": "Non li seguivi nello snapshot precedente.",
+        "date": "Lo segui dal {{date}}"
+    },
+    "markers": {
+        "title": "Marcatori",
+        "help": "Valgono solo in questa app e non cambiano nulla su Instagram. \"Da unfolloware\" viene controllato a ogni nuovo snapshot.",
+        "date": "Segnato il {{date}}",
+        "of": "Marcatori di @{{username}}",
+        "unsaved_one": "{{count}} modifica non ancora esportata",
+        "unsaved_other": "{{count}} modifiche non ancora esportate",
+        "saved": "Tutte le modifiche sono state esportate"
+    },
+    "clear": {
+        "button": "Rimuovi tutti",
+        "title": "Tutti i marcatori e le note andranno persi",
+        "text": "Stai per rimuovere tutto quello che hai segnato per @{{account}}, in ogni elenco:",
+        "markers_one": "{{count}} marcatore",
+        "markers_other": "{{count}} marcatori",
+        "notes_one": "{{count}} nota",
+        "notes_other": "{{count}} note",
+        "files": "Ricaricare un file di marcatori esportato in precedenza non li farà tornare.",
+        "undo": "Puoi annullare solo subito dopo, dal messaggio che compare. Quando il messaggio sparisce, o chiudi la pagina, sono persi per sempre.",
+        "cancel": "Non rimuovere",
+        "confirm": "Rimuovi tutti i marcatori e le note",
+        "done": "Tutti i marcatori e le note di @{{account}} sono stati rimossi.",
+        "undone": "I marcatori e le note di @{{account}} sono stati ripristinati."
+    },
+    "status": {
+        "all": "Tutti",
+        "todo": "Senza marcatore",
+        "whitelist": "Whitelist",
+        "unfollow": "Da unfolloware",
+        "later": "Più tardi",
+        "deactivated": "Disattivato"
+    },
+    "check": {
+        "waiting": "in attesa del prossimo snapshot",
+        "pending": "lo segui ancora",
+        "refollowed": "fatto, poi riseguito",
+        "renamed": "forse ha cambiato nome",
+        "unfollowed": "fatto",
+        "vanished": "account sparito",
+        "unknown": "non lo segui più"
+    },
+    "gone": {
+        "unfollowed": "hai smesso di seguirlo",
+        "vanished": "account sparito",
+        "unknown": "motivo non disponibile"
+    },
+    "badge": {
+        "deleted": "account eliminato",
+        "maybeVanished": "forse account sparito"
+    },
+    "note": {
+        "label": "Nota per @{{username}}",
+        "edit": "Modifica la nota",
+        "present": "nota presente",
+        "saved": "Nota salvata per @{{username}}."
+    },
+    "list": {
+        "count_one": "{{count}} account",
+        "count_other": "{{count}} account",
+        "search": "Cerca username",
+        "sort": "Ordina",
+        "filter": "Filtra per marcatore",
+        "minDays": "Giorni minimi da quando li segui",
+        "more": "Mostra altri {{count}}",
+        "noMatch": "Nessun account con questi filtri.",
+        "empty": "Nessun account in questo elenco."
+    },
+    "sort": {
+        "newest": "Più recenti",
+        "oldest": "Meno recenti",
+        "name": "A-Z"
+    },
+    "renames": {
+        "title": "Cambi di nome",
+        "help": "Un nome sparito e uno nuovo hanno la stessa data di follow, al secondo: con ogni probabilità è lo stesso account. Finché non li escludi, non contano come persi o nuovi.",
+        "seen": "Visto nello snapshot del {{date}}",
+        "confirm": "Conferma",
+        "reject": "Non è lo stesso",
+        "reset": "Annulla scelta",
+        "confirmed": "confermato",
+        "rejected": "non è lo stesso account",
+        "confirmDone": "Confermato: l'eventuale marcatore è passato al nuovo nome.",
+        "rejectDone": "I due nomi sono ora trattati come account diversi.",
+        "resetDone": "Scelta annullata.",
+        "empty": "Nessun cambio di nome rilevato."
+    },
+    "snapshots": {
+        "title": "Snapshot",
+        "help": "Conserva sempre gli zip originali nella cartella \"snapshots\": se il browser cancella i suoi dati, basta ricaricarla.",
+        "date": "Data",
+        "format": "Formato",
+        "file": "File",
+        "remove": "Rimuovi lo snapshot del {{date}}",
+        "removed": "Snapshot del {{date}} rimosso.",
+        "confirmRemove": "Rimuovere dall'app lo snapshot del {{date}}?\n\nLo zip resta nella cartella: se la ricarichi, lo snapshot torna."
+    },
+    "import": {
+        "added_one": "{{count}} nuovo snapshot caricato.",
+        "added_other": "{{count}} nuovi snapshot caricati.",
+        "known_one": "{{count}} snapshot era già presente.",
+        "known_other": "{{count}} snapshot erano già presenti.",
+        "markers": "Modifiche lette dal file dei marcatori: {{count}}.",
+        "markersKnown": "I marcatori erano già aggiornati.",
+        "ignored_one": "{{count}} zip ignorato perché il nome non comincia con \"instagram-\".",
+        "ignored_other": "{{count}} zip ignorati perché il nome non comincia con \"instagram-\".",
+        "nothing": "Nessuno snapshot trovato. Servono gli zip scaricati da Instagram.",
+        "skipped_one": "{{file}}: {{count}} voce non letta.",
+        "skipped_other": "{{file}}: {{count}} voci non lette.",
+        "notMarkers": "{{file}} non è un file di marcatori. Per gli export carica direttamente lo zip.",
+        "notSupported": "{{file}} non è uno zip né un file di marcatori."
+    },
+    "error": {
+        "unknownList": "{{file}} contiene un elenco in un formato non riconosciuto.",
+        "tooLarge": "{{file}} è troppo grande: esporta solo \"Follower e persone/Pagine seguite\".",
+        "badZip": "{{file}} non è uno zip leggibile: prova a scaricarlo di nuovo.",
+        "badJson": "{{file}} contiene un file danneggiato ({{entry}}).",
+        "html": "{{file}} è in formato HTML: ripeti l'esportazione scegliendo JSON.",
+        "noLists": "{{file}} non contiene gli elenchi dei follower e dei seguiti.",
+        "newerMarkers": "{{file}} è stato creato da una versione più recente dell'app.",
+        "generic": "{{file}}: lettura o salvataggio non riusciti."
+    },
+    "notice": {
+        "reading": "Lettura dei file in corso…",
+        "undone": "Modifica annullata per @{{username}}.",
+        "marked": "@{{username}}: \"{{marker}}\".",
+        "unmarked": "Marcatore \"{{marker}}\" tolto da @{{username}}.",
+        "exported": "File dei marcatori creato: spostalo nella cartella \"snapshots\", accanto agli zip.",
+        "failure": "Operazione non riuscita: {{message}}",
+        "notPersistent": "Il browser non permette di salvare i dati: snapshot e marcatori andranno persi alla chiusura. Esporta i marcatori prima di uscire."
+    }
+}

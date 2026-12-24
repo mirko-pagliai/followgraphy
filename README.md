@@ -77,7 +77,7 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 
 ## Feedback and support
 
-Something does not work, or you have an idea? [Open an issue](https://github.com/mirko-pagliai/followgraphy/issues/new): you only need a free GitHub account.
+Something does not work, or you have an idea? [Open an issue](https://github.com/mirko-pagliai/followgraphy/issues/new/choose): you only need a free GitHub account.
 
 - **Write in English only.** Issues in any other language will not be considered.
 - Check the [existing issues](https://github.com/mirko-pagliai/followgraphy/issues) first: yours may already be there.

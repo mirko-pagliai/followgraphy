@@ -77,7 +77,7 @@ Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcat
 
 ## Segnalazioni e proposte
 
-Qualcosa non funziona o hai un'idea? [Apri una issue](https://github.com/mirko-pagliai/followgraphy/issues/new): basta un account GitHub gratuito.
+Qualcosa non funziona o hai un'idea? [Apri una issue](https://github.com/mirko-pagliai/followgraphy/issues/new/choose): basta un account GitHub gratuito.
 
 - **Scrivi solo ed esclusivamente in inglese.** Le issue in altre lingue non saranno prese in considerazione.
 - Guarda prima le [issue esistenti](https://github.com/mirko-pagliai/followgraphy/issues): la tua potrebbe esserci già.

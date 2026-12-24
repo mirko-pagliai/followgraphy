@@ -5,31 +5,58 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { App } = require('./helpers.js');
+const { TARGET, checkLocales, flatten, readLocales, render } = require('../tools/build-locales.js');
 
-const placeholders = (message) => {
-    const text = typeof message === 'string' ? message : Object.values(message).join(' ');
+const root = path.join(__dirname, '..');
+const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
 
-    return [...new Set(text.match(/\{\w+\}/g) || [])].sort();
-};
-
-test('every language has the same messages and placeholders', () => {
-    const english = App.i18n.messages('en');
-
-    App.i18n.available().forEach(({ code }) => {
-        const messages = App.i18n.messages(code);
-
-        assert.deepEqual(Object.keys(messages).sort(), Object.keys(english).sort(), code);
-        Object.keys(english).forEach((key) => {
-            assert.deepEqual(placeholders(messages[key]), placeholders(english[key]), code + ' ' + key);
-        });
-    });
+test('every language is complete', () => {
+    assert.deepEqual(checkLocales(readLocales()), []);
 });
 
-test('index.html loads every language file', () => {
-    const root = path.join(__dirname, '..');
-    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+test('js/locales.js is up to date', () => {
+    // Git may write Windows line endings on checkout.
+    const built = fs.readFileSync(TARGET, 'utf8').replace(/\r\n/g, '\n');
 
-    fs.readdirSync(path.join(root, 'js/lang')).forEach((name) => assert.ok(html.includes('js/lang/' + name), name));
+    assert.ok(built === render(readLocales()), 'Run: node tools/build-locales.js');
+});
+
+test('every message used by the app exists in en.json', () => {
+    const { messages } = readLocales().find(({ code }) => code === 'en');
+    const has = (key) => key in messages || key + '_other' in messages;
+    const scripts = fs.readdirSync(path.join(root, 'js'))
+        .filter((name) => !['i18n.js', 'locales.js'].includes(name))
+        .map((name) => read('js/' + name))
+        .join('\n');
+    const keys = [
+        ...[...scripts.matchAll(/'([a-zA-Z]+\.[a-zA-Z0-9]+)'/g)].map((match) => match[1]),
+        ...[...read('index.html').matchAll(/data-i18n(?:-label)?="([^"]+)"/g)].map((match) => match[1])
+    ];
+    // Keys completed at run time, such as t('status.' + status).
+    const groups = [...scripts.matchAll(/\bt\('([a-zA-Z]+\.)' \+/g)].map((match) => match[1]);
+
+    assert.ok(keys.length > 0 && groups.length > 0);
+    assert.deepEqual(keys.filter((key) => !has(key)), []);
+    assert.deepEqual(groups.filter((group) => !Object.keys(messages).some((key) => key.startsWith(group))), []);
+});
+
+test('reports what is wrong in a language', () => {
+    const english = flatten({ list: { title: 'List', since: 'Since {{date}}', count_one: '{{count}} item', count_other: '{{count}} items' } });
+    const check = (code, list) => checkLocales([
+        { code: 'en', messages: english },
+        { code: code, messages: flatten({ list: list }) }
+    ]);
+    const italian = { title: 'Elenco', since: 'Dal {{date}}', count_one: '{{count}} voce', count_other: '{{count}} voci' };
+
+    assert.deepEqual(check('it', italian), []);
+    assert.deepEqual(check('it', { ...italian, count_many: '{{count}} di voci' }), []);
+    assert.deepEqual(check('it', { ...italian, title: '' }), ['it.json: "list.title" is missing']);
+    assert.deepEqual(check('it', { ...italian, extra: 'x' }), ['it.json: "list.extra" is not used']);
+    assert.deepEqual(check('it', { ...italian, count_few: '{{count}} voci' }), ['it.json: "list.count_few" is not used']);
+    assert.deepEqual(check('it', { ...italian, since: 'Dal {{data}}' }), ['it.json: "list.since" must contain {{date}}']);
+    assert.deepEqual(check('pl', italian), ['pl.json: "list.count_many" is missing', 'pl.json: "list.count_few" is missing']);
+    assert.deepEqual(check('ja', { title: '一覧', since: '{{date}}から', count_other: '{{count}}件' }), []);
+    assert.equal(check('pt-BR', italian).length, 1);
 });
 
 test('detects the language from the browser preferences', () => {
