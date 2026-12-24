@@ -37,7 +37,7 @@
     "welcome": {
         "title": "Carica il primo snapshot",
         "step1": "Su Instagram apri Centro gestione account, poi \"Le tue informazioni e autorizzazioni\" ed \"Esporta le tue informazioni\".",
-        "step2": "Scegli solo \"Follower e persone/Pagine seguite\", formato JSON e l'intervallo di date più ampio (\"Sempre\" o \"Dall'inizio\").",
+        "step2": "Scegli solo \"Follower e persone/Pagine seguite\", formato JSON (va bene anche HTML) e l'intervallo di date più ampio (\"Sempre\" o \"Dall'inizio\").",
         "step3": "Metti lo zip, così com'è, nella cartella \"snapshots\" dell'app.",
         "step4": "Premi \"Carica cartella\" e seleziona quella cartella.",
         "privacy": "Puoi anche trascinare qui gli zip. Il browser può parlare di \"caricamento\": i file vengono solo letti e restano sul tuo computer."
@@ -291,7 +291,7 @@
         "tooLarge": "{{file}} è troppo grande: esporta solo \"Follower e persone/Pagine seguite\".",
         "badZip": "{{file}} non è uno zip leggibile: prova a scaricarlo di nuovo.",
         "badJson": "{{file}} contiene un file danneggiato ({{entry}}).",
-        "html": "{{file}} è in formato HTML: ripeti l'esportazione scegliendo JSON.",
+        "htmlDates": "{{file}} è in formato HTML, con date che l'app non sa leggere: ripeti l'esportazione scegliendo JSON, oppure con Instagram in inglese.",
         "noLists": "{{file}} non contiene gli elenchi dei follower e dei seguiti.",
         "newerMarkers": "{{file}} è stato creato da una versione più recente dell'app.",
         "generic": "{{file}}: lettura o salvataggio non riusciti."

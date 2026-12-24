@@ -27,7 +27,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 ## Getting started
 
 1. Download this repository and unzip it.
-2. On Instagram, export only "Followers and following", in **JSON** format, with the widest date range ("All time").
+2. On Instagram, export only "Followers and following", in **JSON** format, with the widest date range ("All time"). HTML works too: see [Limits](#limits).
 3. Put the zip you receive in the `snapshots` folder. Do not unzip or rename it.
 4. Double-click `index.html`, press **Load folder** and select `snapshots`.
 
@@ -73,7 +73,8 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 
 - Deactivated accounts can appear among those who unfollowed you: the export does not tell them apart.
 - Username changes are inferred from the follow date, so they need your confirmation.
-- Exports in HTML format are not supported.
+- In HTML exports the follow dates have no seconds, so username changes are a little harder to recognize: JSON is the better choice. Snapshots in the two formats can be compared with each other.
+- HTML exports are read when Instagram is in English, Italian, Spanish, French, German, Portuguese or Dutch. Only an Italian one has been tried so far.
 - Tested in Chrome and Brave on desktop.
 
 ## Feedback and support

@@ -50,6 +50,7 @@ GitHub runs both the tests and ESLint on pull requests and on `main`, when the f
 | `js/locales.js` | Generated translations, the ones the app loads: do not edit |
 | `js/i18n.js` | Choice of the language, plurals, numbers and dates |
 | `js/parser.js` | Reading the zips |
+| `js/html-reader.js` | Reading the lists of HTML exports |
 | `js/analysis.js` | Lists and comparisons |
 | `js/markers.js` | Markers and username changes |
 | `js/storage.js` | Saving in the browser (IndexedDB) |

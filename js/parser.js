@@ -6,10 +6,12 @@
  *   account   string   account the export belongs to
  *   time      number   when the export was generated (milliseconds)
  *   date      string   export date (YYYY-MM-DD)
- *   format    string   format of the export (json)
+ *   format    string   format of the export (json or html)
  *   fileName  string
  *   skipped   number   entries that could not be read
  *   lists     object   list name -> Map(username -> timestamp in seconds)
+ *
+ * HTML exports have no seconds: their timestamps are rounded down to the minute.
  */
 (function (App) {
     'use strict';
@@ -22,10 +24,10 @@
 
     // Followers can be split in several files: followers_1, followers_2...
     const LIST_FILES = {
-        followers: /(?:^|\/)followers_\d+\.json$/,
-        following: /(?:^|\/)following(?:_\d+)?\.json$/,
-        recentlyUnfollowed: /(?:^|\/)recently_unfollowed_(?:profiles|accounts)\.json$/,
-        pendingRequests: /(?:^|\/)pending_follow_requests\.json$/
+        followers: /(?:^|\/)followers_\d+$/,
+        following: /(?:^|\/)following(?:_\d+)?$/,
+        recentlyUnfollowed: /(?:^|\/)recently_unfollowed_(?:profiles|accounts)$/,
+        pendingRequests: /(?:^|\/)pending_follow_requests$/
     };
 
     /** Expected problem with a file. `code` is the key of the translated message. */
@@ -98,6 +100,33 @@
         return found;
     }
 
+    /** Entries of one file of the export, in the shape they have in JSON. */
+    function parseEntries(text, format, fileName) {
+        if (format === 'html') {
+            const found = App.htmlReader.readEntries(text);
+
+            if (!found) {
+                throw new ImportError('error.unknownList');
+            }
+
+            if (found.some((entry) => (entry.string_list_data ? entry.string_list_data[0] : entry).timestamp === null)) {
+                throw new ImportError('error.htmlDates');
+            }
+
+            return found;
+        }
+
+        let json;
+
+        try {
+            json = JSON.parse(text);
+        } catch {
+            throw new ImportError('error.badJson', { entry: fileName });
+        }
+
+        return findEntries(json);
+    }
+
     /** FNV-1a hash: enough to recognize two copies of the same export. */
     function hash(text) {
         let value = 0x811c9dc5;
@@ -123,24 +152,24 @@
         }
 
         const entries = Object.values(zip.files).filter((entry) => !entry.dir);
+        const isFollowers = (extension) => (entry) => entry.name.endsWith(extension)
+            && LIST_FILES.followers.test(entry.name.slice(0, -extension.length));
+        // JSON is more precise: it wins if a zip has both.
+        const format = !entries.some(isFollowers('.json')) && entries.some(isFollowers('.html')) ? 'html' : 'json';
+        const extension = '.' + format;
+        const files = entries.filter((entry) => entry.name.endsWith(extension));
         const lists = {};
         let skipped = 0;
         let generatedAt = 0;
 
         for (const [name, pattern] of Object.entries(LIST_FILES)) {
-            for (const entry of entries.filter((item) => pattern.test(item.name))) {
-                let json;
-
-                try {
-                    json = JSON.parse(await entry.async('string'));
-                } catch {
-                    throw new ImportError('error.badJson', { entry: entry.name.split('/').pop() });
-                }
+            for (const entry of files.filter((item) => pattern.test(item.name.slice(0, -extension.length)))) {
+                const found = parseEntries(await entry.async('string'), format, entry.name.split('/').pop());
 
                 lists[name] = lists[name] || new Map();
                 generatedAt = Math.max(generatedAt, entry.date ? entry.date.getTime() : 0);
 
-                for (const raw of findEntries(json)) {
+                for (const raw of found) {
                     const item = readEntry(raw);
 
                     if (item) {
@@ -153,9 +182,7 @@
         }
 
         if (!lists.followers || !lists.following) {
-            const isHtml = entries.some((entry) => /(?:^|\/)(?:followers_\d+|following)\.html$/.test(entry.name));
-
-            throw new ImportError(isHtml ? 'error.html' : 'error.noLists');
+            throw new ImportError('error.noLists');
         }
 
         const nameParts = FILE_NAME.exec(file.name);
@@ -172,7 +199,7 @@
             account: account,
             time: time,
             date: nameParts ? nameParts[2] : new Date(time).toISOString().slice(0, 10),
-            format: 'json',
+            format: format,
             fileName: file.name,
             skipped: skipped,
             lists: lists

@@ -2,7 +2,7 @@
 
 // The app uses classic scripts that attach to globalThis.App: load them in order.
 globalThis.JSZip = require('../lib/jszip/jszip.min.js');
-['config', 'i18n', 'locales', 'parser', 'analysis', 'storage', 'markers']
+['config', 'i18n', 'locales', 'html-reader', 'parser', 'analysis', 'storage', 'markers']
     .forEach((name) => require('../js/' + name + '.js'));
 
 const FOLDER = 'connections/followers_and_following/';
@@ -37,6 +37,22 @@ const labelled = (username, timestamp, label) => ({
     label_values: [{ label: 'URL', value: '' }, { label: label, value: username }]
 });
 
+/** A page of an HTML export: `blocks` are the entries, `clock` is the header with the date of the export. */
+const htmlPage = (blocks, clock) => '<html><head><style>.a{color:red}</style></head><body><div><header><h1>List</h1>'
+    + (clock || '<time datetime="2026-01-10T11:00Z">Sabato 10 gennaio 2026 alle ore 03:00 UTC</time>')
+    + '</header><main role="main">' + blocks.join('') + '</main></div></body></html>';
+
+const htmlFollower = (username, date) => '<div class="x"><div><div><div><a target="_blank" href="https://www.instagram.com/'
+    + username + '">' + username + '</a></div><div>' + date + '</div></div></div></div>';
+
+const htmlFollowed = (username, date) => '<div class="x"><h2 class="y">' + username
+    + '</h2><div><div><div><a target="_blank" href="https://www.instagram.com/_u/' + username
+    + '">https://www.instagram.com/_u/' + username + '</a></div><div>' + date + '</div></div></div></div>';
+
+const htmlLabelled = (cells, date) => '<div class="x"><div><div><div><table>'
+    + cells.map(([label, value]) => '<tr><td class="z">' + label + '</td><td>' + value + '</td></tr>').join('')
+    + '</table></div></div></div><div>' + date + '</div></div>';
+
 function snapshot(time, followers, following, recentlyUnfollowed) {
     const lists = { followers: new Map(followers), following: new Map(following) };
 
@@ -47,4 +63,15 @@ function snapshot(time, followers, following, recentlyUnfollowed) {
     return { time: time, lists: lists };
 }
 
-module.exports = { App: globalThis.App, exportFile, follower, followed, labelled, snapshot };
+module.exports = {
+    App: globalThis.App,
+    exportFile,
+    follower,
+    followed,
+    labelled,
+    htmlPage,
+    htmlFollower,
+    htmlFollowed,
+    htmlLabelled,
+    snapshot
+};

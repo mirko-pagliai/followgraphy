@@ -37,7 +37,7 @@
     "welcome": {
         "title": "Load your first snapshot",
         "step1": "On Instagram open Accounts Center, then \"Your information and permissions\" and \"Export your information\".",
-        "step2": "Select only \"Followers and following\", JSON format and the widest date range (\"All time\").",
+        "step2": "Select only \"Followers and following\", JSON format (HTML works too) and the widest date range (\"All time\").",
         "step3": "Put the zip, as it is, in the \"snapshots\" folder of the app.",
         "step4": "Press \"Load folder\" and select that folder.",
         "privacy": "You can also drop the zips here. The browser may talk about \"uploading\": files are only read, and stay on your computer."
@@ -291,7 +291,7 @@
         "tooLarge": "{{file}} is too large: export only \"Followers and following\".",
         "badZip": "{{file}} is not a readable zip: try downloading it again.",
         "badJson": "{{file}} contains a damaged file ({{entry}}).",
-        "html": "{{file}} is in HTML format: export again choosing JSON.",
+        "htmlDates": "{{file}} is in HTML format, with dates the app cannot read: export again choosing JSON, or with Instagram in English.",
         "noLists": "{{file}} does not contain the followers and following lists.",
         "newerMarkers": "{{file}} was created by a newer version of the app.",
         "generic": "{{file}}: could not be read or saved."
