@@ -6,6 +6,7 @@
  *   account   string   account the export belongs to
  *   time      number   when the export was generated (milliseconds)
  *   date      string   export date (YYYY-MM-DD)
+ *   format    string   format of the export (json)
  *   fileName  string
  *   skipped   number   entries that could not be read
  *   lists     object   list name -> Map(username -> timestamp in seconds)
@@ -171,6 +172,7 @@
             account: account,
             time: time,
             date: nameParts ? nameParts[2] : new Date(time).toISOString().slice(0, 10),
+            format: 'json',
             fileName: file.name,
             skipped: skipped,
             lists: lists

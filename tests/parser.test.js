@@ -17,6 +17,7 @@ test('reads every known shape and merges split followers files', async () => {
 
     assert.equal(snapshot.account, 'demo.user');
     assert.equal(snapshot.date, '2026-01-10');
+    assert.equal(snapshot.format, 'json');
     assert.equal(snapshot.skipped, 0);
     assert.deepEqual([...snapshot.lists.followers], [['alice.demo', 100], ['constructor', 101]]);
     assert.deepEqual([...snapshot.lists.following], [['bob_demo', 200]]);

@@ -17,6 +17,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you.
 - **Username changes:** suggested by the app; once confirmed, the marker moves to the new username.
 - **Languages:** English and Italian, detected from the browser.
+- **Light and dark theme:** the one of your system, or the one you pick.
 
 ## Getting started
 
@@ -43,7 +44,16 @@ The `.gitignore` file keeps everything in `snapshots` out of the repository.
 - Deactivated accounts can appear among those who unfollowed you: the export does not tell them apart.
 - Username changes are inferred from the follow date, so they need your confirmation.
 - Exports in HTML format are not supported.
-- Tested in Chrome on desktop.
+- Tested in Chrome and Brave on desktop.
+
+## Issues
+
+To report a bug or suggest an improvement, [open an issue](https://github.com/mirko-pagliai/followgraphy/issues).
+
+- **Write in English only.** Issues in any other language will not be considered.
+- Search the existing issues first: yours may already be there.
+- For a bug, include the app version (see [VERSION](VERSION)), your browser, the steps to reproduce it, what you expected and what happened instead.
+- **Never attach your export or your markers file**, and hide usernames in screenshots: issues are public, and those files contain personal data, also about other people.
 
 ## Development
 
@@ -57,6 +67,8 @@ GitHub also runs them on pull requests and on `main`, when files the tests rely 
 
 | Path | Content |
 |---|---|
+| `VERSION` | Current version, the same as in `js/config.js` |
+| `CHANGELOG.md` | What changed in each version |
 | `js/config.js` | App name and version |
 | `js/i18n.js`, `js/lang/` | Translations |
 | `js/parser.js` | Reading the zips |
@@ -64,7 +76,7 @@ GitHub also runs them on pull requests and on `main`, when files the tests rely 
 | `js/markers.js` | Markers and username changes |
 | `js/storage.js` | Saving in the browser (IndexedDB) |
 | `js/app.js` | Interface |
-| `js/theme.js` | Light or dark theme, following the system |
+| `js/theme.js` | Light or dark theme |
 
 To add a language, copy `js/lang/en.js`, translate the messages and add the new file to `index.html`.
 
