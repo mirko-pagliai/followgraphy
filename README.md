@@ -93,4 +93,4 @@ Want to help with code or translations? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 FollowGraphy is free, open source software, released under the [MIT license](LICENSE). You can use, change and redistribute it, also commercially, as long as you keep the copyright and license notice. It comes with no warranty.
 
-The `lib` folder contains third-party libraries, also open source: Bootstrap 5.3.9, Bootstrap Icons 1.13.2, jQuery 4.1.0 (slim) and JSZip 3.10.1, each with its own license.
+The `lib` folder contains third-party libraries, also open source: Bootstrap, Bootstrap Icons, jQuery (slim) and JSZip, each with its own license.

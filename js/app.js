@@ -646,9 +646,14 @@
         addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
     }
 
-    /** Title of a page, with the same icon it has in the menu. */
+    /** Title of a page, with the same icon it has in the menu. No icon without a view. */
     function heading(view, title, help) {
-        const $head = el('div', 'mb-3').append(el('h2', 'h3 mb-1 text-break', title).prepend(icon(ICONS[view]), ' '));
+        const $title = el('h2', 'h3 mb-1 text-break', title);
+        const $head = el('div', 'mb-3').append($title);
+
+        if (view) {
+            $title.prepend(icon(ICONS[view]), ' ');
+        }
 
         if (help) {
             $head.append(el('p', 'help text-body-secondary mb-0', help));
@@ -695,7 +700,7 @@
         addTotal(ICONS.following, t('overview.following'), following, base ? base.lists.following.size : null);
         addTotal(ICONS.mutuals, t('mutuals.title'), mutuals, base ? mutualCount(base) : null);
 
-        $main.append(heading('overview', '@' + state.account, base
+        $main.append(heading(null, '@' + state.account, base
             ? t('overview.compared', { date: dayLabel(data.current), base: dayLabel(base) })
             : t('overview.single', { date: dayLabel(data.current) })), $cards);
 
