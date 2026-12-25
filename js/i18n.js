@@ -90,8 +90,8 @@
             return new Intl.DateTimeFormat(locale, { month: '2-digit', year: 'numeric' }).format(date);
         },
 
-        percent(value) {
-            return new Intl.NumberFormat(locale, { style: 'percent' }).format(value);
+        percent(value, decimals = 0) {
+            return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: decimals }).format(value);
         },
 
         /** As in `Date.getDay`: 0 is Sunday. Monday when the browser cannot tell. */

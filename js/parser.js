@@ -26,6 +26,8 @@
         favorites: /(?:^|\/)profiles_you[^/]{0,6}ve_favorited$/
     };
 
+    const AUDIENCE_FILE = /(?:^|\/)audience_insights$/;
+
     /** Expected problem with a file. `code` is the key of the translated message. */
     class ImportError extends Error {
         /**
@@ -151,6 +153,27 @@
     }
 
     /**
+     * The insights are an extra: if they cannot be read, the snapshot is good anyway.
+     *
+     * @param {string} text
+     * @param {ExportFormat} format
+     */
+    function parseAudience(text, format) {
+        if (format === 'html') {
+            return App.audience.read(App.htmlReader.readValues(text));
+        }
+
+        try {
+            /** @type {{ value: string }[]} */
+            const items = Object.values(findEntries(JSON.parse(text))[0].string_map_data || {});
+
+            return App.audience.read(items.map((item) => fixEncoding(item.value)));
+        } catch {
+            return null;
+        }
+    }
+
+    /**
      * FNV-1a hash: enough to recognize two copies of the same export.
      *
      * @param {string} text
@@ -219,6 +242,8 @@
             throw new ImportError('error.noLists');
         }
 
+        const insights = files.find((entry) => AUDIENCE_FILE.test(entry.name.slice(0, -extension.length)));
+        const audience = insights ? parseAudience(await insights.async('string'), format) : null;
         const nameParts = FILE_NAME.exec(file.name);
         const hasZipDate = generatedAt > Date.UTC(2010, 0, 1);
         const time = hasZipDate
@@ -236,7 +261,8 @@
             format: format,
             fileName: file.name,
             skipped: skipped,
-            lists: { ...lists, followers: followers, following: following }
+            lists: { ...lists, followers: followers, following: following },
+            ...(audience && { audience: audience })
         };
     }
 

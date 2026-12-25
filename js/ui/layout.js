@@ -11,6 +11,7 @@
     const { go } = App.navigation;
     const { renderList } = App.list;
     const { renderTrends } = App.charts;
+    const { renderAudience } = App.audiencePage;
     const { renderWelcome, renderOverview, renderMarkers, renderRenames, renderSnapshots, renderGuide } = App.pages;
 
     /** Account and snapshots to look at, above the lists they change. */
@@ -83,6 +84,11 @@
         const $top = addGroup('');
         addItem($top, 'overview', t('overview.title'));
         addItem($top, 'trends', t('trends.title'));
+
+        // Few accounts have it: without data it would only be in the way.
+        if (accountSnapshots().some((item) => item.audience)) {
+            addItem($top, 'audience', t('audience.title'));
+        }
 
         Object.entries(SECTIONS).forEach(([section, views]) => {
             if (section === 'changes' && !data.base) {
@@ -178,6 +184,8 @@
             renderOverview($main);
         } else if (state.view === 'trends') {
             renderTrends($main);
+        } else if (state.view === 'audience') {
+            renderAudience($main);
         } else if (state.view === 'markers') {
             renderMarkers($main);
         } else if (state.view === 'renames') {

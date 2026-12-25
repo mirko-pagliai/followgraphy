@@ -73,6 +73,20 @@
         "unsaved_one": "{{count}} marker change to export",
         "unsaved_other": "{{count}} marker changes to export"
     },
+    "audience": {
+        "title": "Audience",
+        "help": "All your followers together, according to Instagram. Period: {{period}}.",
+        "gained": "Started following you",
+        "lost": "Stopped following you",
+        "women": "Women",
+        "men": "Men",
+        "ages": "Age",
+        "cities": "Top cities",
+        "countries": "Top countries",
+        "note": "Those who stopped following you include the ones who came and went between two snapshots, which the lists cannot show. Instagram gives only the total, not the names.",
+        "empty": "The snapshot of {{date}} has no audience insights. The {{guide}} explains how to include them in the export.",
+        "guide": "guide"
+    },
     "trends": {
         "title": "Trends",
         "help": "Snapshot of {{date}}. The one it is compared with does not matter here.",

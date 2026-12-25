@@ -27,7 +27,7 @@
     /** @type {View[]} */
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
     /** @type {View[]} */
-    const VIEWS = ['overview', 'trends', ...LIST_VIEWS, 'markers', 'renames', 'snapshots', 'guide'];
+    const VIEWS = ['overview', 'trends', 'audience', ...LIST_VIEWS, 'markers', 'renames', 'snapshots', 'guide'];
 
     /** @type {PageState} */
     const state = {

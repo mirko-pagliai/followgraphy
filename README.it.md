@@ -20,6 +20,7 @@ Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip
 - **Confronto tra due snapshot:** chi ti ha defollowato, nuovi follower, chi ti ha riseguito, chi non segui più.
 - **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti i tuoi snapshot. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
 - **Andamento:** due grafici. Quanti giorni ci mettono gli account a ricambiare, per sapere quanto aspettare prima di decidere che qualcuno non lo fa, e i nuovi follower per settimana o mese.
+- **Pubblico:** età, genere, città e Paesi dei tuoi follower, e quanti ne hai guadagnati e persi in circa 90 giorni. Solo per gli account professionali che esportano anche gli insight.
 - **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti. Puoi selezionare più account, o tutti quelli che corrispondono a ricerca e filtri, e marcarli insieme.
 - **Esportazione in CSV:** ogni elenco si può salvare in un file per Excel e altri fogli di calcolo, con link al profilo, data, marcatore e nota. Contiene tutti gli account che corrispondono a ricerca e filtri.
 - **Cambi di nome:** l'app li propone; se confermi, il marcatore passa al nuovo nome.

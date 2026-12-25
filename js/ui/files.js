@@ -63,15 +63,16 @@
     }
 
     /**
-     * Snapshots saved by older versions lack the lists that were not read then:
-     * opening the same zip again adds them.
+     * Snapshots saved by older versions lack the data that was not read then:
+     * opening the same zip again adds it.
      *
      * @param {Snapshot} known
      * @param {Snapshot} snapshot
      */
-    async function addMissingLists(known, snapshot) {
-        if (Object.keys(snapshot.lists).some((name) => !(name in known.lists))) {
+    async function addMissingData(known, snapshot) {
+        if (Object.keys(snapshot.lists).some((name) => !(name in known.lists)) || (snapshot.audience && !known.audience)) {
             known.lists = { ...snapshot.lists, ...known.lists };
+            Object.assign(known, snapshot.audience && { audience: snapshot.audience });
             await App.storage.putAll('snapshots', [known]);
         }
     }
@@ -103,7 +104,7 @@
                     const known = find(snapshot.id);
 
                     if (known) {
-                        await addMissingLists(known, snapshot);
+                        await addMissingData(known, snapshot);
                         result.known += 1;
                     } else {
                         await App.storage.putAll('snapshots', [snapshot]);

@@ -73,6 +73,20 @@
         "unsaved_one": "{{count}} modifica ai marcatori da esportare",
         "unsaved_other": "{{count}} modifiche ai marcatori da esportare"
     },
+    "audience": {
+        "title": "Pubblico",
+        "help": "I tuoi follower nel loro insieme, secondo Instagram. Periodo: {{period}}.",
+        "gained": "Hanno iniziato a seguirti",
+        "lost": "Hanno smesso di seguirti",
+        "women": "Donne",
+        "men": "Uomini",
+        "ages": "Età",
+        "cities": "Prime città",
+        "countries": "Primi Paesi",
+        "note": "Tra chi ha smesso di seguirti c'è anche chi è arrivato e se n'è andato tra due snapshot, che gli elenchi non possono mostrare. Instagram dà solo il totale, non i nomi.",
+        "empty": "Lo snapshot del {{date}} non contiene gli insight sul pubblico. La {{guide}} spiega come includerli nell'esportazione.",
+        "guide": "guida"
+    },
     "trends": {
         "title": "Andamento",
         "help": "Snapshot del {{date}}. Lo snapshot di confronto qui non conta.",

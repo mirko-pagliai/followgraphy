@@ -205,5 +205,14 @@
         return entries;
     }
 
-    App.htmlReader = { readEntries: readEntries };
+    /** @type {HtmlReaderModule['readValues']} */
+    function readValues(html) {
+        /** @type {Record<string, string>} */
+        const entities = { '&amp;': '&', '&#039;': '\'', '&quot;': '"' };
+
+        return [...html.matchAll(/<td\b[^>]*>[^<]*<div\b[^>]*><div\b[^>]*>([^<]*)/gi)]
+            .map((match) => match[1].replace(/&(?:amp|#039|quot);/g, (entity) => entities[entity]));
+    }
+
+    App.htmlReader = { readEntries: readEntries, readValues: readValues };
 }(globalThis.App));

@@ -20,6 +20,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 - **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
 - **Account history:** click a username to see when that account followed you, stopped and came back, using all your snapshots. When the exact day is not known, you see the two snapshots it happened between.
 - **Trends:** two charts. How many days accounts take to follow you back, to know how long to wait before deciding that someone does not, and new followers by week or month.
+- **Audience:** age, gender, cities and countries of your followers, and how many you gained and lost in about 90 days. Only for professional accounts that also export their insights.
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you. You can select several accounts, or all those matching the search and filters, and mark them together.
 - **CSV export:** each list can be saved as a file for Excel and other spreadsheets, with profile link, date, marker and note. It holds all the accounts matching the search and filters.
 - **Username changes:** suggested by the app; once confirmed, the marker moves to the new username.

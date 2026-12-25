@@ -26,6 +26,7 @@
     const ICONS = {
         overview: 'instagram',
         trends: 'bar-chart',
+        audience: 'pie-chart',
         notFollowingBack: 'person-x',
         fans: 'person-heart',
         mutuals: 'arrow-left-right',

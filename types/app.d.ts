@@ -48,6 +48,24 @@ interface Snapshot {
     /** Entries that could not be read. */
     skipped: number;
     lists: SnapshotLists;
+    /** Only when the export has the insights, which Instagram gives to professional accounts. */
+    audience?: Audience;
+}
+
+/** `share` is from 0 to 1. Names are in the language Instagram had. */
+type AudienceShare = { name: string; share: number };
+
+/** The followers as a whole, in the period chosen by Instagram (about 90 days). */
+interface Audience {
+    /** As written by Instagram, such as "25 Sep - 23 Dec". */
+    period: string;
+    /** Accounts that started and stopped following. */
+    follows: { gained: number; lost: number } | null;
+    genders: { men: number; women: number } | null;
+    ages: AudienceShare[];
+    /** Only the first five, as the countries. */
+    cities: AudienceShare[];
+    countries: AudienceShare[];
 }
 
 /**
@@ -59,6 +77,8 @@ interface ExportEntry {
     timestamp?: number | null;
     string_list_data?: { href?: string; value?: string; timestamp?: number | null }[];
     label_values?: { label?: string; value?: string }[];
+    /** Only in the insights: label -> value. */
+    string_map_data?: Record<string, { value: string }>;
 }
 
 // --- Markers --------------------------------------------------------------
@@ -196,7 +216,7 @@ interface PeriodCount {
 
 // --- Interface ------------------------------------------------------------
 
-type View = 'overview' | 'trends' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots' | 'guide';
+type View = 'overview' | 'trends' | 'audience' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots' | 'guide';
 
 type Filter = 'all' | 'todo' | MarkerStatus;
 
@@ -268,14 +288,21 @@ interface I18nModule {
     shortDate(date: Date): string;
     month(date: Date): string;
     shortMonth(date: Date): string;
-    /** From 0 to 1. */
-    percent(value: number): string;
+    /** From 0 to 1. Without decimals, unless some are asked for. */
+    percent(value: number, decimals?: number): string;
     firstWeekday(): number;
     t(key: string, params?: MessageParams): string;
 }
 
 interface HtmlReaderModule {
     readEntries(html: string): ExportEntry[] | null;
+    /** Values of a page made of labels and values, such as the insights. */
+    readValues(html: string): string[];
+}
+
+interface AudienceModule {
+    /** From the values of `audience_insights`, in their order. Null when there is nothing to show. */
+    read(values: string[]): Audience | null;
 }
 
 interface ImportError extends Error {
@@ -467,6 +494,10 @@ interface FilesModule {
     confirmRemoveSnapshots(): void;
 }
 
+interface AudiencePageModule {
+    renderAudience($main: JQuery): void;
+}
+
 interface PagesModule {
     renderWelcome($main: JQuery): void;
     renderOverview($main: JQuery): void;
@@ -499,6 +530,7 @@ interface AppModules {
     htmlReader: HtmlReaderModule;
     parser: ParserModule;
     analysis: AnalysisModule;
+    audience: AudienceModule;
     trends: TrendsModule;
     storage: StorageModule;
     markers: MarkersModule;
@@ -515,6 +547,7 @@ interface AppModules {
     files: FilesModule;
     pages: PagesModule;
     charts: ChartsModule;
+    audiencePage: AudiencePageModule;
     layout: LayoutModule;
 }
 
