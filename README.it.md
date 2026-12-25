@@ -4,7 +4,7 @@
 
 Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip di "Esporta le tue informazioni".
 
-FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel browser. Non richiede webserver, installazione o password di Instagram e non invia i tuoi dati da nessuna parte: vedi [Privacy](#privacy).
+*FollowGraphy* funziona interamente nel tuo browser: non invia i tuoi dati da nessuna parte e li mantiene sul tuo dispositivo. Non richiede installazioni, registrazioni o creazioni di account e non utilizza le credenziali del tuo account Instagram (vedi [Privacy](#privacy)).
 
 È gratuita e open source: chiunque può usarla, studiarla, modificarla e condividerla, secondo la [licenza MIT](LICENSE).
 
@@ -30,10 +30,15 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 
 ## Per iniziare
 
-1. Scarica questo repository e decomprimilo.
-2. Apri `index.html` con un doppio clic.
-3. Segui i passi sulla pagina. La **guida**, che trovi lì, mostra come esportare i follower da Instagram.
-4. Per tenere insieme tutti gli zip, mettili nella cartella `snapshots`, che serve a questo, e selezionala con **Carica cartella**. Git ignora quello che ci metti.
+**Apri [FollowGraphy](https://mirko-pagliai.github.io/followgraphy/)** e segui i passi sulla pagina. La **guida**, che trovi lì, mostra come esportare i follower da Instagram.
+
+Se preferisci una copia sul tuo computer, che funziona anche offline:
+
+1. Apri le [release](https://github.com/mirko-pagliai/followgraphy/releases) e, sotto "Assets" della più recente, scarica lo zip il cui nome comincia con `followgraphy-`.
+2. Decomprimilo e apri `index.html` con un doppio clic.
+3. Per tenere insieme tutti gli zip di Instagram, mettili nella cartella `snapshots`, che serve a questo, e selezionala con **Carica cartella**.
+
+Il sito e la copia scaricata tengono dati separati: quello che carichi in uno non compare nell'altra.
 
 Puoi leggere la [guida](docs/guide.it.md) anche qui. Spiega pure [dove sono i dati](docs/guide.it.md#dove-sono-i-dati) e quali sono i [limiti](docs/guide.it.md#limiti).
 

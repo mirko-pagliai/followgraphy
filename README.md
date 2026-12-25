@@ -4,7 +4,7 @@
 
 See how your Instagram followers change over time, using the zip files you get from Instagram's "Export your information".
 
-FollowGraphy is made only of HTML, CSS and JavaScript, and runs entirely in your browser. It needs no web server, no installation and no Instagram password, and it sends your data nowhere: see [Privacy](#privacy).
+*FollowGraphy* runs entirely in your browser: it does not send your data anywhere and keeps it on your device. It needs no installation, sign-up or new account, and it does not use the credentials of your Instagram account (see [Privacy](#privacy)).
 
 It is free and open source: anyone can use, study, change and share it, under the [MIT license](LICENSE).
 
@@ -30,10 +30,15 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 ## Getting started
 
-1. Download this repository and unzip it.
-2. Double-click `index.html`.
-3. Follow the steps on the page. The **guide**, linked there, shows how to export your followers from Instagram.
-4. To keep all the zips together, put them in the `snapshots` folder, which is there for this, and select it with **Load folder**. Git ignores what you put in it.
+**Open [FollowGraphy](https://mirko-pagliai.github.io/followgraphy/)** and follow the steps on the page. The **guide**, linked there, shows how to export your followers from Instagram.
+
+If you prefer a copy on your computer, which also works offline:
+
+1. Open the [releases](https://github.com/mirko-pagliai/followgraphy/releases) and, under "Assets" of the latest one, download the zip whose name starts with `followgraphy-`.
+2. Unzip it and double-click `index.html`.
+3. To keep all your Instagram zips together, put them in the `snapshots` folder, which is there for this, and select it with **Load folder**.
+
+The website and the downloaded copy keep separate data: what you load in one does not appear in the other.
 
 You can also read the [guide](docs/guide.en.md) here. It covers [where your data is](docs/guide.en.md#where-your-data-is) and the [limits](docs/guide.en.md#limits) too.
 
