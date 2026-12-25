@@ -62,13 +62,13 @@ test('a commit includes the generated files', (t) => {
 
     install();
     replace('docs/guide.en.md', '# Guide\n', '# Guide\n\nHello from the test.\n');
-    replace('locales/en.json', '"Load folder"', '"Load the folder"');
+    replace('locales/en.json', '"Open folder"', '"Open the folder"');
     replace('VERSION', read('VERSION'), '99.0.0-test1\n');
     git('add', 'docs', 'locales', 'VERSION');
     git('commit', '--quiet', '--message', 'Change');
 
     assert.ok(committed('js/guide.js').includes('Hello from the test.'));
-    assert.ok(committed('js/locales.js').includes('"Load the folder"'));
+    assert.ok(committed('js/locales.js').includes('"Open the folder"'));
     assert.ok(committed('js/version.js').includes('\'99.0.0-test1\''));
     assert.equal(read('js/guide.js'), committed('js/guide.js'));
     assert.equal(git('status', '--porcelain'), '');
@@ -81,7 +81,7 @@ test('what is left out of a commit stays out of the generated files', (t) => {
     replace('docs/guide.en.md', '# Guide\n', '# Guide\n\nReady.\n');
     git('add', 'docs/guide.en.md');
     replace('docs/guide.en.md', 'Ready.', 'Ready. Not yet.');
-    replace('locales/en.json', '"Load folder"', '"Not yet"');
+    replace('locales/en.json', '"Open folder"', '"Not yet"');
     git('commit', '--quiet', '--message', 'Staged part');
 
     assert.ok(committed('js/guide.js').includes('Ready.'));

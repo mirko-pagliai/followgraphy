@@ -7,14 +7,25 @@ const data = require('./data.js');
 const total = (app, title) => app.main.locator('.totals .card').filter({ hasText: title });
 
 test('without data it explains how to start', async ({ app, page }) => {
-    await expect(app.main.getByRole('heading', { name: 'Load your first snapshot' })).toBeVisible();
+    await expect(app.main.getByRole('heading', { name: 'Open your first snapshot' })).toBeVisible();
     await expect(app.nav).toBeHidden();
 
     const chooser = page.waitForEvent('filechooser');
 
-    await app.main.getByRole('button', { name: 'Add files' }).click();
+    await app.main.getByRole('button', { name: 'Open files' }).click();
     await (await chooser).setFiles([await data.later()]);
     await expect(app.main).toContainText('Snapshot of 20/09/2026.');
+});
+
+test('always says that files stay on the device', async ({ app, page }) => {
+    const line = page.getByRole('banner').getByText('Files stay on your device');
+
+    await expect(line).toBeVisible();
+    await app.addSnapshots();
+    await app.show('Mutuals');
+    await expect(line).toBeVisible();
+    await app.show('Guide');
+    await expect(line).toBeVisible();
 });
 
 test('loads JSON zips and compares them', async ({ app }) => {
@@ -48,11 +59,11 @@ test('loads a folder, ignoring what is not an export', async ({ app, page }, tes
 
     const chooser = page.waitForEvent('filechooser');
 
-    await page.getByRole('banner').getByRole('button', { name: 'Load folder' }).click();
+    await page.getByRole('banner').getByRole('button', { name: 'Open folder' }).click();
     await (await chooser).setFiles(folder);
 
     await expect(app.notice.locator('p')).toHaveText([
-        '1 new snapshot loaded.',
+        '1 new snapshot read.',
         '1 zip ignored because its name does not start with "instagram-".'
     ]);
     await expect(app.main).toContainText('Snapshot of 20/09/2026.');
@@ -69,7 +80,7 @@ test('loads files dropped on the page', async ({ app, page }) => {
     }, { name: zip.name, bytes: [...zip.buffer] });
 
     await app.main.dispatchEvent('drop', { dataTransfer: transfer });
-    await expect(app.notice).toContainText('1 new snapshot loaded.');
+    await expect(app.notice).toContainText('1 new snapshot read.');
 });
 
 test('explains what is wrong with a file', async ({ app, errors }) => {
@@ -81,7 +92,7 @@ test('explains what is wrong with a file', async ({ app, errors }) => {
 
     await expect(app.notice.locator('p')).toHaveText([
         'instagram-demo.account-2026-01-01-x.zip is not a readable zip: try downloading it again.',
-        'other.json is not a markers file. For exports, load the zip itself.',
+        'other.json is not a markers file. For exports, open the zip itself.',
         'notes.txt is neither a zip nor a markers file.'
     ]);
     // The app writes the reason in the console too.
@@ -94,7 +105,7 @@ test('keeps the snapshots after a reload and does not load them twice', async ({
 
     await expect(app.main).toContainText('Snapshot of 20/09/2026, compared with 05/09/2026.');
     await app.add(await data.later());
-    await expect(app.notice).toContainText('1 snapshot was already loaded.');
+    await expect(app.notice).toContainText('1 snapshot was already there.');
     await expect(app.menuItem('Snapshots')).toHaveText(/2$/);
 });
 

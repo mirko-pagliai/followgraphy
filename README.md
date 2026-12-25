@@ -16,7 +16,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 - **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests. You can search, sort and filter each list by marker and, in "Not following back", hide the accounts you followed only recently.
 - **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
-- **Account history:** click a username to see when that account followed you, stopped and came back, using all the snapshots you loaded. When the exact day is not known, you see the two snapshots it happened between.
+- **Account history:** click a username to see when that account followed you, stopped and came back, using all your snapshots. When the exact day is not known, you see the two snapshots it happened between.
 - **Trends:** two charts. How many days accounts take to follow you back, to know how long to wait before deciding that someone does not, and new followers by week or month.
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you. You can select several accounts, or all those matching the search and filters, and mark them together.
 - **CSV export:** each list can be saved as a file for Excel and other spreadsheets, with profile link, date, marker and note. It holds all the accounts matching the search and filters.
@@ -36,9 +36,9 @@ If you prefer a copy on your computer, which also works offline:
 
 1. Open the [releases](https://github.com/mirko-pagliai/followgraphy/releases) and, under "Assets" of the latest one, download the zip whose name starts with `followgraphy-`.
 2. Unzip it and double-click `index.html`.
-3. To keep all your Instagram zips together, put them in the `snapshots` folder, which is there for this, and select it with **Load folder**.
+3. To keep all your Instagram zips together, put them in the `snapshots` folder, which is there for this, and select it with **Open folder**.
 
-The website and the downloaded copy keep separate data: what you load in one does not appear in the other.
+The website and the downloaded copy keep separate data: what you open in one does not appear in the other.
 
 ## Privacy
 

@@ -93,7 +93,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `js/ui/elements.js` | Icons, buttons, badges and other building blocks |
 | `js/ui/notices.js` | Messages at the top of the page |
 | `js/ui/navigation.js` | Moving between the views |
-| `js/ui/files.js` | Loading files, exporting markers and lists, removing snapshots |
+| `js/ui/files.js` | Reading files, exporting markers and lists, removing snapshots |
 | `js/ui/marking.js` | Marker buttons, notes and their undo |
 | `js/ui/history.js` | Dialog with the history of an account |
 | `js/ui/list.js` | Lists of accounts: search, filters, order and selection |

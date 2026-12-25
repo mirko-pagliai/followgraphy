@@ -4,8 +4,8 @@
         "auto": "Auto"
     },
     "action": {
-        "loadFolder": "Load folder",
-        "addFiles": "Add files",
+        "openFiles": "Open files",
+        "openFolder": "Open folder",
         "exportMarkers": "Export markers",
         "undo": "Undo",
         "close": "Close",
@@ -24,7 +24,8 @@
         "nav": "Lists",
         "menu": "Lists and snapshots",
         "folderInput": "Snapshots folder",
-        "filesInput": "Zip or markers files"
+        "filesInput": "Zip or markers files",
+        "local": "Files stay on your device"
     },
     "footer": {
         "license": "MIT license",
@@ -37,7 +38,7 @@
         "manage": "Manage"
     },
     "welcome": {
-        "title": "Load your first snapshot",
+        "title": "Open your first snapshot",
         "step1": "Export your followers from Instagram in JSON format (if you do not know how, see the {{guide}}).",
         "step2": "Download the zip to your device, without unzipping it.",
         "step3": "Press {{button}} and select the zip.",
@@ -55,7 +56,7 @@
         "unchanged": "unchanged",
         "alerts": "To review",
         "compared": "Snapshot of {{date}}, compared with {{base}}.",
-        "single": "Snapshot of {{date}}. Add another one to see who unfollowed you."
+        "single": "Snapshot of {{date}}. Open another one to see who unfollowed you."
     },
     "alert": {
         "whitelistLost_one": "{{count}} whitelisted account no longer follows you",
@@ -179,7 +180,7 @@
         "markers_other": "{{count}} markers",
         "notes_one": "{{count}} note",
         "notes_other": "{{count}} notes",
-        "files": "Loading a markers file you exported earlier will not bring them back.",
+        "files": "Opening a markers file you exported earlier will not bring them back.",
         "undo": "You can undo only right after, from the message that appears. Once that message is gone, or the page is closed, they are lost for good.",
         "cancel": "Keep them",
         "confirm": "Remove all markers and notes",
@@ -277,9 +278,9 @@
         "profile": "Open @{{username}} on Instagram",
         "instagram": "Open on Instagram",
         "title": "History",
-        "empty": "This account is not in any of the loaded snapshots.",
-        "basis_one": "Based on {{count}} loaded snapshot.",
-        "basis_other": "Based on {{count}} loaded snapshots.",
+        "empty": "This account is not in any of your snapshots.",
+        "basis_one": "Based on {{count}} snapshot.",
+        "basis_other": "Based on {{count}} snapshots.",
         "help": "When the exact day is not known, you see the two snapshots it happened between. Anything that started and ended between two snapshots cannot be seen.",
         "between": "Between {{from}} and {{to}}",
         "by": "By {{date}}",
@@ -326,21 +327,21 @@
     },
     "snapshots": {
         "title": "Snapshots",
-        "help": "Keep the zips you downloaded from Instagram: if the browser clears its data, just add them again.",
+        "help": "Keep the zips you downloaded from Instagram: if the browser clears its data, just open them again.",
         "date": "Date",
         "format": "Format",
         "file": "File",
         "remove": "Remove the snapshot of {{date}}",
         "removed": "Snapshot of {{date}} removed.",
-        "confirmRemove": "Remove the snapshot of {{date}} from the app?\n\nThe zip on your device is not touched: if you add it again, the snapshot comes back."
+        "confirmRemove": "Remove the snapshot of {{date}} from the app?\n\nThe zip on your device is not touched: if you open it again, the snapshot comes back."
     },
     "removeAll": {
         "button": "Remove all",
         "title": "All snapshots will be removed from the app",
         "text_one": "You are about to remove {{count}} snapshot of @{{account}} from the data saved in this browser.",
         "text_other": "You are about to remove {{count}} snapshots of @{{account}} from the data saved in this browser.",
-        "files": "The zips on your device are not touched: if you add them again, the snapshots come back.",
-        "markers": "Markers and notes stay saved: you will find them again when you add a snapshot of this account.",
+        "files": "The zips on your device are not touched: if you open them again, the snapshots come back.",
+        "markers": "Markers and notes stay saved: you will find them again when you open a snapshot of this account.",
         "undo": "You can undo right after, from the message that appears.",
         "cancel": "Keep them",
         "confirm": "Remove all snapshots",
@@ -348,10 +349,10 @@
         "undone": "The snapshots of @{{account}} are back."
     },
     "import": {
-        "added_one": "{{count}} new snapshot loaded.",
-        "added_other": "{{count}} new snapshots loaded.",
-        "known_one": "{{count}} snapshot was already loaded.",
-        "known_other": "{{count}} snapshots were already loaded.",
+        "added_one": "{{count}} new snapshot read.",
+        "added_other": "{{count}} new snapshots read.",
+        "known_one": "{{count}} snapshot was already there.",
+        "known_other": "{{count}} snapshots were already there.",
         "markers": "Changes read from the markers file: {{count}}.",
         "markersKnown": "Markers were already up to date.",
         "ignored_one": "{{count}} zip ignored because its name does not start with \"instagram-\".",
@@ -359,7 +360,7 @@
         "nothing": "No snapshots found. The zips downloaded from Instagram are needed.",
         "skipped_one": "{{file}}: {{count}} entry could not be read.",
         "skipped_other": "{{file}}: {{count}} entries could not be read.",
-        "notMarkers": "{{file}} is not a markers file. For exports, load the zip itself.",
+        "notMarkers": "{{file}} is not a markers file. For exports, open the zip itself.",
         "notSupported": "{{file}} is neither a zip nor a markers file."
     },
     "error": {

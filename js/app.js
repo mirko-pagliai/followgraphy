@@ -45,8 +45,8 @@
             });
         };
 
-        $('#load-folder').on('click', () => $('#folder-input').trigger('click'));
-        $('#load-files').on('click', () => $('#files-input').trigger('click'));
+        $('#open-files').on('click', () => $('#files-input').trigger('click'));
+        $('#open-folder').on('click', () => $('#folder-input').trigger('click'));
         $('#menu-toggle').on('click', () => toggleMenu($('#menu').hasClass('d-none')));
         pick('#folder-input', true);
         pick('#files-input', false);

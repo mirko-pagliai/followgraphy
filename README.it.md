@@ -16,7 +16,7 @@ Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip
 
 - **Elenchi:** chi non ricambia, chi ti segue e tu no, reciproci, richieste in attesa. In ogni elenco puoi cercare, ordinare e filtrare per marcatore, e in "Non ricambiano" nascondere gli account che segui da poco.
 - **Confronto tra due snapshot:** chi ti ha defollowato, nuovi follower, chi ti ha riseguito, chi non segui più.
-- **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti gli snapshot caricati. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
+- **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti i tuoi snapshot. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
 - **Andamento:** due grafici. Quanti giorni ci mettono gli account a ricambiare, per sapere quanto aspettare prima di decidere che qualcuno non lo fa, e i nuovi follower per settimana o mese.
 - **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti. Puoi selezionare più account, o tutti quelli che corrispondono a ricerca e filtri, e marcarli insieme.
 - **Esportazione in CSV:** ogni elenco si può salvare in un file per Excel e altri fogli di calcolo, con link al profilo, data, marcatore e nota. Contiene tutti gli account che corrispondono a ricerca e filtri.
@@ -36,9 +36,9 @@ Se preferisci una copia sul tuo computer, che funziona anche offline:
 
 1. Apri le [release](https://github.com/mirko-pagliai/followgraphy/releases) e, sotto "Assets" della più recente, scarica lo zip il cui nome comincia con `followgraphy-`.
 2. Decomprimilo e apri `index.html` con un doppio clic.
-3. Per tenere insieme tutti gli zip di Instagram, mettili nella cartella `snapshots`, che serve a questo, e selezionala con **Carica cartella**.
+3. Per tenere insieme tutti gli zip di Instagram, mettili nella cartella `snapshots`, che serve a questo, e selezionala con **Apri cartella**.
 
-Il sito e la copia scaricata tengono dati separati: quello che carichi in uno non compare nell'altra.
+Il sito e la copia scaricata tengono dati separati: quello che apri in uno non compare nell'altra.
 
 ## Privacy
 

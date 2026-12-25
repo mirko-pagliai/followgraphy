@@ -4,8 +4,8 @@
         "auto": "Auto"
     },
     "action": {
-        "loadFolder": "Carica cartella",
-        "addFiles": "Aggiungi file",
+        "openFiles": "Apri file",
+        "openFolder": "Apri cartella",
         "exportMarkers": "Esporta marcatori",
         "undo": "Annulla",
         "close": "Chiudi",
@@ -24,7 +24,8 @@
         "nav": "Elenchi",
         "menu": "Elenchi e snapshot",
         "folderInput": "Cartella degli snapshot",
-        "filesInput": "Zip o file dei marcatori"
+        "filesInput": "Zip o file dei marcatori",
+        "local": "I file restano sul tuo dispositivo"
     },
     "footer": {
         "license": "Licenza MIT",
@@ -37,7 +38,7 @@
         "manage": "Gestione"
     },
     "welcome": {
-        "title": "Carica il primo snapshot",
+        "title": "Apri il tuo primo snapshot",
         "step1": "Esporta i tuoi follower da Instagram in formato JSON (se non sai come fare, consulta la {{guide}}).",
         "step2": "Scarica lo zip sul tuo dispositivo, senza decomprimerlo.",
         "step3": "Premi {{button}} e seleziona lo zip.",
@@ -55,7 +56,7 @@
         "unchanged": "invariati",
         "alerts": "Da vedere",
         "compared": "Snapshot del {{date}}, confrontato con quello del {{base}}.",
-        "single": "Snapshot del {{date}}. Aggiungine un altro per vedere chi ti ha defollowato."
+        "single": "Snapshot del {{date}}. Aprine un altro per vedere chi ti ha defollowato."
     },
     "alert": {
         "whitelistLost_one": "{{count}} account in whitelist non ti segue più",
@@ -179,7 +180,7 @@
         "markers_other": "{{count}} marcatori",
         "notes_one": "{{count}} nota",
         "notes_other": "{{count}} note",
-        "files": "Ricaricare un file di marcatori esportato in precedenza non li farà tornare.",
+        "files": "Riaprire un file di marcatori esportato in precedenza non li farà tornare.",
         "undo": "Puoi annullare solo subito dopo, dal messaggio che compare. Quando il messaggio sparisce, o chiudi la pagina, sono persi per sempre.",
         "cancel": "Non rimuovere",
         "confirm": "Rimuovi tutti i marcatori e le note",
@@ -277,9 +278,9 @@
         "profile": "Apri @{{username}} su Instagram",
         "instagram": "Apri su Instagram",
         "title": "Storia",
-        "empty": "Questo account non è in nessuno degli snapshot caricati.",
-        "basis_one": "Ricostruita da {{count}} snapshot caricato.",
-        "basis_other": "Ricostruita da {{count}} snapshot caricati.",
+        "empty": "Questo account non è in nessuno dei tuoi snapshot.",
+        "basis_one": "Ricostruita da {{count}} snapshot.",
+        "basis_other": "Ricostruita da {{count}} snapshot.",
         "help": "Quando il giorno esatto non si conosce, vedi i due snapshot tra cui è successo. Ciò che è iniziato e finito tra due snapshot non si può vedere.",
         "between": "Tra il {{from}} e il {{to}}",
         "by": "Entro il {{date}}",
@@ -326,21 +327,21 @@
     },
     "snapshots": {
         "title": "Snapshot",
-        "help": "Conserva gli zip scaricati da Instagram: se il browser cancella i suoi dati, basta aggiungerli di nuovo.",
+        "help": "Conserva gli zip scaricati da Instagram: se il browser cancella i suoi dati, basta riaprirli.",
         "date": "Data",
         "format": "Formato",
         "file": "File",
         "remove": "Rimuovi lo snapshot del {{date}}",
         "removed": "Snapshot del {{date}} rimosso.",
-        "confirmRemove": "Rimuovere dall'app lo snapshot del {{date}}?\n\nLo zip sul tuo dispositivo non viene toccato: se lo aggiungi di nuovo, lo snapshot torna."
+        "confirmRemove": "Rimuovere dall'app lo snapshot del {{date}}?\n\nLo zip sul tuo dispositivo non viene toccato: se lo riapri, lo snapshot torna."
     },
     "removeAll": {
         "button": "Rimuovi tutti",
         "title": "Tutti gli snapshot verranno rimossi dall'app",
         "text_one": "Stai per rimuovere {{count}} snapshot di @{{account}} dai dati salvati in questo browser.",
         "text_other": "Stai per rimuovere {{count}} snapshot di @{{account}} dai dati salvati in questo browser.",
-        "files": "Gli zip sul tuo dispositivo non vengono toccati: se li aggiungi di nuovo, gli snapshot tornano.",
-        "markers": "I marcatori e le note restano salvati: li ritrovi quando aggiungi di nuovo uno snapshot di questo account.",
+        "files": "Gli zip sul tuo dispositivo non vengono toccati: se li riapri, gli snapshot tornano.",
+        "markers": "I marcatori e le note restano salvati: li ritrovi quando riapri uno snapshot di questo account.",
         "undo": "Puoi annullare subito dopo, dal messaggio che compare.",
         "cancel": "Non rimuovere",
         "confirm": "Rimuovi tutti gli snapshot",
@@ -348,8 +349,8 @@
         "undone": "Gli snapshot di @{{account}} sono stati ripristinati."
     },
     "import": {
-        "added_one": "{{count}} nuovo snapshot caricato.",
-        "added_other": "{{count}} nuovi snapshot caricati.",
+        "added_one": "{{count}} nuovo snapshot letto.",
+        "added_other": "{{count}} nuovi snapshot letti.",
         "known_one": "{{count}} snapshot era già presente.",
         "known_other": "{{count}} snapshot erano già presenti.",
         "markers": "Modifiche lette dal file dei marcatori: {{count}}.",
@@ -359,7 +360,7 @@
         "nothing": "Nessuno snapshot trovato. Servono gli zip scaricati da Instagram.",
         "skipped_one": "{{file}}: {{count}} voce non letta.",
         "skipped_other": "{{file}}: {{count}} voci non lette.",
-        "notMarkers": "{{file}} non è un file di marcatori. Per gli export carica direttamente lo zip.",
+        "notMarkers": "{{file}} non è un file di marcatori. Per gli export apri direttamente lo zip.",
         "notSupported": "{{file}} non è uno zip né un file di marcatori."
     },
     "error": {

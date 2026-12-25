@@ -2,7 +2,7 @@
 
 FollowGraphy confronta gli export del tuo account Instagram: ognuno è uno snapshot dei tuoi follower e degli account che segui, nel giorno in cui l'hai chiesto.
 
-## Carica il tuo primo snapshot
+## Apri il tuo primo snapshot
 
 Da computer, nel browser:
 
@@ -23,19 +23,19 @@ Da computer, nel browser:
    ![Il riepilogo con Follower e persone/Pagine seguite, Sempre e JSON (in inglese)](../img/guide/confirm-export.png)
 
 8. scarica l'archivio in formato zip sul tuo dispositivo, senza decomprimerlo;
-9. premi **Aggiungi file** e seleziona lo zip.
+9. premi **Apri file** e seleziona lo zip.
 
 Hai quattro giorni di tempo per scaricare l'archivio. Il browser può parlare di "caricamento": i file vengono solo letti e restano sul tuo dispositivo.
 
 Se non cambi l'intervallo di date, Instagram esporta solo l'ultimo anno. Al posto di JSON va bene anche HTML, con qualche [limite](#limiti). Funziona anche un export con tutti i tuoi dati, fino a 500 MB: il resto viene ignorato.
 
-## Aggiungere altri snapshot
+## Aprire altri snapshot
 
-Ripeti l'esportazione e aggiungi il nuovo zip allo stesso modo. Puoi anche selezionarne più di uno, oppure trascinarli sulla pagina.
+Ripeti l'esportazione e apri il nuovo zip allo stesso modo. Puoi anche selezionarne più di uno, oppure trascinarli sulla pagina.
 
-Se raccogli gli zip in una cartella, premi **Carica cartella** e selezionala: vengono letti tutti insieme, e gli snapshot che hai già non vengono duplicati. In questo caso non rinominare gli zip, perché l'app li riconosce dal nome. Chi ha scaricato l'app ha già una cartella apposta, **snapshots**.
+Se raccogli gli zip in una cartella, premi **Apri cartella** e selezionala: vengono letti tutti insieme, e gli snapshot che hai già non vengono duplicati. In questo caso non rinominare gli zip, perché l'app li riconosce dal nome. Chi ha scaricato l'app ha già una cartella apposta, **snapshots**.
 
-Quello che hai caricato resta lì anche la prossima volta che apri l'app, nello stesso browser.
+Gli snapshot che hai aperto restano lì anche la prossima volta che apri l'app, nello stesso browser.
 
 ## Confrontare due snapshot
 
@@ -52,13 +52,13 @@ Snapshot, marcatori e impostazioni sono salvati nel browser che stai usando, e d
 **Ogni browser ha i propri dati.** Non li trovi in un altro browser, in un altro profilo dello stesso browser o su un altro dispositivo. Nemmeno l'app online e una copia scaricata li condividono. Per portarli con te:
 
 1. Nel primo apri **Marcatori** e premi **Esporta marcatori**.
-2. Nell'altro carica gli stessi zip e il file dei marcatori appena esportato.
+2. Nell'altro apri gli stessi zip e il file dei marcatori appena esportato.
 
 In una finestra privata i dati si perdono quando la chiudi.
 
 Se i dati del browser vengono cancellati:
 
-- **Gli snapshot** tornano ricaricando gli zip, quindi conservali.
+- **Gli snapshot** tornano riaprendo gli zip, quindi conservali.
 - **I marcatori** tornano solo se li hai esportati. Tieni il file nella stessa cartella degli zip: viene letto insieme a loro. Se ci sono più file, per ogni account vale la modifica più recente.
 
 Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcatori e le note dell'account mostrato vanno persi, e i vecchi file di marcatori non li fanno tornare. Poi esporta di nuovo i marcatori: se in seguito i dati del browser vengono cancellati, è il nuovo file a tenerli rimossi.

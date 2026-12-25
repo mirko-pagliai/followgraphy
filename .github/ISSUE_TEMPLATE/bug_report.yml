@@ -18,7 +18,7 @@ body:
       label: What did you do?
       description: List the steps that lead to the problem, one per line. Use invented usernames if you need an example.
       placeholder: |
-        1. I opened index.html and loaded the snapshots folder
+        1. I opened index.html and then the snapshots folder
         2. I opened the "Not following back" page
         3. I pressed ...
     validations:

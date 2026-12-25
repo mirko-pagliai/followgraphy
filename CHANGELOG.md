@@ -6,6 +6,7 @@
 - All the snapshots of an account can be removed at once, with an undo. Markers and the zips on your device stay.
 - After exporting the markers, the message says to keep the file with your zips, without naming a folder that only the downloaded copy has.
 - The guide always opens from its link on the first page.
+- "Open files" and "Open folder" replace "Add files" and "Load folder", and a line next to them says that files stay on your device: nothing was ever uploaded, and now the words say so too.
 
 ## 1.0.0-beta1
 

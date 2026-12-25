@@ -58,7 +58,7 @@ test('follows the language of the app', async ({ app, page }) => {
     await app.main.getByRole('link', { name: 'guide', exact: true }).click();
     await page.getByLabel('Language').selectOption('Italiano');
     await expect(title(app, 'Guida')).toBeVisible();
-    await expect(title(app, 'Carica il tuo primo snapshot')).toBeVisible();
+    await expect(title(app, 'Apri il tuo primo snapshot')).toBeVisible();
 });
 
 test('opens even when the page is drawn again right after the click', async ({ app, page }) => {

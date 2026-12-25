@@ -36,11 +36,11 @@ class AppPage {
         await this.ready();
     }
 
-    /** Presses "Add files" and picks the given files. */
+    /** Presses "Open files" and picks the given files. */
     async add(...files) {
         const chooser = this.page.waitForEvent('filechooser');
 
-        await this.page.getByRole('banner').getByRole('button', { name: 'Add files' }).click();
+        await this.page.getByRole('banner').getByRole('button', { name: 'Open files' }).click();
         await (await chooser).setFiles(files);
         await base.expect(this.notice).not.toContainText('Reading files');
     }
@@ -48,7 +48,7 @@ class AppPage {
     /** The two snapshots most tests start from. */
     async addSnapshots() {
         await this.add(await data.earlier(), await data.later());
-        await base.expect(this.notice).toContainText('2 new snapshots loaded.');
+        await base.expect(this.notice).toContainText('2 new snapshots read.');
     }
 
     menuItem(title) {

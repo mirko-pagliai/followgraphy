@@ -68,8 +68,8 @@ test('detects the language from the browser preferences', () => {
 
 test('picks plural forms and formats numbers', () => {
     App.i18n.use('it');
-    assert.equal(App.i18n.t('import.added', { count: 1 }), '1 nuovo snapshot caricato.');
-    assert.equal(App.i18n.t('import.added', { count: 12345 }), '12.345 nuovi snapshot caricati.');
+    assert.equal(App.i18n.t('import.added', { count: 1 }), '1 nuovo snapshot letto.');
+    assert.equal(App.i18n.t('import.added', { count: 12345 }), '12.345 nuovi snapshot letti.');
     App.i18n.use('en');
     assert.equal(App.i18n.t('list.count', { count: 1 }), '1 account');
     assert.equal(App.i18n.t('list.count', { count: 2 }), '2 accounts');

@@ -30,13 +30,13 @@
         const $steps = el('ol', 'mb-4').append(
             el('li', 'mb-2').append(withElements('welcome.step1', { guide: $guide })),
             el('li', 'mb-2', t('welcome.step2')),
-            el('li', 'mb-2').append(withElements('welcome.step3', { button: el('strong', '', t('action.addFiles')) }))
+            el('li', 'mb-2').append(withElements('welcome.step3', { button: el('strong', '', t('action.openFiles')) }))
         );
 
         $main.append(el('section', 'welcome mx-auto my-4').append(
             el('h2', 'h3 mb-3', t('welcome.title')),
             $steps,
-            button(t('action.addFiles'), 'btn btn-primary', 'file-earmark-plus').on('click', () => $('#files-input').trigger('click')),
+            button(t('action.openFiles'), 'btn btn-primary', 'file-earmark').on('click', () => $('#files-input').trigger('click')),
             el('p', 'text-body-secondary mt-3').append(withElements('welcome.privacy', { local: el('strong', '', t('welcome.local')) }))
         ));
     }
