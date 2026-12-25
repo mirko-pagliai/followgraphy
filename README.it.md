@@ -4,11 +4,13 @@
 
 Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip di "Esporta le tue informazioni".
 
-FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel browser. Non richiede webserver, installazione o password di Instagram e non invia i tuoi dati da nessuna parte: vedi [Privacy](#privacy).
+*FollowGraphy* funziona interamente nel tuo browser: non invia i tuoi dati da nessuna parte e li mantiene sul tuo dispositivo. Non richiede installazioni, registrazioni o creazioni di account e non utilizza le credenziali del tuo account Instagram (vedi [Privacy](#privacy)).
+
+*FollowGraphy* nasce perché molti siti e app simili offrono gratis solo le funzioni di base e fanno pagare le altre, possono chiedere di inviare i propri dati e lavorano su uno o due snapshot alla volta. Qui tutte le funzioni sono gratuite, i dati non lasciano il tuo dispositivo e puoi conservare tutti gli snapshot che vuoi e confrontarli tra loro.
 
 È gratuita e open source: chiunque può usarla, studiarla, modificarla e condividerla, secondo la [licenza MIT](LICENSE).
 
-**FollowGraphy non è affiliata a Instagram o Meta.**
+***FollowGraphy* non è affiliata a Instagram o Meta.**
 
 ![Riepilogo con dati inventati](docs/screenshot-it.png)
 
@@ -16,7 +18,7 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 
 - **Elenchi:** chi non ricambia, chi ti segue e tu no, reciproci, richieste in attesa. In ogni elenco puoi cercare, ordinare e filtrare per marcatore, e in "Non ricambiano" nascondere gli account che segui da poco.
 - **Confronto tra due snapshot:** chi ti ha defollowato, nuovi follower, chi ti ha riseguito, chi non segui più.
-- **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti gli snapshot caricati. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
+- **Storia di un account:** clicca uno username per vedere quando quell'account ti ha seguito, quando ha smesso e se è tornato, in base a tutti i tuoi snapshot. Se il giorno esatto non si conosce, vedi i due snapshot tra cui è successo.
 - **Andamento:** due grafici. Quanti giorni ci mettono gli account a ricambiare, per sapere quanto aspettare prima di decidere che qualcuno non lo fa, e i nuovi follower per settimana o mese.
 - **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti. Puoi selezionare più account, o tutti quelli che corrispondono a ricerca e filtri, e marcarli insieme.
 - **Esportazione in CSV:** ogni elenco si può salvare in un file per Excel e altri fogli di calcolo, con link al profilo, data, marcatore e nota. Contiene tutti gli account che corrispondono a ricerca e filtri.
@@ -30,16 +32,19 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 
 ## Per iniziare
 
-1. Scarica questo repository e decomprimilo.
-2. Apri `index.html` con un doppio clic.
-3. Segui i passi sulla pagina. La **guida**, che trovi lì, mostra come esportare i follower da Instagram.
-4. Per tenere insieme tutti gli zip, mettili nella cartella `snapshots`, che serve a questo, e selezionala con **Carica cartella**. Git ignora quello che ci metti.
+**Apri [*FollowGraphy*](https://mirko-pagliai.github.io/followgraphy/)** e segui i passi sulla pagina. La [guida](docs/guide.it.md), che trovi anche lì, mostra come esportare i follower da Instagram.
 
-Puoi leggere la [guida](docs/guide.it.md) anche qui. Spiega pure [dove sono i dati](docs/guide.it.md#dove-sono-i-dati) e quali sono i [limiti](docs/guide.it.md#limiti).
+Se preferisci una copia sul tuo computer, che funziona anche offline:
+
+1. Apri le [release](https://github.com/mirko-pagliai/followgraphy/releases) e, sotto "Assets" della più recente, scarica lo zip il cui nome comincia con `followgraphy-`.
+2. Decomprimilo e apri `index.html` con un doppio clic.
+3. Per tenere insieme tutti gli zip di Instagram, mettili nella cartella `snapshots`, che serve a questo, e selezionala con **Apri cartella**.
+
+Il sito e la copia scaricata tengono dati separati: quello che apri in uno non compare nell'altra.
 
 ## Privacy
 
-FollowGraphy lavora solo sul tuo dispositivo: non invia nulla, non raccoglie statistiche, non ti traccia e non chiede mai la password di Instagram. La [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` fa sì che il browser blocchi le connessioni a qualsiasi server.
+*FollowGraphy* lavora solo sul tuo dispositivo: non invia nulla, non raccoglie statistiche, non ti traccia e non chiede mai la password di Instagram. La [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` fa sì che il browser blocchi le connessioni a qualsiasi server.
 
 La guida spiega anche [da cosa non può proteggerti](docs/guide.it.md#privacy).
 
@@ -51,6 +56,6 @@ Vuoi contribuire con codice o traduzioni? Leggi [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## Licenza
 
-FollowGraphy è software gratuito e open source, distribuito con [licenza MIT](LICENSE). Puoi usarla, modificarla e ridistribuirla, anche a fini commerciali, purché conservi la nota di copyright e la licenza. È fornita senza garanzie.
+*FollowGraphy* è software gratuito e open source, distribuito con [licenza MIT](LICENSE). Puoi usarla, modificarla e ridistribuirla, anche a fini commerciali, purché conservi la nota di copyright e la licenza. È fornita senza garanzie.
 
 La cartella `lib` contiene librerie di terze parti, anch'esse open source: Bootstrap, Bootstrap Icons, jQuery (slim) e JSZip, ciascuna con la propria licenza.

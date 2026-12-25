@@ -7,11 +7,11 @@ test('changes language and remembers it', async ({ app, page }) => {
     await page.getByLabel('Language').selectOption('Italiano');
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'it');
-    await expect(page.getByRole('button', { name: 'Carica cartella' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Apri cartella' })).toBeVisible();
     await app.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'it');
     await page.locator('#language').selectOption('auto');
-    await expect(page.getByRole('button', { name: 'Load folder' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open folder' })).toBeVisible();
 });
 
 test.describe('in an Italian browser', () => {

@@ -6,8 +6,8 @@
 
     const t = App.i18n.t;
     const { STATUSES, state, loaded, compute, checkOf } = App.page;
-    const { ICONS, el, icon, button, toggleClass, badge } = App.elements;
-    const { notify, reportFailure } = App.notices;
+    const { ICONS, el, button, toggleClass, badge } = App.elements;
+    const { notify, reportFailure, confirmRemoval } = App.notices;
     const { focusMain, go } = App.navigation;
 
     // Tone of the automatic check on "to unfollow" markers, by outcome.
@@ -110,21 +110,13 @@
         });
     }
 
-    /**
-     * Asks before removing all markers. The native dialog keeps the focus inside
-     * and closes with Esc. The harmless button has the focus, so Enter alone removes nothing.
-     *
-     * @type {MarkingModule['confirmClearMarkers']}
-     */
+    /** @type {MarkingModule['confirmClearMarkers']} */
     function confirmClearMarkers() {
         const account = state.account;
         const records = App.markers.active(account);
         const marked = records.filter((item) => item.status).length;
         const notes = records.filter((item) => item.note).length;
-        const $dialog = el('dialog', 'confirm bg-body text-body border border-danger rounded-3 shadow p-0')
-            .attr({ role: 'alertdialog', 'aria-labelledby': 'confirm-title', 'aria-describedby': 'confirm-text' });
         const $counts = el('ul', 'fw-semibold');
-        const close = () => $dialog[0].close();
 
         if (marked) {
             el('li', '', t('clear.markers', { count: marked })).appendTo($counts);
@@ -134,25 +126,18 @@
             el('li', '', t('clear.notes', { count: notes })).appendTo($counts);
         }
 
-        $dialog.append(
-            el('h2', 'h5 bg-danger-subtle text-danger-emphasis p-3 mb-0')
-                .attr('id', 'confirm-title')
-                .append(icon('exclamation-triangle'), ' ', document.createTextNode(t('clear.title'))),
-            el('div', 'p-3 pb-0').attr('id', 'confirm-text').append(
+        confirmRemoval({
+            title: t('clear.title'),
+            content: [
                 el('p', 'text-break mb-2', t('clear.text', { account: account })),
                 $counts,
                 el('p', '', t('clear.files')),
                 el('p', '', t('clear.undo'))
-            ),
-            el('div', 'd-flex flex-wrap justify-content-end gap-2 p-3').append(
-                button(t('clear.cancel')).attr('autofocus', '').on('click', close),
-                button(t('clear.confirm'), 'btn btn-danger', 'trash').on('click', () => {
-                    close();
-                    clearMarkers(account).catch(reportFailure);
-                })
-            )
-        ).on('close', () => $dialog.remove()).appendTo(document.body);
-        $dialog[0].showModal();
+            ],
+            cancel: t('clear.cancel'),
+            confirm: t('clear.confirm'),
+            action: () => clearMarkers(account)
+        });
     }
 
     /**

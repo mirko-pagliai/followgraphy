@@ -81,9 +81,9 @@
             });
         },
 
-        remove(store, key) {
+        remove(store, keys) {
             return run(store, 'readwrite', (target) => {
-                target.delete(key);
+                keys.forEach((key) => target.delete(key));
             });
         }
     };

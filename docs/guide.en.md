@@ -2,7 +2,7 @@
 
 FollowGraphy compares the exports of your Instagram account: each one is a snapshot of your followers and of the accounts you follow, on the day you asked for it.
 
-## Load your first snapshot
+## Open your first snapshot
 
 From a computer, in the browser:
 
@@ -23,19 +23,19 @@ From a computer, in the browser:
    ![Confirm your export, with Followers and following, All time and JSON](../img/guide/confirm-export.png)
 
 8. Download the zip archive to your device, without unzipping it.
-9. Press **Add files** and select the zip.
+9. Press **Open files** and select the zip.
 
 You have four days to download the archive. The browser may talk about "uploading": the files are only read, and stay on your device.
 
 If you do not change the date range, Instagram exports only the last year. HTML works too instead of JSON, with some [limits](#limits). An export with all your data also works, up to 500 MB: the rest is ignored.
 
-## Add more snapshots
+## Open more snapshots
 
-Repeat the export and add the new zip in the same way. You can also select more than one, or drop them on the page.
+Repeat the export and open the new zip in the same way. You can also select more than one, or drop them on the page.
 
-If you collect the zips in a folder, press **Load folder** and select it: they are read all together, and the snapshots you already have are not duplicated. In this case do not rename the zips, because the app recognizes them by their name. If you downloaded the app, there is already a folder for them, **snapshots**.
+If you collect the zips in a folder, press **Open folder** and select it: they are read all together, and the snapshots you already have are not duplicated. In this case do not rename the zips, because the app recognizes them by their name. If you downloaded the app, there is already a folder for them, **snapshots**.
 
-What you loaded is still there the next time you open the app, in the same browser.
+The snapshots you opened are still there the next time you open the app, in the same browser.
 
 ## Compare two snapshots
 
@@ -52,13 +52,13 @@ Snapshots, markers and settings are saved in the browser you are using, and nowh
 **Each browser has its own data.** You will not find it in another browser, in another profile of the same browser or on another device. The online app and a downloaded copy do not share it either. To bring it over:
 
 1. In the first one, open **Markers** and press **Export markers**.
-2. In the other one, load the same zips and the markers file you just exported.
+2. In the other one, open the same zips and the markers file you just exported.
 
 In a private window, data is lost when you close it.
 
 If the browser data is cleared:
 
-- **Snapshots** come back by loading the zips again, so keep them.
+- **Snapshots** come back by opening the zips again, so keep them.
 - **Markers** come back only if you exported them. Keep the file in the same folder as the zips: it is read together with them. With several files, the most recent change to each account wins.
 
 To start over, open **Markers** and press **Remove all**: markers and notes of the account shown are lost, and older markers files do not bring them back. Then export the markers again: if the browser data is cleared later, the new file is what keeps them removed.

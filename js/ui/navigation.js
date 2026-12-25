@@ -75,6 +75,22 @@
         openAddress();
     }
 
+    /**
+     * Makes a link open a view at once. On its own the link only changes the address, and the
+     * view follows later: a page drawn in between would put the old address back.
+     * It still works as a link, for example to open the app in a new tab.
+     *
+     * @type {NavigationModule['opensView']}
+     */
+    function opensView($link, view) {
+        return $link.on('click', (/** @type {JQuery.ClickEvent} */ event) => {
+            if (!event.ctrlKey && !event.metaKey && !event.shiftKey) {
+                event.preventDefault();
+                go(view);
+            }
+        });
+    }
+
     App.navigation = {
         viewInAddress: viewInAddress,
         setView: setView,
@@ -82,6 +98,7 @@
         focusMain: focusMain,
         showSection: showSection,
         openAddress: openAddress,
-        go: go
+        go: go,
+        opensView: opensView
     };
 }(globalThis.App, jQuery));

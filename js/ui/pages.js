@@ -9,10 +9,10 @@
     const { state, accountSnapshots, loaded, compute, checkOf, matchesFilter } = App.page;
     const { ROW_CLASS, ICONS, formatOf, dayLabel, el, icon, button, badge, heading, isDeleted } = App.elements;
     const { notify, reportFailure } = App.notices;
-    const { go } = App.navigation;
+    const { go, opensView } = App.navigation;
     const { CHECK_TONES, confirmClearMarkers } = App.marking;
     const { renderList } = App.list;
-    const { exportMarkers, removeSnapshot } = App.files;
+    const { exportMarkers, removeSnapshot, confirmRemoveSnapshots } = App.files;
 
     /**
      * A message whose placeholders are replaced by elements, such as a link inside a sentence.
@@ -26,17 +26,17 @@
 
     /** @type {PagesModule['renderWelcome']} */
     function renderWelcome($main) {
-        const $guide = el('a', '', t('welcome.guide')).attr('href', '#guide');
+        const $guide = opensView(el('a', '', t('welcome.guide')).attr('href', '#guide'), 'guide');
         const $steps = el('ol', 'mb-4').append(
             el('li', 'mb-2').append(withElements('welcome.step1', { guide: $guide })),
             el('li', 'mb-2', t('welcome.step2')),
-            el('li', 'mb-2').append(withElements('welcome.step3', { button: el('strong', '', t('action.addFiles')) }))
+            el('li', 'mb-2').append(withElements('welcome.step3', { button: el('strong', '', t('action.openFiles')) }))
         );
 
         $main.append(el('section', 'welcome mx-auto my-4').append(
             el('h2', 'h3 mb-3', t('welcome.title')),
             $steps,
-            button(t('action.addFiles'), 'btn btn-primary', 'file-earmark-plus').on('click', () => $('#files-input').trigger('click')),
+            button(t('action.openFiles'), 'btn btn-primary', 'file-earmark').on('click', () => $('#files-input').trigger('click')),
             el('p', 'text-body-secondary mt-3').append(withElements('welcome.privacy', { local: el('strong', '', t('welcome.local')) }))
         ));
     }
@@ -242,6 +242,7 @@
 
         $main.append(
             heading('snapshots', t('snapshots.title'), t('snapshots.help')),
+            el('div', 'mb-3').append(button(t('removeAll.button'), 'btn btn-outline-danger', 'trash').on('click', confirmRemoveSnapshots)),
             el('div', 'table-responsive').append(el('table', 'table table-hover align-middle').append(el('thead').append($head), $body))
         );
     }

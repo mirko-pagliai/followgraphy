@@ -15,7 +15,8 @@ Issues, pull requests and comments must be in English.
 ## Pull requests
 
 - For anything larger than a small fix, open an issue first.
-- One topic per pull request, based on `main`.
+- One topic per pull request, from `develop` and into `develop`: `main` only receives what is ready for a release.
+- Changes that could affect the whole app get their own branch from `develop`, named `develop-` and a short description, such as `develop-charts`.
 - Run the tests, ESLint and the type check when you change the code, and add or update tests when it makes sense.
 - Use only invented data in code, tests and screenshots.
 - The app must keep working offline, opened with a double click: no web server, no CDN and no network requests.
@@ -59,7 +60,7 @@ npm run test:ui
 
 `npm run test:ui -- --headed` shows the browser while they run. After a new version of Playwright, install the browser again.
 
-GitHub runs all the tests, ESLint and the type check on pull requests, on `main` and on the branches whose name starts with `main-`, when the files they read change.
+GitHub runs all the tests, ESLint and the type check on pull requests, on `main`, on `develop` and on the branches whose name starts with `develop-`, when the files they read change.
 
 | Path | Content |
 |---|---|
@@ -92,7 +93,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `js/ui/elements.js` | Icons, buttons, badges and other building blocks |
 | `js/ui/notices.js` | Messages at the top of the page |
 | `js/ui/navigation.js` | Moving between the views |
-| `js/ui/files.js` | Loading files, exporting markers and lists, removing snapshots |
+| `js/ui/files.js` | Reading files, exporting markers and lists, removing snapshots |
 | `js/ui/marking.js` | Marker buttons, notes and their undo |
 | `js/ui/history.js` | Dialog with the history of an account |
 | `js/ui/list.js` | Lists of accounts: search, filters, order and selection |
@@ -143,12 +144,22 @@ The tests also check that `js/locales.js` is up to date and that every text used
 
 ## Releases
 
+For transparency and insight into our release cycle and to maintain backward compatibility, *FollowGraphy* will be maintained under the [Semantic Versioning guidelines](https://semver.org).
+
+Here, backward compatibility means that a new version keeps working with the data saved in the browser and with the markers files exported by the earlier ones. A change that breaks this needs a new major version.
+
 Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
 
-1. Write the new version in `VERSION`, and nowhere else.
-2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta1`. The tests fail if the latest entry is not about the version in `VERSION`.
+Right after a release, prepare the next version on `develop`:
+
+1. Write its number in `VERSION`, and nowhere else.
+2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta2`. The tests fail if the latest entry is not about the version in `VERSION`, or is empty.
 3. Commit and push: the [Git hook](#generated-files) updates the version shown in the app.
-4. Publish the release, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta1`. Leave the description empty: the workflow replaces it.
+
+From then on, add to that entry every change that matters to those who use the app. When `develop` is ready:
+
+1. Open a pull request from `develop` to `main`. When the tests pass, merge it with a merge commit, not with a squash or a rebase, and keep `develop`: the two branches go on sharing the same history.
+2. Publish the release from `main`, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta2`. Leave the description empty: the workflow replaces it.
 
 If the tag is wrong, or the changelog has no entry for the version, the workflow stops before changing the release and the site.
 

@@ -7,14 +7,25 @@ const data = require('./data.js');
 const total = (app, title) => app.main.locator('.totals .card').filter({ hasText: title });
 
 test('without data it explains how to start', async ({ app, page }) => {
-    await expect(app.main.getByRole('heading', { name: 'Load your first snapshot' })).toBeVisible();
+    await expect(app.main.getByRole('heading', { name: 'Open your first snapshot' })).toBeVisible();
     await expect(app.nav).toBeHidden();
 
     const chooser = page.waitForEvent('filechooser');
 
-    await app.main.getByRole('button', { name: 'Add files' }).click();
+    await app.main.getByRole('button', { name: 'Open files' }).click();
     await (await chooser).setFiles([await data.later()]);
     await expect(app.main).toContainText('Snapshot of 20/09/2026.');
+});
+
+test('always says that files stay on the device', async ({ app, page }) => {
+    const line = page.getByRole('banner').getByText('Files stay on your device');
+
+    await expect(line).toBeVisible();
+    await app.addSnapshots();
+    await app.show('Mutuals');
+    await expect(line).toBeVisible();
+    await app.show('Guide');
+    await expect(line).toBeVisible();
 });
 
 test('loads JSON zips and compares them', async ({ app }) => {
@@ -48,11 +59,11 @@ test('loads a folder, ignoring what is not an export', async ({ app, page }, tes
 
     const chooser = page.waitForEvent('filechooser');
 
-    await page.getByRole('banner').getByRole('button', { name: 'Load folder' }).click();
+    await page.getByRole('banner').getByRole('button', { name: 'Open folder' }).click();
     await (await chooser).setFiles(folder);
 
     await expect(app.notice.locator('p')).toHaveText([
-        '1 new snapshot loaded.',
+        '1 new snapshot read.',
         '1 zip ignored because its name does not start with "instagram-".'
     ]);
     await expect(app.main).toContainText('Snapshot of 20/09/2026.');
@@ -69,7 +80,7 @@ test('loads files dropped on the page', async ({ app, page }) => {
     }, { name: zip.name, bytes: [...zip.buffer] });
 
     await app.main.dispatchEvent('drop', { dataTransfer: transfer });
-    await expect(app.notice).toContainText('1 new snapshot loaded.');
+    await expect(app.notice).toContainText('1 new snapshot read.');
 });
 
 test('explains what is wrong with a file', async ({ app, errors }) => {
@@ -81,7 +92,7 @@ test('explains what is wrong with a file', async ({ app, errors }) => {
 
     await expect(app.notice.locator('p')).toHaveText([
         'instagram-demo.account-2026-01-01-x.zip is not a readable zip: try downloading it again.',
-        'other.json is not a markers file. For exports, load the zip itself.',
+        'other.json is not a markers file. For exports, open the zip itself.',
         'notes.txt is neither a zip nor a markers file.'
     ]);
     // The app writes the reason in the console too.
@@ -94,7 +105,7 @@ test('keeps the snapshots after a reload and does not load them twice', async ({
 
     await expect(app.main).toContainText('Snapshot of 20/09/2026, compared with 05/09/2026.');
     await app.add(await data.later());
-    await expect(app.notice).toContainText('1 snapshot was already loaded.');
+    await expect(app.notice).toContainText('1 snapshot was already there.');
     await expect(app.menuItem('Snapshots')).toHaveText(/2$/);
 });
 
@@ -114,6 +125,53 @@ test('changes snapshot, comparison and account', async ({ app, page }) => {
     await expect(app.main.getByRole('heading', { name: '@other.account' })).toBeVisible();
     await app.show('Not following back');
     await expect(app.names).toHaveText(['@zeno.demo']);
+});
+
+test('removes all the snapshots of the account after a confirmation, with undo', async ({ app, page }) => {
+    await app.add(await data.otherAccount());
+    await app.addSnapshots();
+    await app.show('Not following back');
+    await app.marker('dora.demo', 'Whitelist').click();
+    await app.show('Snapshots');
+
+    const removeAll = app.main.getByRole('button', { name: 'Remove all', exact: true });
+
+    await removeAll.click();
+    await expect(app.dialog).toContainText('2 snapshots of @demo.account');
+    // The focused button is the harmless one.
+    await page.keyboard.press('Enter');
+    await expect(app.dialog).toHaveCount(0);
+    await expect(app.main.locator('tbody tr')).toHaveCount(2);
+
+    await removeAll.click();
+    await app.dialog.getByRole('button', { name: 'Remove all snapshots' }).click();
+    await expect(app.notice).toContainText('All snapshots of @demo.account have been removed.');
+    // The other account is not touched.
+    await expect(app.main.getByRole('heading', { name: '@other.account' })).toBeVisible();
+
+    await app.undo();
+    await expect(app.notice).toContainText('The snapshots of @demo.account are back.');
+    await expect(app.main.locator('tbody tr')).toHaveText([/20\/09\/2026/, /05\/09\/2026/]);
+    await app.reload();
+    await expect(app.main.locator('tbody tr')).toHaveCount(2);
+    await expect(app.menuItem('Markers')).toHaveText(/1$/);
+});
+
+test('without snapshots goes back to the welcome page and keeps the markers', async ({ app }) => {
+    await app.addSnapshots();
+    await app.show('Not following back');
+    await app.marker('dora.demo', 'Whitelist').click();
+    await app.show('Snapshots');
+    await app.main.getByRole('button', { name: 'Remove all', exact: true }).click();
+    await app.dialog.getByRole('button', { name: 'Remove all snapshots' }).click();
+    await expect(app.notice).toContainText('have been removed.');
+    await expect(app.menuItem('Snapshots')).toHaveCount(0);
+    await app.reload();
+    await expect(app.main.locator('.account, table')).toHaveCount(0);
+
+    await app.addSnapshots();
+    await app.show('Markers');
+    await expect(app.names).toHaveText(['@dora.demo']);
 });
 
 test('removes a snapshot only after a confirmation', async ({ app, page }) => {
