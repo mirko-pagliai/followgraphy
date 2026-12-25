@@ -32,7 +32,8 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 1. Download this repository and unzip it.
 2. Double-click `index.html`.
-3. Press **Open the guide**. It shows, step by step, how to export your followers from Instagram and load them.
+3. Follow the steps on the page. The **guide**, linked there, shows how to export your followers from Instagram.
+4. To keep all the zips together, put them in the `snapshots` folder, which is there for this, and select it with **Load folder**. Git ignores what you put in it.
 
 You can also read the [guide](docs/guide.en.md) here. It covers [where your data is](docs/guide.en.md#where-your-data-is) and the [limits](docs/guide.en.md#limits) too.
 

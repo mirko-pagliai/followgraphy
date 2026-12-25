@@ -5,7 +5,7 @@ const { test, expect } = require('./app.js');
 const title = (app, name) => app.main.getByRole('heading', { name: name, exact: true });
 
 test('the guide can be read before loading any file', async ({ app, page }) => {
-    await app.main.getByRole('button', { name: 'Open the guide' }).click();
+    await app.main.getByRole('link', { name: 'guide', exact: true }).click();
     await expect(title(app, 'Guide')).toBeVisible();
 
     const images = app.main.getByRole('img');
@@ -19,11 +19,11 @@ test('the guide can be read before loading any file', async ({ app, page }) => {
     await app.reload();
     await expect(title(app, 'Guide')).toBeVisible();
     await page.goBack();
-    await expect(title(app, 'Load your first snapshot')).toBeVisible();
+    await expect(app.main.getByRole('link', { name: 'guide', exact: true })).toBeVisible();
 });
 
 test('loading files from the guide opens the overview', async ({ app, page }) => {
-    await app.main.getByRole('button', { name: 'Open the guide' }).click();
+    await app.main.getByRole('link', { name: 'guide', exact: true }).click();
     await app.addSnapshots();
     await expect(title(app, '@demo.account')).toBeVisible();
     await expect(page).toHaveURL(/#overview$/);
@@ -55,10 +55,10 @@ test('its links lead to the sections, also from the address', async ({ app, page
 });
 
 test('follows the language of the app', async ({ app, page }) => {
-    await app.main.getByRole('button', { name: 'Open the guide' }).click();
+    await app.main.getByRole('link', { name: 'guide', exact: true }).click();
     await page.getByLabel('Language').selectOption('Italiano');
     await expect(title(app, 'Guida')).toBeVisible();
-    await expect(title(app, 'Esportare da Instagram')).toBeVisible();
+    await expect(title(app, 'Carica il tuo primo snapshot')).toBeVisible();
 });
 
 test('the version leads to the releases', async ({ page, app }) => {

@@ -40,7 +40,7 @@ class AppPage {
     async add(...files) {
         const chooser = this.page.waitForEvent('filechooser');
 
-        await this.page.getByRole('button', { name: 'Add files' }).click();
+        await this.page.getByRole('banner').getByRole('button', { name: 'Add files' }).click();
         await (await chooser).setFiles(files);
         await base.expect(this.notice).not.toContainText('Reading files');
     }

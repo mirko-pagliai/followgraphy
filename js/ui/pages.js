@@ -14,20 +14,30 @@
     const { renderList } = App.list;
     const { exportMarkers, removeSnapshot } = App.files;
 
+    /**
+     * A message whose placeholders are replaced by elements, such as a link inside a sentence.
+     *
+     * @param {string} key
+     * @param {Record<string, JQuery>} elements
+     */
+    function withElements(key, elements) {
+        return t(key).split(/\{\{(\w+)\}\}/).map((part, index) => (index % 2 ? elements[part] : document.createTextNode(part)));
+    }
+
     /** @type {PagesModule['renderWelcome']} */
     function renderWelcome($main) {
-        const $steps = el('ol', 'mb-4');
-
-        ['welcome.step1', 'welcome.step2', 'welcome.step3'].forEach((key) => el('li', 'mb-2', t(key)).appendTo($steps));
+        const $guide = el('a', '', t('welcome.guide')).attr('href', '#guide');
+        const $steps = el('ol', 'mb-4').append(
+            el('li', 'mb-2').append(withElements('welcome.step1', { guide: $guide })),
+            el('li', 'mb-2', t('welcome.step2')),
+            el('li', 'mb-2').append(withElements('welcome.step3', { button: el('strong', '', t('action.addFiles')) }))
+        );
 
         $main.append(el('section', 'welcome mx-auto my-4').append(
             el('h2', 'h3 mb-3', t('welcome.title')),
             $steps,
-            el('div', 'd-flex flex-wrap gap-2').append(
-                button(t('welcome.guide'), 'btn btn-primary', ICONS.guide).on('click', () => go('guide')),
-                button(t('action.loadFolder'), 'btn btn-outline-secondary', 'folder2-open').on('click', () => $('#folder-input').trigger('click'))
-            ),
-            el('p', 'text-body-secondary mt-3', t('welcome.privacy'))
+            button(t('action.addFiles'), 'btn btn-primary', 'file-earmark-plus').on('click', () => $('#files-input').trigger('click')),
+            el('p', 'text-body-secondary mt-3').append(withElements('welcome.privacy', { local: el('strong', '', t('welcome.local')) }))
         ));
     }
 

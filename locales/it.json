@@ -38,11 +38,12 @@
     },
     "welcome": {
         "title": "Carica il primo snapshot",
-        "step1": "Esporta i tuoi follower da Instagram: la guida mostra come, passo per passo.",
-        "step2": "Metti lo zip, così com'è, in una cartella. Nell'app scaricata ce n'è già una apposta, \"snapshots\".",
-        "step3": "Premi \"Carica cartella\" e seleziona quella cartella.",
-        "guide": "Apri la guida",
-        "privacy": "Puoi anche trascinare qui gli zip. Il browser può parlare di \"caricamento\": i file vengono solo letti e restano sul tuo computer."
+        "step1": "Esporta i tuoi follower da Instagram in formato JSON (se non sai come fare, consulta la {{guide}}).",
+        "step2": "Scarica lo zip sul tuo dispositivo, senza decomprimerlo.",
+        "step3": "Premi {{button}} e seleziona lo zip.",
+        "guide": "guida",
+        "privacy": "Puoi anche trascinare qui gli zip. Il browser può parlare di \"caricamento\": {{local}}.",
+        "local": "i file vengono solo letti e restano sul tuo computer"
     },
     "guide": {
         "title": "Guida"

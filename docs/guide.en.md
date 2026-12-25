@@ -2,34 +2,38 @@
 
 FollowGraphy compares the exports of your Instagram account: each one is a snapshot of your followers and of the accounts you follow, on the day you asked for it.
 
-## Export from Instagram
+## Load your first snapshot
 
 From a computer, in the browser:
 
-1. Sign in to Instagram, open [Export your information](https://accountscenter.instagram.com/info_and_permissions/dyi/) and press **Create export**. If the link does not work, go to **More > Settings > Accounts Center > Your information and permissions > Export your information**.
+1. On Instagram, open [Accounts Center](https://accountscenter.instagram.com/).
+2. Choose **Your information and permissions**, then **Export your information** and **Create export**.
 
    ![Export your information, with the Create export button](../img/guide/create-export.png)
 
-2. Choose your Instagram profile, then **Export to device**.
-3. Open **Customize information**, leave only **Followers and following** selected and press **Save**.
+3. Select the profile you want, if more than one appears, then **Export to device**.
+4. Choose **Customize information**, deselect everything except **Followers and following** and press **Save**.
 
    ![Followers and following selected, under Connections](../img/guide/followers-and-following.png)
 
-4. In **Date range** choose **All time**, because the default is only the last year. In **Format** choose **JSON**.
-5. Check that the summary shows these choices and press **Start export**.
+5. Choose **Date range** and select **All time** (or the widest range available).
+6. Choose **Format** and select **JSON**.
+7. Press **Start export**. When the export is ready, you will get an email and find the archive to download in the same section.
 
    ![Confirm your export, with Followers and following, All time and JSON](../img/guide/confirm-export.png)
 
-6. When Instagram tells you that the export is ready, go back to the same page and download the zip. You have four days.
+8. Download the zip archive to your device, without unzipping it.
+9. Press **Add files** and select the zip.
 
-Those lists are all the app needs, and the download stays small. An export with all your data works too, up to 500 MB: the rest is ignored. HTML works as well as JSON, with some [limits](#limits).
+You have four days to download the archive. The browser may talk about "uploading": the files are only read, and stay on your device.
 
-## Load your files
+If you do not change the date range, Instagram exports only the last year. HTML works too instead of JSON, with some [limits](#limits). An export with all your data also works, up to 500 MB: the rest is ignored.
 
-1. Keep all the zips in one folder, without unzipping or renaming them. If you downloaded the app, there is already one for them: `snapshots`.
-2. Press **Load folder** and select it. The browser may talk about "uploading": the files are only read, and stay on your device.
+## Add more snapshots
 
-You can also press **Add files**, or drop the zips on the page.
+Repeat the export and add the new zip in the same way. You can also select more than one, or drop them on the page.
+
+If you collect the zips in a folder, press **Load folder** and select it: they are read all together, and the snapshots you already have are not duplicated. In this case do not rename the zips, because the app recognizes them by their name. If you downloaded the app, there is already a folder for them, **snapshots**.
 
 What you loaded is still there the next time you open the app, in the same browser.
 

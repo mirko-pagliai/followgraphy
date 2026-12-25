@@ -6,9 +6,15 @@ const data = require('./data.js');
 
 const total = (app, title) => app.main.locator('.totals .card').filter({ hasText: title });
 
-test('without data it explains how to start', async ({ app }) => {
+test('without data it explains how to start', async ({ app, page }) => {
     await expect(app.main.getByRole('heading', { name: 'Load your first snapshot' })).toBeVisible();
     await expect(app.nav).toBeHidden();
+
+    const chooser = page.waitForEvent('filechooser');
+
+    await app.main.getByRole('button', { name: 'Add files' }).click();
+    await (await chooser).setFiles([await data.later()]);
+    await expect(app.main).toContainText('Snapshot of 20/09/2026.');
 });
 
 test('loads JSON zips and compares them', async ({ app }) => {

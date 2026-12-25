@@ -2,34 +2,38 @@
 
 FollowGraphy confronta gli export del tuo account Instagram: ognuno è uno snapshot dei tuoi follower e degli account che segui, nel giorno in cui l'hai chiesto.
 
-## Esportare da Instagram
+## Carica il tuo primo snapshot
 
 Da computer, nel browser:
 
-1. Accedi a Instagram, apri [Esporta le tue informazioni](https://accountscenter.instagram.com/info_and_permissions/dyi/) e premi **Crea esportazione**. Se il link non funziona, vai in **Altro > Impostazioni > Centro gestione account > Le tue informazioni e autorizzazioni > Esporta le tue informazioni**.
+1. su Instagram apri il [Centro gestione account](https://accountscenter.instagram.com/);
+2. scegli **Le tue informazioni e autorizzazioni**, poi **Esporta le tue informazioni**, quindi **Crea esportazione**;
 
    ![Esporta le tue informazioni, con il pulsante Crea esportazione (in inglese)](../img/guide/create-export.png)
 
-2. Scegli il tuo profilo Instagram, poi **Esporta sul dispositivo**.
-3. Apri **Personalizza informazioni**, lascia selezionato solo **Follower e persone/Pagine seguite** e premi **Salva**.
+3. seleziona il profilo interessato, se ne hai e ne appare più di uno, quindi **Esporta sul dispositivo**;
+4. scegli **Personalizza informazioni**, quindi deseleziona tutte le opzioni tranne **Follower e persone/Pagine seguite** e premi **Salva**;
 
    ![Follower e persone/Pagine seguite selezionato (in inglese)](../img/guide/followers-and-following.png)
 
-4. In **Intervallo di date** scegli **Sempre** (o **Dall'inizio**), perché quello predefinito è solo l'ultimo anno. In **Formato** scegli **JSON**.
-5. Controlla che il riepilogo mostri queste scelte e premi **Avvia esportazione**.
+5. scegli **Intervallo di date** e seleziona **Sempre** (o comunque l'intervallo di date più ampio disponibile);
+6. scegli **Formato** e seleziona **JSON**;
+7. avvia l'esportazione con **Avvia esportazione**. Quando l'esportazione sarà terminata, riceverai un avviso via email e troverai l'archivio scaricabile nella stessa sezione;
 
    ![Il riepilogo con Follower e persone/Pagine seguite, Sempre e JSON (in inglese)](../img/guide/confirm-export.png)
 
-6. Quando Instagram ti avvisa che l'esportazione è pronta, torna alla stessa pagina e scarica lo zip. Hai quattro giorni di tempo.
+8. scarica l'archivio in formato zip sul tuo dispositivo, senza decomprimerlo;
+9. premi **Aggiungi file** e seleziona lo zip.
 
-All'app bastano quegli elenchi e il download resta leggero. Funziona anche un export con tutti i tuoi dati, fino a 500 MB: il resto viene ignorato. Va bene anche il formato HTML, con qualche [limite](#limiti).
+Hai quattro giorni di tempo per scaricare l'archivio. Il browser può parlare di "caricamento": i file vengono solo letti e restano sul tuo dispositivo.
 
-## Caricare i file
+Se non cambi l'intervallo di date, Instagram esporta solo l'ultimo anno. Al posto di JSON va bene anche HTML, con qualche [limite](#limiti). Funziona anche un export con tutti i tuoi dati, fino a 500 MB: il resto viene ignorato.
 
-1. Tieni tutti gli zip in una cartella, senza decomprimerli né rinominarli. Se hai scaricato l'app, ce n'è già una apposta: `snapshots`.
-2. Premi **Carica cartella** e selezionala. Il browser può parlare di "caricamento": i file vengono solo letti e restano sul tuo dispositivo.
+## Aggiungere altri snapshot
 
-Puoi anche premere **Aggiungi file**, oppure trascinare gli zip sulla pagina.
+Ripeti l'esportazione e aggiungi il nuovo zip allo stesso modo. Puoi anche selezionarne più di uno, oppure trascinarli sulla pagina.
+
+Se raccogli gli zip in una cartella, premi **Carica cartella** e selezionala: vengono letti tutti insieme, e gli snapshot che hai già non vengono duplicati. In questo caso non rinominare gli zip, perché l'app li riconosce dal nome. Chi ha scaricato l'app ha già una cartella apposta, **snapshots**.
 
 Quello che hai caricato resta lì anche la prossima volta che apri l'app, nello stesso browser.
 

@@ -32,7 +32,8 @@ FollowGraphy è fatta solo di HTML, CSS e JavaScript e funziona interamente nel 
 
 1. Scarica questo repository e decomprimilo.
 2. Apri `index.html` con un doppio clic.
-3. Premi **Apri la guida**. Mostra, passo per passo, come esportare i follower da Instagram e caricarli.
+3. Segui i passi sulla pagina. La **guida**, che trovi lì, mostra come esportare i follower da Instagram.
+4. Per tenere insieme tutti gli zip, mettili nella cartella `snapshots`, che serve a questo, e selezionala con **Carica cartella**. Git ignora quello che ci metti.
 
 Puoi leggere la [guida](docs/guide.it.md) anche qui. Spiega pure [dove sono i dati](docs/guide.it.md#dove-sono-i-dati) e quali sono i [limiti](docs/guide.it.md#limiti).
 
