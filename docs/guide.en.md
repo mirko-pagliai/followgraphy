@@ -12,28 +12,42 @@ From a computer, in the browser:
    ![Export your information, with the Create export button](../img/guide/create-export.png)
 
 3. Select the profile you want, if more than one appears, then **Export to device**.
-4. Choose **Customize information**, deselect everything except **Followers and following** and press **Save**.
+4. Choose **Customize information**, deselect everything, then select the ones you need among these and press **Save**:
 
-   ![Followers and following selected, under Connections](../img/guide/followers-and-following.png)
+   - **Followers and following**, the only **required** one: all the lists, the comparisons and the charts. It already includes pending requests, close friends and favorites.
+   - **Likes**, optional: how many likes you left to the posts and comments of each account.
+   - **Comments**, optional: how many comments you left to each account.
+   - **Story interactions**, optional: how many likes you left to the stories of each account.
+   - **Past Instagram insights**, optional and only for professional accounts: the **Audience** page, with age, gender, cities and countries of your followers, and how many started and stopped following you in about 90 days.
+
+   The page is long: **Comments**, **Likes** and **Story interactions** are under "Your Instagram activity", **Followers and following** under "Connections" and **Past Instagram insights** under "Logged information". If you also select other data, or everything, it is not a problem: the app ignores it, as long as the zip is not over 500 MB. With only the entries you need, though, the export is smaller and ready sooner.
+
+   ![Comments, Likes and Story interactions selected, under Your Instagram activity](../img/guide/activity.png)
+
+   ![Followers and following selected, under Connections, and Past Instagram insights, under Logged information](../img/guide/connections-and-insights.png)
 
 5. Choose **Date range** and select **All time** (or the widest range available).
 6. Choose **Format** and select **JSON**.
 7. Press **Start export**. When the export is ready, you will get an email and find the archive to download in the same section.
 
-   ![Confirm your export, with Followers and following, All time and JSON](../img/guide/confirm-export.png)
+   ![Confirm your export, with the chosen entries, All time and JSON](../img/guide/confirm-export.png)
 
 8. Download the zip archive to your device, without unzipping it.
 9. Press **Open files** and select the zip.
 
+If an optional entry is missing, the app works all the same: you simply do not see that part. Likes and comments appear in the lists, which you can sort by **Most interactions**, and only cover the date range of the export.
+
 You have four days to download the archive. The browser may talk about "uploading": the files are only read, and stay on your device.
 
-If you do not change the date range, Instagram exports only the last year. HTML works too instead of JSON, with some [limits](#limits). An export with all your data also works, up to 500 MB: the rest is ignored.
+**The app only reads exports in JSON format.** If you chose HTML, export again.
+
+If you do not change the date range, Instagram exports only the last year.
 
 ## Open more snapshots
 
 Repeat the export and open the new zip in the same way. You can also select more than one, or drop them on the page.
 
-If you collect the zips in a folder, press **Open folder** and select it: they are read all together, and the snapshots you already have are not duplicated. In this case do not rename the zips, because the app recognizes them by their name. If you downloaded the app, there is already a folder for them, **snapshots**.
+If you collect the zips in a folder, press **Open folder** and select it: they are read all together, and the snapshots you already have are not duplicated. In this case do not rename the zips, because the app recognizes them by their name. If you downloaded the app, there is already a folder for them, *snapshots*.
 
 The snapshots you opened are still there the next time you open the app, in the same browser.
 
@@ -66,7 +80,7 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 ## Privacy
 
 - **Your data is not sent anywhere.** The app reads the zips on your device. It has no account to create, no statistics and no tracking, and the browser blocks its connections to any server.
-- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed and pending requests lists.
+- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed, pending requests, close friends and favorites lists and, if you exported them, the audience insights and your likes and comments. Likes and comments are only counted, for each account in the lists: their contents are not saved.
 - **If you use it online,** the page comes from GitHub, which receives your IP address as any website does. Your zips are not sent there.
 - **Links open only when you click them.** From then on you are on another website, such as Instagram or GitHub.
 
@@ -83,8 +97,6 @@ The zips, the markers file and the exported lists also contain other people's us
 - Deactivated accounts can appear among those who unfollowed you: the export does not tell them apart.
 - The charts use one snapshot, and an export holds only the accounts that are still there: those who followed you and then stopped are not counted.
 - Username changes are inferred from the follow date, so they need your confirmation.
-- In HTML exports the follow dates have no seconds, so username changes are a little harder to recognize: JSON is the better choice. Snapshots in the two formats can be compared with each other.
-- HTML exports are read when Instagram is in English, Italian, Spanish, French, German, Portuguese or Dutch.
 - The app works in recent versions of Chrome, Brave and Firefox on a computer.
 
 ## Report a problem

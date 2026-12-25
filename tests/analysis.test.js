@@ -138,40 +138,6 @@ test('includes the follow requests, once each', () => {
         ['requested 5', 'following started 25']);
 });
 
-test('compares snapshots in different formats to the minute', () => {
-    const html = (...args) => Object.assign(snapshot(...args), { format: 'html' });
-    const json = [
-        snapshot(10 * DAY, [['same', 6030], ['old_name', 7230], ['back', 8430]], [['same', 9030]]),
-        snapshot(30 * DAY, [['same', 6030], ['new_name', 7230], ['back', 90030]], [['same', 9030]])
-    ];
-    const middle = html(20 * DAY, [['same', 6000], ['new_name', 7200], ['back', 90000]], [['same', 9000]]);
-    const first = App.analysis.compare(json[0], middle, new Set());
-    const second = App.analysis.compare(middle, json[1], new Set());
-
-    assert.deepEqual(names(first.returnedFollowers), ['back']);
-    assert.deepEqual(names(second.returnedFollowers), []);
-    assert.deepEqual([first.lostFollowers, first.newFollowers], [[], []]);
-    assert.deepEqual(App.analysis.detectRenames(json[0], middle), [{ from: 'old_name', to: 'new_name', timestamp: 7230 }]);
-
-    const history = App.analysis.accountHistory([json[0], middle, json[1]], 'same', new Set());
-
-    assert.deepEqual(history.events.map((event) => event.type), ['started', 'started']);
-});
-
-test('shows a request once, even without seconds in a snapshot', () => {
-    const withRequest = (time, timestamp, format) => {
-        const item = snapshot(time, [], []);
-
-        item.lists.pendingRequests = new Map([['asked', timestamp]]);
-
-        return Object.assign(item, { format: format });
-    };
-    const history = App.analysis.accountHistory(
-        [withRequest(10 * DAY, 6000, 'html'), withRequest(20 * DAY, 6030, 'json')], 'asked', new Set());
-
-    assert.deepEqual(history.events.map((event) => [event.type, event.time]), [['requested', 6030000]]);
-});
-
 test('knows when a snapshot was really taken, in winter and in summer', () => {
     const moment = (date) => new Date(App.analysis.momentOf({ time: Date.parse(date) })).toISOString();
 

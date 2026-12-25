@@ -7,10 +7,11 @@
     const t = App.i18n.t;
     const number = App.i18n.number;
     const { AUTO, SECTIONS, LIST_VIEWS, state, accountSnapshots } = App.page;
-    const { ICONS, formatOf, dayLabel, el, icon, button } = App.elements;
+    const { ICONS, dayLabel, el, icon, button } = App.elements;
     const { go } = App.navigation;
     const { renderList } = App.list;
     const { renderTrends } = App.charts;
+    const { renderAudience } = App.audiencePage;
     const { renderWelcome, renderOverview, renderMarkers, renderRenames, renderSnapshots, renderGuide } = App.pages;
 
     /** Account and snapshots to look at, above the lists they change. */
@@ -23,7 +24,7 @@
             ? ' (' + (list.filter((other) => other.date === item.date).indexOf(item) + 1) + ')'
             : '');
         /** @type {(item: Snapshot) => [string, string]} */
-        const option = (item) => [item.id, label(item) + ' (' + formatOf(item) + ')'];
+        const option = (item) => [item.id, label(item)];
         /**
          * @param {JQuery} $select
          * @param {[string, string][]} items
@@ -60,10 +61,10 @@
          * @param {number} [count]
          */
         const addItem = ($list, view, title, count) => {
-            const $button = button(title, 'nav-link' + (state.view === view ? ' active' : ''), ICONS[view]);
+            const $button = button(title, 'nav-link d-flex align-items-center gap-2 w-100 text-start' + (state.view === view ? ' active' : ''), ICONS[view]);
 
             if (count !== undefined) {
-                $button.append(el('span', 'count', number(count)));
+                $button.append(el('span', 'count ms-auto opacity-75', number(count)));
             }
 
             if (state.view === view) {
@@ -84,6 +85,11 @@
         addItem($top, 'overview', t('overview.title'));
         addItem($top, 'trends', t('trends.title'));
 
+        // Few accounts have it: without data it would only be in the way.
+        if (accountSnapshots().some((item) => item.audience)) {
+            addItem($top, 'audience', t('audience.title'));
+        }
+
         Object.entries(SECTIONS).forEach(([section, views]) => {
             if (section === 'changes' && !data.base) {
                 return;
@@ -99,7 +105,14 @@
         addItem($manage, 'renames', t('renames.title'), data.renames.length);
         addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
 
-        addItem(addGroup('').addClass('mt-3'), 'guide', t('guide.title'));
+        const $help = addGroup('').addClass('mt-3');
+        addItem($help, 'guide', t('guide.title'));
+
+        // Not a page of the app: the same address as the version at the bottom.
+        el('a', 'nav-link d-flex align-items-center gap-2')
+            .attr({ href: $('#app-version').attr('href') || '', target: '_blank', rel: 'noopener noreferrer', title: t('footer.releases') })
+            .append(icon('megaphone'), el('span', '', t('footer.news')), icon('box-arrow-up-right').addClass('ms-auto'))
+            .appendTo(el('li', 'nav-item').appendTo($help));
     }
 
     /**
@@ -178,6 +191,8 @@
             renderOverview($main);
         } else if (state.view === 'trends') {
             renderTrends($main);
+        } else if (state.view === 'audience') {
+            renderAudience($main);
         } else if (state.view === 'markers') {
             renderMarkers($main);
         } else if (state.view === 'renames') {

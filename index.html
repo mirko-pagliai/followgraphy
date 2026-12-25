@@ -16,6 +16,13 @@
     <script src="js/theme.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <!-- Bootstrap hides this: it shows only when the libraries are missing, as in a copy of the source code. -->
+    <div class="d-none" id="missing-libraries">
+        <p><strong>FollowGraphy cannot start: this is its source code, without the libraries it needs.</strong></p>
+        <p>To use the app, <a href="https://mirko-pagliai.github.io/followgraphy/">open it online</a> or download the zip whose name starts with <em>followgraphy-</em> from the <a href="https://github.com/mirko-pagliai/followgraphy/releases">releases</a>.</p>
+        <p>To work on the code, run <code>npm install</code> in this folder and reload the page.</p>
+    </div>
+
     <header class="navbar bg-body-tertiary border-bottom py-2 py-md-3">
         <div class="container-xxl gap-2">
             <h1 class="fs-5 mb-0">
@@ -24,14 +31,13 @@
                     <span id="app-name"></span>
                 </a>
             </h1>
-            <span class="col-12 col-xl-auto ms-xl-auto me-xl-2 order-last order-xl-0 text-body-secondary text-center text-md-end"><i class="bi bi-laptop" aria-hidden="true"></i> <span data-i18n="header.local">Files stay on your device</span></span>
-            <div class="d-flex gap-2 col-12 col-md-auto ms-md-auto ms-xl-0 order-1 order-md-0">
-                <button type="button" class="btn btn-primary flex-fill" id="open-files"><i class="bi bi-file-earmark" aria-hidden="true"></i> <span data-i18n="action.openFiles">Open files</span></button>
+            <div class="d-flex gap-2 col-12 col-md-auto ms-md-auto order-last order-md-0">
+                <button type="button" class="btn btn-primary flex-fill" id="open-files"><i class="bi bi-file-earmark-zip" aria-hidden="true"></i> <span data-i18n="action.openFiles">Open files</span></button>
                 <button type="button" class="btn btn-outline-secondary flex-fill" id="open-folder"><i class="bi bi-folder2-open" aria-hidden="true"></i> <span data-i18n="action.openFolder">Open folder</span></button>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <label class="d-none d-sm-block" for="language"><i class="bi bi-translate" aria-hidden="true"></i></label>
-                <select class="form-select select-auto" id="language" data-i18n-label="header.language" aria-label="Language"></select>
+                <select class="form-select w-auto" id="language" data-i18n-label="header.language" aria-label="Language"></select>
                 <button type="button" class="btn btn-outline-secondary" id="theme" aria-label="Switch theme"></button>
             </div>
         </div>
@@ -82,9 +88,10 @@
     <script src="js/i18n.js"></script>
     <script src="js/locales.js"></script>
     <script src="js/guide.js"></script>
-    <script src="js/html-reader.js"></script>
     <script src="js/parser.js"></script>
     <script src="js/analysis.js"></script>
+    <script src="js/audience.js"></script>
+    <script src="js/interactions.js"></script>
     <script src="js/trends.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/markers.js"></script>
@@ -99,6 +106,7 @@
     <script src="js/ui/list.js"></script>
     <script src="js/ui/pages.js"></script>
     <script src="js/ui/charts.js"></script>
+    <script src="js/ui/audience.js"></script>
     <script src="js/ui/layout.js"></script>
     <script src="js/app.js"></script>
 </body>

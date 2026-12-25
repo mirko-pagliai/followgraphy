@@ -14,7 +14,6 @@
     /** @type {TrendsModule['followBacks']} */
     function followBacks(snapshot) {
         const { followers, following } = snapshot.lists;
-        const precision = App.analysis.precisionOf(snapshot);
         /** @type {FollowBacks} */
         const result = { days: [], theyFirst: 0, unknown: 0, missing: 0 };
 
@@ -23,9 +22,9 @@
 
             if (theirs === undefined) {
                 result.missing += 1;
-            } else if (mine && theirs && App.analysis.isLater(theirs, mine, precision)) {
+            } else if (mine && theirs && theirs > mine) {
                 result.days.push(Math.ceil((theirs - mine) / DAY_SECONDS));
-            } else if (mine && theirs && App.analysis.isLater(mine, theirs, precision)) {
+            } else if (mine && theirs && mine > theirs) {
                 result.theyFirst += 1;
             } else {
                 result.unknown += 1;

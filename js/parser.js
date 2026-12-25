@@ -2,8 +2,6 @@
  * Turns an Instagram export (zip) into a normalized snapshot.
  *
  * The shape of a snapshot is the type Snapshot, in types/app.d.ts.
- *
- * HTML exports have no seconds: their timestamps are rounded down to the minute.
  */
 (function (App) {
     'use strict';
@@ -20,8 +18,15 @@
         followers: /(?:^|\/)followers_\d+$/,
         following: /(?:^|\/)following(?:_\d+)?$/,
         recentlyUnfollowed: /(?:^|\/)recently_unfollowed_(?:profiles|accounts)$/,
-        pendingRequests: /(?:^|\/)pending_follow_requests$/
+        pendingRequests: /(?:^|\/)pending_follow_requests$/,
+        closeFriends: /(?:^|\/)close_friends$/,
+        // The apostrophe of "you've" may be written in more than one way.
+        favorites: /(?:^|\/)profiles_you[^/]{0,6}ve_favorited$/
     };
+
+    const AUDIENCE_FILE = /(?:^|\/)audience_insights$/;
+
+    const EXTENSION = '.json';
 
     /** Expected problem with a file. `code` is the key of the translated message. */
     class ImportError extends Error {
@@ -94,6 +99,15 @@
     }
 
     /**
+     * Path of a file in the zip, without its extension.
+     *
+     * @param {ZipEntry} entry
+     */
+    function pathOf(entry) {
+        return entry.name.slice(0, -EXTENSION.length);
+    }
+
+    /**
      * The list is either the root itself or the only array inside the root object.
      *
      * @param {unknown} json
@@ -114,28 +128,13 @@
     }
 
     /**
-     * Entries of one file of the export, in the shape they have in JSON.
+     * Entries of one file of the export.
      *
      * @param {string} text
-     * @param {ExportFormat} format
      * @param {string} fileName
      * @returns {ExportEntry[]}
      */
-    function parseEntries(text, format, fileName) {
-        if (format === 'html') {
-            const found = App.htmlReader.readEntries(text);
-
-            if (!found) {
-                throw new ImportError('error.unknownList');
-            }
-
-            if (found.some((entry) => (entry.string_list_data ? entry.string_list_data[0] : entry).timestamp === null)) {
-                throw new ImportError('error.htmlDates');
-            }
-
-            return found;
-        }
-
+    function parseEntries(text, fileName) {
         let json;
 
         try {
@@ -145,6 +144,48 @@
         }
 
         return findEntries(json);
+    }
+
+    /**
+     * The insights are an extra: if they cannot be read, the snapshot is good anyway.
+     *
+     * @param {string} text
+     */
+    function parseAudience(text) {
+        try {
+            /** @type {{ value: string }[]} */
+            const items = Object.values(findEntries(JSON.parse(text))[0].string_map_data || {});
+
+            return App.audience.read(items.map((item) => fixEncoding(item.value)));
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+     * Likes and comments are an extra too: a file that cannot be read is left out.
+     *
+     * @param {ZipEntry[]} files
+     * @param {Partial<SnapshotLists>} lists
+     */
+    async function parseInteractions(files, lists) {
+        const found = [];
+
+        for (const file of files) {
+            const kind = App.interactions.kindOf(pathOf(file));
+
+            if (kind) {
+                const text = await file.async('string');
+
+                try {
+                    found.push({ ...kind, entries: findEntries(JSON.parse(text)) });
+                } catch {
+                    // Nothing to tell: the lists are what matters.
+                }
+            }
+        }
+
+        return found.length ? App.interactions.read(found, new Set(Object.values(lists).flatMap((list) => [...list.keys()]))) : null;
     }
 
     /**
@@ -178,20 +219,21 @@
         }
 
         const entries = Object.values(zip.files).filter((entry) => !entry.dir);
-        const isFollowers = (/** @type {string} */ extension) => (/** @type {ZipEntry} */ entry) => entry.name.endsWith(extension)
-            && LIST_FILES.followers.test(entry.name.slice(0, -extension.length));
-        // JSON is more precise: it wins if a zip has both.
-        const format = !entries.some(isFollowers('.json')) && entries.some(isFollowers('.html')) ? 'html' : 'json';
-        const extension = '.' + format;
-        const files = entries.filter((entry) => entry.name.endsWith(extension));
+        const files = entries.filter((entry) => entry.name.endsWith(EXTENSION));
+
+        // The other format Instagram offers: it is only recognized, to tell what to do.
+        if (!files.length && entries.some((entry) => entry.name.endsWith('.html'))) {
+            throw new ImportError('error.html');
+        }
+
         /** @type {Partial<SnapshotLists>} */
         const lists = {};
         let skipped = 0;
         let generatedAt = 0;
 
         for (const [name, pattern] of /** @type {[ListName, RegExp][]} */ (Object.entries(LIST_FILES))) {
-            for (const entry of files.filter((item) => pattern.test(item.name.slice(0, -extension.length)))) {
-                const found = parseEntries(await entry.async('string'), format, entry.name.replace(/^.*\//, ''));
+            for (const entry of files.filter((item) => pattern.test(pathOf(item)))) {
+                const found = parseEntries(await entry.async('string'), entry.name.replace(/^.*\//, ''));
 
                 const list = lists[name] || new Map();
 
@@ -216,6 +258,9 @@
             throw new ImportError('error.noLists');
         }
 
+        const insights = files.find((entry) => AUDIENCE_FILE.test(pathOf(entry)));
+        const audience = insights ? parseAudience(await insights.async('string')) : null;
+        const interactions = await parseInteractions(files, lists);
         const nameParts = FILE_NAME.exec(file.name);
         const hasZipDate = generatedAt > Date.UTC(2010, 0, 1);
         const time = hasZipDate
@@ -230,10 +275,11 @@
             account: account,
             time: time,
             date: nameParts ? nameParts[2] : new Date(time).toISOString().slice(0, 10),
-            format: format,
             fileName: file.name,
             skipped: skipped,
-            lists: { ...lists, followers: followers, following: following }
+            lists: { ...lists, followers: followers, following: following },
+            ...(audience && { audience: audience }),
+            ...(interactions && { interactions: interactions })
         };
     }
 

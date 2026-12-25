@@ -103,7 +103,7 @@ test('a mistake stops the commit', (t) => {
     const { git, install, run, replace, read } = repository(t);
 
     install();
-    replace('docs/guide.en.md', '(#limits)', '(#nowhere)');
+    replace('docs/guide.en.md', '(https://accountscenter.instagram.com/)', '(#nowhere)');
     git('add', '.');
 
     const { status, stderr } = run('git', 'commit', '--message', 'Mistake');
@@ -112,7 +112,7 @@ test('a mistake stops the commit', (t) => {
     assert.match(stderr, /there is no section "#nowhere"/);
     assert.equal(git('rev-list', '--count', 'HEAD').trim(), '1');
 
-    replace('docs/guide.en.md', '(#nowhere)', '(#limits)');
+    replace('docs/guide.en.md', '(#nowhere)', '(https://accountscenter.instagram.com/)');
     replace('VERSION', read('VERSION'), 'v1.0\n');
     git('add', '.');
     assert.match(run('git', 'commit', '--message', 'Mistake').stderr, /"v1.0" is not a version/);

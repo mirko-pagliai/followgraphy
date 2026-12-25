@@ -23,13 +23,17 @@ Issues, pull requests and comments must be in English.
 
 ## Development
 
-Edit the files and reload `index.html`: there is nothing to build, except for the [guide](#guide) and the [translations](#translations). The tools need Node.js 22.13 or later in the 22 series, or 24 and later, and are installed with npm:
+The repository does not contain the [libraries](#libraries) the app needs: until you install them, `index.html` only shows a message. You need Node.js 22.13 or later in the 22 series, or 24 and later. In the folder of the repository, run:
 
 ```
 npm install
 ```
 
-This also turns on a [Git hook](#generated-files), unless you already have others. Tests use invented data:
+This installs the libraries and the development tools, and turns on a [Git hook](#generated-files), unless you already have others. Then open `index.html` with a double click.
+
+Edit the files and reload the page: there is nothing to build, except for the [guide](#guide) and the [translations](#translations).
+
+Tests use invented data:
 
 ```
 node --test
@@ -66,7 +70,10 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 |---|---|
 | `VERSION` | Current version: the only place where it is edited |
 | `CHANGELOG.md` | What changed in each version, the latest first |
-| `package.json`, `eslint.config.mjs`, `tsconfig.json`, `playwright.config.mjs` | Development tools: the app does not use them |
+| `package.json` | Versions of the libraries and of the development tools |
+| `eslint.config.mjs`, `tsconfig.json`, `playwright.config.mjs` | Settings of the development tools: the app does not use them |
+| `tools/copy-libraries.js` | Copies the libraries to `lib/` |
+| `lib/` | Libraries loaded by the app: not in the repository, do not edit |
 | `types/app.d.ts` | Types shared by the scripts, only for the type check and the editors |
 | `js/config.js` | App name |
 | `tools/build-version.js` | Checks the version and writes `js/version.js` |
@@ -82,8 +89,9 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `.githooks/`, `tools/pre-commit.js`, `tools/install-hooks.js` | Git hook that updates the generated files, and its installation |
 | `js/i18n.js` | Choice of the language, plurals, numbers and dates |
 | `js/parser.js` | Reading the zips |
-| `js/html-reader.js` | Reading the lists of HTML exports |
 | `js/analysis.js` | Lists and comparisons |
+| `js/audience.js` | Reading the insights about the followers |
+| `js/interactions.js` | Counting likes and comments for each account |
 | `js/trends.js` | Numbers behind the charts |
 | `js/markers.js` | Markers and username changes |
 | `js/csv.js` | Lists as CSV files |
@@ -99,10 +107,26 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `js/ui/list.js` | Lists of accounts: search, filters, order and selection |
 | `js/ui/pages.js` | Welcome, overview, markers, username changes, snapshots and guide |
 | `js/ui/charts.js` | Trends page and its charts |
+| `js/ui/audience.js` | Audience page |
 | `js/ui/layout.js` | Menus and drawing of the whole page |
 | `js/theme.js` | Light or dark theme |
 | `tests/` | Tests of the logic, run by Node.js |
 | `tests/ui/` | Tests of the interface, run by Playwright |
+
+## Libraries
+
+The app uses Bootstrap, Bootstrap Icons, jQuery (slim) and JSZip. They are npm packages, with their exact versions in `package.json`. `npm install` copies the few files the app loads, with their licenses, to `lib`, which Git ignores. The app only reads `lib`, so it works offline. The zip and the site of each release already include it.
+
+If `lib` is missing or out of date, for example after changing branch, run `npm install` again.
+
+To update a library, install the exact version you want, then copy the files and try the app:
+
+```
+npm install --save-exact bootstrap@<version>
+node tools/copy-libraries.js
+```
+
+Commit `package.json` and `package-lock.json`. To load another file or library, add it to the list in `tools/copy-libraries.js`.
 
 ## Generated files
 
@@ -114,18 +138,21 @@ To see a change in the app before committing it, run `node tools/build-version.j
 
 ## Guide
 
-The guide is written in Markdown, in `docs/guide.en.md` and `docs/guide.it.md`: the app shows it as a page, and it can be read on GitHub too.
+The guide is written in Markdown, in `docs/guide.*.md`, one file per language: the app shows it as a page, and it can be read on GitHub too.
 
 - Images are PNG files in `img/guide/`, with invented or covered data.
 - Links start with `https://`, or with `#` for a section of the guide. HTML is not allowed.
 - It must suit both those who use the app online and those who download it.
-- To add a language, copy `guide.en.md` to a file named after the language code, such as `guide.fr.md`. Languages without a guide show the English one.
+- Images show Instagram in Italian in the Italian guide, and in English in all the others. There, say so in the text that describes each image, and keep the English names of the export entries next to the translated ones.
+- To add a language, copy `guide.en.md` to a file named after the language code, such as `guide.pl.md`. Languages without a guide show the English one.
 
 ## Translations
 
 Each language is a JSON file in `locales`, in the [i18next](https://www.i18next.com/misc/json-format) format. `en.json` holds the original texts.
 
-1. **To fix a language,** edit its file. **To add one,** copy `en.json` to a file named after the language code, such as `fr.json`, and translate the texts. `language.name` is the name of the language as its speakers write it.
+The Italian texts are by Mirko Pagliai, the author. The other translations, for now Spanish, Brazilian Portuguese, German and French, are made by Claude, an AI: corrections from people who speak these languages are welcome. If you find a mistake or something inconsistent, [open an issue](#bug-reports) or fix it yourself with a [pull request](#pull-requests), as explained below.
+
+1. **To fix a language,** edit its file. **To add one,** copy `en.json` to a file named after the language code, such as `pl.json`, and translate the texts. `language.name` is the name of the language as its speakers write it.
 2. Update the file the app loads:
 
    ```
@@ -148,7 +175,7 @@ For transparency and insight into our release cycle and to maintain backward com
 
 Here, backward compatibility means that a new version keeps working with the data saved in the browser and with the markers files exported by the earlier ones. A change that breaks this needs a new major version.
 
-Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
+Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, [libraries](#libraries) included, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
 
 Right after a release, prepare the next version on `develop`:
 

@@ -26,13 +26,14 @@
     const ICONS = {
         overview: 'instagram',
         trends: 'bar-chart',
+        audience: 'pie-chart',
         notFollowingBack: 'person-x',
         fans: 'person-heart',
         mutuals: 'arrow-left-right',
-        pendingRequests: 'hourglass-split',
+        pendingRequests: 'send',
         lostFollowers: 'person-dash',
         newFollowers: 'person-plus',
-        returnedFollowers: 'arrow-counterclockwise',
+        returnedFollowers: 'person-check',
         stoppedFollowing: 'eye-slash',
         newFollowing: 'eye',
         markers: 'bookmark',
@@ -42,15 +43,15 @@
         whitelist: 'shield-check',
         unfollow: 'box-arrow-right',
         later: 'clock',
-        deactivated: 'slash-circle',
+        deactivated: 'person-slash',
         all: 'collection',
         todo: 'bookmark-dash',
         followers: 'people',
-        following: 'eye'
+        following: 'eye',
+        closeFriends: 'heart',
+        favorites: 'star'
     };
 
-    // Snapshots saved by the first versions have no format: they were all JSON.
-    const formatOf = (/** @type {Snapshot} */ snapshot) => snapshot.format || 'json';
     const dayLabel = (/** @type {Snapshot} */ snapshot) => App.i18n.date(new Date(snapshot.date + 'T12:00:00'));
 
     /**
@@ -67,6 +68,27 @@
         }
 
         return text === undefined ? $element : $element.text(text);
+    }
+
+    /**
+     * A message whose placeholders are replaced by elements, such as a link inside a sentence.
+     * What comes from the user goes in the elements: `params` are only numbers and dates.
+     *
+     * @type {ElementsModule['withElements']}
+     */
+    function withElements(key, elements, params) {
+        const parts = App.i18n.t(key, params).split(/\{\{(\w+)\}\}/);
+
+        return el('span').append(parts.map((part, index) => (index % 2 ? elements[part] : document.createTextNode(part))));
+    }
+
+    /**
+     * File names are always in italics.
+     *
+     * @type {ElementsModule['fileName']}
+     */
+    function fileName(name) {
+        return el('em', '', name);
     }
 
     /** @type {ElementsModule['icon']} */
@@ -99,6 +121,34 @@
         const $badge = el('span', 'badge fw-normal ' + TONES[tone], text);
 
         return iconName ? $badge.prepend(icon(iconName), ' ') : $badge;
+    }
+
+    /**
+     * Tells the accounts the user cares about, to avoid unfollowing them by mistake.
+     *
+     * @type {ElementsModule['closeBadges']}
+     */
+    function closeBadges(username) {
+        return App.page.closeListsOf(username).map((name) => badge(App.i18n.t('badge.' + name), 'ok', ICONS[name]));
+    }
+
+    /**
+     * What the user did with the contents of the account. Nothing when the export does not tell.
+     *
+     * @type {ElementsModule['interactionTexts']}
+     */
+    function interactionTexts(username) {
+        const { likes = 0, comments = 0 } = App.page.interactions()?.get(username) || {};
+
+        if (!likes && !comments) {
+            return $();
+        }
+
+        // Together, so that they go to a new line as one.
+        return el('span', 'd-inline-flex flex-wrap column-gap-2').append(
+            likes ? el('span', '', App.i18n.t('interactions.likes', { count: likes })).prepend(icon('hand-thumbs-up'), ' ') : $(),
+            comments ? el('span', '', App.i18n.t('interactions.comments', { count: comments })).prepend(icon('chat'), ' ') : $()
+        );
     }
 
     /**
@@ -139,13 +189,16 @@
     App.elements = {
         ROW_CLASS: ROW_CLASS,
         ICONS: ICONS,
-        formatOf: formatOf,
         dayLabel: dayLabel,
         el: el,
+        withElements: withElements,
+        fileName: fileName,
         icon: icon,
         button: button,
         toggleClass: toggleClass,
         badge: badge,
+        closeBadges: closeBadges,
+        interactionTexts: interactionTexts,
         heading: heading,
         isDeleted: isDeleted,
         profileLink: profileLink

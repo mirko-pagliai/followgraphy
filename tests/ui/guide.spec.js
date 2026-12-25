@@ -1,14 +1,29 @@
 'use strict';
 
-const { test, expect } = require('./app.js');
+const { test, expect, AppPage } = require('./app.js');
 
 const title = (app, name) => app.main.getByRole('heading', { name: name, exact: true });
 
-test('the guide can be read before loading any file', async ({ app, page }) => {
-    await app.main.getByRole('link', { name: 'guide', exact: true }).click();
-    await expect(title(app, 'Guide')).toBeVisible();
+/** Opens the guide from the first page: it is in a new tab. */
+async function openGuide(app) {
+    const opened = app.page.waitForEvent('popup');
 
-    const images = app.main.getByRole('img');
+    await app.main.getByRole('link', { name: 'guide', exact: true }).click();
+
+    const guide = new AppPage(await opened);
+
+    await guide.ready();
+
+    return guide;
+}
+
+test('the guide can be read before loading any file, in a new tab', async ({ app }) => {
+    const guide = await openGuide(app);
+
+    await expect(title(guide, 'Guide')).toBeVisible();
+    await expect(title(app, 'Open your first snapshot')).toBeVisible();
+
+    const images = guide.main.getByRole('img');
 
     await expect(images).not.toHaveCount(0);
 
@@ -16,17 +31,16 @@ test('the guide can be read before loading any file', async ({ app, page }) => {
         await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
     }
 
-    await app.reload();
-    await expect(title(app, 'Guide')).toBeVisible();
-    await page.goBack();
-    await expect(app.main.getByRole('link', { name: 'guide', exact: true })).toBeVisible();
+    await guide.reload();
+    await expect(title(guide, 'Guide')).toBeVisible();
 });
 
-test('loading files from the guide opens the overview', async ({ app, page }) => {
-    await app.main.getByRole('link', { name: 'guide', exact: true }).click();
-    await app.addSnapshots();
-    await expect(title(app, '@demo.account')).toBeVisible();
-    await expect(page).toHaveURL(/#overview$/);
+test('loading files from the guide opens the overview', async ({ app }) => {
+    const guide = await openGuide(app);
+
+    await guide.addSnapshots();
+    await expect(title(guide, '@demo.account')).toBeVisible();
+    await expect(guide.page).toHaveURL(/#overview$/);
 });
 
 test('its links lead to the sections, also from the address', async ({ app, page }) => {
@@ -54,27 +68,26 @@ test('its links lead to the sections, also from the address', async ({ app, page
     await expect(title(app, 'Limits')).toBeInViewport();
 });
 
-test('follows the language of the app', async ({ app, page }) => {
-    await app.main.getByRole('link', { name: 'guide', exact: true }).click();
-    await page.getByLabel('Language').selectOption('Italiano');
-    await expect(title(app, 'Guida')).toBeVisible();
-    await expect(title(app, 'Apri il tuo primo snapshot')).toBeVisible();
+test('follows the language of the app', async ({ app }) => {
+    const guide = await openGuide(app);
+
+    await guide.page.getByLabel('Language').selectOption('Italiano');
+    await expect(title(guide, 'Guida')).toBeVisible();
+    await expect(title(guide, 'Apri il tuo primo snapshot')).toBeVisible();
 });
 
-test('opens even when the page is drawn again right after the click', async ({ app, page }) => {
-    // Both in the same task, before the browser announces the new address.
-    await page.evaluate(() => {
-        const language = document.querySelector('#language');
+const RELEASES = 'https://github.com/mirko-pagliai/followgraphy/releases';
 
-        document.querySelector('#main a[href="#guide"]').click();
-        language.value = 'it';
-        language.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    await expect(title(app, 'Guida')).toBeVisible();
-    await expect(page).toHaveURL(/#guide$/);
+test('the menu leads to the releases, in a new tab', async ({ app }) => {
+    await app.addSnapshots();
+
+    const link = app.nav.getByRole('link', { name: 'What\'s new' });
+
+    await expect(link).toHaveAttribute('href', RELEASES);
+    await expect(link).toHaveAttribute('target', '_blank');
 });
 
 test('the version leads to the releases', async ({ page, app }) => {
     await expect(app.main).not.toBeEmpty();
-    await expect(page.getByRole('link', { name: /^FollowGraphy \d/ })).toHaveAttribute('href', 'https://github.com/mirko-pagliai/followgraphy/releases');
+    await expect(page.getByRole('link', { name: /^FollowGraphy \d/ })).toHaveAttribute('href', RELEASES);
 });

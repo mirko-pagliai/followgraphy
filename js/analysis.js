@@ -45,25 +45,6 @@
     }
 
     /**
-     * Seconds to which the follow dates of these snapshots can be compared:
-     * HTML exports have no seconds, so there only the minute counts.
-     *
-     * @type {AnalysisModule['precisionOf']}
-     */
-    function precisionOf(...snapshots) {
-        return snapshots.some((snapshot) => snapshot.format === 'html') ? 60 : 1;
-    }
-
-    /**
-     * Whether the first date is after the second one, as far as it can be told.
-     *
-     * @type {AnalysisModule['isLater']}
-     */
-    function isLater(timestamp, other, precision) {
-        return Math.floor(timestamp / precision) > Math.floor(other / precision);
-    }
-
-    /**
      * Entries of `source` that are not in `other`, as rows.
      *
      * @param {AccountMap} source
@@ -100,7 +81,7 @@
 
     /**
      * The export has no user id, but a renamed account keeps the date of the
-     * follow, to the second (to the minute in HTML exports). A pair is reported only when that date matches
+     * follow, to the second. A pair is reported only when that date matches
      * exactly one missing and one new username.
      *
      * @type {AnalysisModule['detectRenames']}
@@ -108,7 +89,6 @@
     function detectRenames(base, current) {
         /** @type {Map<string, Rename>} */
         const found = new Map();
-        const precision = precisionOf(base, current);
 
         FOLLOW_LISTS.forEach((name) => {
             /** @type {Map<number, Row[]>} */
@@ -117,9 +97,7 @@
             const added = new Map();
             const collect = (/** @type {Row[]} */ rows, /** @type {Map<number, Row[]>} */ target) => rows.forEach((row) => {
                 if (row.timestamp) {
-                    const date = Math.floor(row.timestamp / precision);
-
-                    target.set(date, (target.get(date) || []).concat(row));
+                    target.set(row.timestamp, (target.get(row.timestamp) || []).concat(row));
                 }
             });
 
@@ -195,7 +173,6 @@
      * @type {AnalysisModule['compare']}
      */
     function compare(base, current, rejected) {
-        const precision = precisionOf(base, current);
         const renames = detectRenames(base, current).filter((item) => !rejected.has(renameKey(item.from, item.to)));
         const oldNames = new Set(renames.map((item) => item.from));
         const newNames = new Set(renames.map((item) => item.to));
@@ -214,7 +191,7 @@
             returnedFollowers: toRows(current.lists.followers).filter((row) => {
                 const before = base.lists.followers.get(row.username);
 
-                return before !== undefined && isLater(row.timestamp, before, precision);
+                return before !== undefined && row.timestamp > before;
             }),
             stoppedFollowing: gone('following').map((row) => Object.assign(row, {
                 reason: goneReason(row.username, base.time, current)
@@ -304,11 +281,9 @@
     function listEvents(snapshots, names, list) {
         /** @type {FollowEvent[]} */
         const events = [];
-        // Date of the last known follow, and the snapshot it comes from.
+        // Date of the last known follow.
         /** @type {number | null} */
         let known = null;
-        /** @type {Snapshot | null} */
-        let knownFrom = null;
         /** @type {FollowEvent | null} */
         let last = null;
         let at = 0;
@@ -333,13 +308,10 @@
             const wasPresent = index > 0 && previous.lists[list].has(names[index - 1]);
             const time = (timestamp || 0) * 1000;
             const moment = momentOf(snapshot);
-            const precision = precisionOf(snapshot, knownFrom || snapshot);
-            const isNewer = isLater(timestamp || 0, (known || 0) / 1000, precision);
-            const isSame = !isNewer && !isLater((known || 0) / 1000, timestamp || 0, precision);
             const start = (/** @type {FollowEventType} */ type) => add(type, time ? { time: time } : { from: previous, to: snapshot }, moment);
 
             if (isPresent && !wasPresent) {
-                if (known && time && isSame && last) {
+                if (known && time === known && last) {
                     // Same date as before: it was the account that was missing, not the follow.
                     last.type = 'missing';
                     delete last.reason;
@@ -347,7 +319,7 @@
                 } else {
                     start(known === null ? 'started' : 'restarted');
                 }
-            } else if (isPresent && known && isNewer) {
+            } else if (isPresent && known && time > known) {
                 const again = { time: time };
 
                 add('stopped', { from: momentOf(previous) < time ? previous : again, to: again }, time);
@@ -369,7 +341,6 @@
 
             if (isPresent) {
                 known = time;
-                knownFrom = snapshot;
             }
         });
 
@@ -388,24 +359,20 @@
     function accountHistory(snapshots, username, rejected) {
         const traced = traceNames(snapshots, username, rejected);
         const names = traced.names;
-        // The same request can have seconds in one snapshot and not in another.
-        const precision = precisionOf(...snapshots);
-        /** @type {Map<number, number>} */
-        const requests = new Map();
+        /** @type {Set<number>} */
+        const requests = new Set();
 
         snapshots.forEach((snapshot, index) => {
             const timestamp = snapshot.lists.pendingRequests && snapshot.lists.pendingRequests.get(names[index]);
 
             if (timestamp) {
-                const date = Math.floor(timestamp / precision);
-
-                requests.set(date, Math.max(requests.get(date) || 0, timestamp * 1000));
+                requests.add(timestamp * 1000);
             }
         });
 
         /** @type {HistoryEvent[]} */
         const events = [
-            ...[...requests.values()].map((time) => ({ type: /** @type {const} */ ('requested'), at: time, time: time })),
+            ...[...requests].map((time) => ({ type: /** @type {const} */ ('requested'), at: time, time: time })),
             ...listEvents(snapshots, names, 'followers'),
             ...listEvents(snapshots, names, 'following'),
             ...traced.renames.map((item) => ({
@@ -423,8 +390,6 @@
     App.analysis = {
         DELETED_PREFIX: DELETED_PREFIX,
         momentOf: momentOf,
-        precisionOf: precisionOf,
-        isLater: isLater,
         profileUrl: profileUrl,
         renameKey: renameKey,
         detectRenames: detectRenames,

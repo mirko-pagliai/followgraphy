@@ -6,7 +6,7 @@
 
     const t = App.i18n.t;
     const { state, accountSnapshots, find, loaded, compute } = App.page;
-    const { dayLabel, el } = App.elements;
+    const { dayLabel, el, withElements, fileName } = App.elements;
     const { notify, reportFailure, confirmRemoval } = App.notices;
     const { setView, go } = App.navigation;
 
@@ -63,6 +63,28 @@
     }
 
     /**
+     * Snapshots saved by older versions lack the data that was not read then:
+     * opening the same zip again adds it.
+     *
+     * @param {Snapshot} known
+     * @param {Snapshot} snapshot
+     */
+    async function addMissingData(known, snapshot) {
+        const hasMore = Object.keys(snapshot.lists).some((name) => !(name in known.lists))
+            || (snapshot.audience && !known.audience) || (snapshot.interactions && !known.interactions);
+
+        if (hasMore) {
+            known.lists = { ...snapshot.lists, ...known.lists };
+            Object.assign(
+                known,
+                snapshot.audience && { audience: snapshot.audience },
+                snapshot.interactions && { interactions: snapshot.interactions }
+            );
+            await App.storage.putAll('snapshots', [known]);
+        }
+    }
+
+    /**
      * Reads zips and markers files. From a folder, files that clearly belong to
      * something else are skipped; files picked one by one are always tried.
      *
@@ -86,7 +108,10 @@
                 if (isZip) {
                     const snapshot = await App.parser.parseZip(file);
 
-                    if (find(snapshot.id)) {
+                    const known = find(snapshot.id);
+
+                    if (known) {
+                        await addMissingData(known, snapshot);
                         result.known += 1;
                     } else {
                         await App.storage.putAll('snapshots', [snapshot]);
@@ -94,21 +119,23 @@
                         result.added.push(snapshot);
 
                         if (snapshot.skipped) {
-                            result.problems.push(t('import.skipped', { file: file.name, count: snapshot.skipped }));
+                            result.problems.push(withElements('import.skipped', { file: fileName(file.name) }, { count: snapshot.skipped }));
                         }
                     }
                 } else if (/\.json$/i.test(file.name) && file.size <= MAX_JSON_BYTES) {
                     if (!await importMarkers(file, result) && !fromFolder) {
-                        result.problems.push(t('import.notMarkers', { file: file.name }));
+                        result.problems.push(withElements('import.notMarkers', { file: fileName(file.name) }));
                     }
                 } else if (!fromFolder) {
-                    result.problems.push(t('import.notSupported', { file: file.name }));
+                    result.problems.push(withElements('import.notSupported', { file: fileName(file.name) }));
                 }
             } catch (error) {
                 window.console.error(error);
-                result.problems.push(error instanceof App.parser.ImportError
-                    ? t(error.code, { file: file.name, ...error.params })
-                    : t('error.generic', { file: file.name }));
+                result.problems.push(withElements(
+                    error instanceof App.parser.ImportError ? error.code : 'error.generic',
+                    // The entry is a file too, inside the zip.
+                    { file: fileName(file.name), entry: fileName(error instanceof App.parser.ImportError ? String(error.params.entry) : '') }
+                ));
             }
         }
 
@@ -175,7 +202,7 @@
         const name = App.slug + '-' + list + '-' + day + '.csv';
 
         download(name, App.csv.accounts(state.account, rows, dateTitle, navigator.languages[0]), 'text/csv');
-        notify(t('csv.exported', { count: rows.length, file: name }));
+        notify(withElements('csv.exported', { file: fileName(name) }, { count: rows.length }));
     }
 
     /** @type {FilesModule['removeSnapshot']} */

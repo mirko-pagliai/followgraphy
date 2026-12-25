@@ -10,9 +10,9 @@
     /** @type {NoticesModule['notify']} */
     function notify(lines, undo) {
         const $notice = $('#notice').empty().prop('hidden', false);
-        const $text = el('div', 'notice-text flex-grow-1 text-break').appendTo($notice);
+        const $text = el('div', 'notice-text flex-grow-1 overflow-auto text-break').appendTo($notice);
 
-        [lines].flat().forEach((line) => el('p', 'mb-0', line).appendTo($text));
+        [lines].flat().forEach((line) => el('p', 'mb-0').append(typeof line === 'string' ? document.createTextNode(line) : line).appendTo($text));
 
         if (undo) {
             button(t('action.undo'), 'btn btn-outline-secondary text-nowrap', 'arrow-counterclockwise').on('click', undo).appendTo($notice);

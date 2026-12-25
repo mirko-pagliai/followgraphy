@@ -6,8 +6,8 @@
 
     const t = App.i18n.t;
     const number = App.i18n.number;
-    const { PAGE_SIZE, STATUSES, SORT_ORDERS, FILTERS, state, isOldEnough, matchesFilter, sortRows } = App.page;
-    const { ROW_CLASS, ICONS, el, icon, button, toggleClass, badge, heading, isDeleted, profileLink } = App.elements;
+    const { PAGE_SIZE, STATUSES, SORT_ORDERS, FILTERS, state, isOldEnough, closeListsOf, interactions, matchesFilter, sortRows } = App.page;
+    const { ROW_CLASS, ICONS, el, icon, button, toggleClass, badge, closeBadges, interactionTexts, heading, isDeleted, profileLink } = App.elements;
     const { reportFailure } = App.notices;
     const { exportList } = App.files;
     const { markSelected, markerButtons, checkBadge, noteEditor } = App.marking;
@@ -46,7 +46,7 @@
             $meta.append(badge(t('badge.maybeVanished'), 'warn'));
         }
 
-        $meta.append(checkBadge(row.username));
+        $meta.append(closeBadges(row.username), checkBadge(row.username), interactionTexts(row.username));
         $info.append($meta);
 
         if (marker.note && state.openNote !== row.username) {
@@ -117,6 +117,7 @@
         const refresh = () => {
             const statuses = [...state.selected].map((username) => (App.markers.get(state.account, username) || { status: '' }).status);
             const shown = $('.account .form-check-input:checked').length;
+            const close = [...state.selected].filter((username) => closeListsOf(username).length).length;
             const outside = statuses.length - shown;
             const $selectAll = $('#select-all');
             /** @type {string[]} */
@@ -125,7 +126,11 @@
 
             $selectAll.prop({ checked: ticked > 0 && ticked === matching.length, indeterminate: ticked > 0 && ticked < matching.length });
             $bar.prop('hidden', !statuses.length);
-            $count.text(t('bulk.selected', { count: statuses.length }) + (outside ? ' ' + t('bulk.outside', { count: outside }) : ''));
+            $count.text([
+                t('bulk.selected', { count: statuses.length }),
+                outside ? t('bulk.outside', { count: outside }) : '',
+                close ? t('bulk.close', { count: close }) : ''
+            ].filter(Boolean).join(' '));
             $marks.empty();
 
             // As in the rows: the marker they all have is outlined and, pressed again, is removed.
@@ -257,13 +262,20 @@
                 state.search = this.value;
                 refresh();
             });
-        const $sort = el('select', 'form-select select-auto').attr('aria-label', t('list.sort'));
+        const $sort = el('select', 'form-select w-auto').attr('aria-label', t('list.sort'));
         const $tools = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3').append(
-            el('div', 'search position-relative flex-grow-1').append(icon('search'), $search),
+            el('div', 'search position-relative flex-grow-1').append(
+                icon('search').addClass('position-absolute top-50 translate-middle-y text-body-secondary pe-none'),
+                $search
+            ),
             $sort
         );
 
-        SORT_ORDERS.forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
+        const orders = SORT_ORDERS.filter((order) => order !== 'interactions' || interactions());
+
+        // Another account may not have what the chosen order needs.
+        state.sort = orders.includes(state.sort) ? state.sort : orders[0];
+        orders.forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
         $sort.val(state.sort).on('change', function () {
             state.sort = SORT_ORDERS.find((order) => order === this.value) || state.sort;
             refresh();

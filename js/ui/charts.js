@@ -88,7 +88,7 @@
             el('tr').append(
                 el('th', 'fw-normal text-nowrap ps-0', groupLabel(group)).attr('scope', 'row'),
                 el('td', 'w-100').append(el('div', 'chart-row d-flex align-items-center gap-2').append(
-                    group.count ? el('span', 'chart-bar').css('--chart-size', String(group.count / highest)) : $(),
+                    group.count ? el('span', 'chart-bar flex-shrink-0 rounded-end-1').css('--chart-size', String(group.count / highest)) : $(),
                     el('span', '', number(group.count))
                 )),
                 el('td', 'text-end text-nowrap pe-0', App.i18n.percent(reached))
@@ -161,9 +161,9 @@
         const every = Math.ceil(periods.length / MAX_X_LABELS);
         const half = Math.floor(every / 2);
         const $value = el('p', 'chart-value mb-2');
-        const $plot = el('div', 'chart-plot').attr({ role: 'group', 'aria-label': t('trends.chartHelp') });
-        const $labels = el('div', 'chart-labels text-body-secondary').attr('aria-hidden', 'true');
-        const $axis = el('div', 'chart-axis text-body-secondary').attr('aria-hidden', 'true');
+        const $plot = el('div', 'chart-plot position-relative d-flex').attr({ role: 'group', 'aria-label': t('trends.chartHelp') });
+        const $labels = el('div', 'chart-labels d-flex text-body-secondary').attr('aria-hidden', 'true');
+        const $axis = el('div', 'chart-axis d-grid text-end text-body-secondary').attr('aria-hidden', 'true');
         const valueText = (/** @type {PeriodCount} */ item) => t('trends.newCount', { count: item.count });
 
         const $columns = periods.map((item, index) => {
@@ -171,10 +171,10 @@
             const isLabelled = index % every === half && index + half < periods.length;
             const start = state.period === 'month' ? App.i18n.shortMonth(item.start) : App.i18n.shortDate(item.start);
 
-            el('span', '').append(isLabelled ? el('span', '', start) : $()).appendTo($labels);
+            el('span', 'd-flex justify-content-center text-nowrap').append(isLabelled ? el('span', '', start) : $()).appendTo($labels);
 
-            return el('button', 'chart-column').attr({ type: 'button', 'aria-label': periodLabel(item) + ': ' + valueText(item) })
-                .append(el('span', 'chart-bar' + (item.isPartial ? ' chart-partial' : '')).css('--chart-size', String(item.count / top)))
+            return el('button', 'chart-column position-relative d-flex align-items-end justify-content-center border-0').attr({ type: 'button', 'aria-label': periodLabel(item) + ': ' + valueText(item) })
+                .append(el('span', 'chart-bar w-100 rounded-top-1' + (item.isPartial ? ' chart-partial' : '')).css('--chart-size', String(item.count / top)))
                 .on('mouseenter focus click', () => pick(index))
                 .appendTo($plot);
         });
@@ -203,14 +203,14 @@
         });
 
         ticks.forEach((tick) => {
-            el('span', '', number(tick)).css('--chart-size', String(tick / top)).appendTo($axis);
-            el('span', 'chart-line').css('--chart-size', String(tick / top)).prependTo($plot);
+            el('span', 'align-self-end lh-1', number(tick)).css('--chart-size', String(tick / top)).appendTo($axis);
+            el('span', 'chart-line position-absolute start-0 end-0 border-bottom pe-none').css('--chart-size', String(tick / top)).prependTo($plot);
         });
 
         // The last period that is over, when there is one: the current one says little.
         pick(Math.max(0, periods.findLastIndex((item) => !item.isPartial)));
 
-        return [$value, el('div', 'chart').append($axis, $plot, $labels)];
+        return [$value, el('div', 'chart d-grid column-gap-2').append($axis, $plot, $labels)];
     }
 
     /** @param {PeriodCount[]} periods */
@@ -252,7 +252,7 @@
                 ...columns(shown),
                 shown.some((item) => item.isPartial)
                     ? el('p', 'text-body-secondary mt-2 mb-0').append(
-                            el('span', 'chart-key chart-partial').attr('aria-hidden', 'true'), ' ',
+                            el('span', 'chart-key chart-partial d-inline-block').attr('aria-hidden', 'true'), ' ',
                             t('trends.partialHelp', { date: dayLabel(loaded().current) })
                         )
                     : $(),

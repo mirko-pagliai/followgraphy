@@ -24,13 +24,13 @@
         "nav": "Lists",
         "menu": "Lists and snapshots",
         "folderInput": "Snapshots folder",
-        "filesInput": "Zip or markers files",
-        "local": "Files stay on your device"
+        "filesInput": "Zip or markers files"
     },
     "footer": {
         "license": "MIT license",
         "disclaimer": "Not affiliated with Instagram or Meta",
-        "releases": "What changed in each version"
+        "releases": "What changed in each version",
+        "news": "What's new"
     },
     "section": {
         "situation": "Now",
@@ -39,7 +39,16 @@
     },
     "welcome": {
         "title": "Open your first snapshot",
-        "step1": "Export your followers from Instagram in JSON format (if you do not know how, see the {{guide}}).",
+        "step1": "Export from Instagram, in JSON format:",
+        "required": "Required: {{followers}}.",
+        "optional": "Optional: {{likes}}, {{comments}}, {{stories}} and, for professional accounts, {{insights}}.",
+        "how": "The {{guide}} explains how, and what each entry is for.",
+        "extra": "If the export also contains other data, it is not a problem: the app ignores it.",
+        "followers": "Followers and following",
+        "likes": "Likes",
+        "comments": "Comments",
+        "stories": "Story interactions",
+        "insights": "Past Instagram insights",
         "step2": "Download the zip to your device, without unzipping it.",
         "step3": "Press {{button}} and select the zip.",
         "guide": "guide",
@@ -73,6 +82,26 @@
         "renames_other": "{{count}} possible username changes to confirm",
         "unsaved_one": "{{count}} marker change to export",
         "unsaved_other": "{{count}} marker changes to export"
+    },
+    "interactions": {
+        "likes_one": "{{count}} like from you",
+        "likes_other": "{{count}} likes from you",
+        "comments_one": "{{count}} comment from you",
+        "comments_other": "{{count}} comments from you"
+    },
+    "audience": {
+        "title": "Audience",
+        "help": "All your followers together, according to Instagram. Period: {{period}}.",
+        "gained": "Started following you",
+        "lost": "Stopped following you",
+        "women": "Women",
+        "men": "Men",
+        "ages": "Age",
+        "cities": "Top cities",
+        "countries": "Top countries",
+        "note": "Those who stopped following you include the ones who came and went between two snapshots, which the lists cannot show. Instagram gives only the total, not the names.",
+        "empty": "The snapshot of {{date}} has no audience insights. The {{guide}} explains how to include them in the export.",
+        "guide": "guide"
     },
     "trends": {
         "title": "Trends",
@@ -211,7 +240,9 @@
     },
     "badge": {
         "deleted": "deleted account",
-        "maybeVanished": "account may be gone"
+        "maybeVanished": "account may be gone",
+        "closeFriends": "close friend",
+        "favorites": "favorite"
     },
     "note": {
         "label": "Note for @{{username}}",
@@ -259,6 +290,8 @@
         "selected_other": "{{count}} accounts selected",
         "outside_one": "({{count}} not visible in the list now)",
         "outside_other": "({{count}} not visible in the list now)",
+        "close_one": "({{count}} is a close friend or favorite)",
+        "close_other": "({{count}} are close friends or favorites)",
         "actions": "Markers for the selected accounts",
         "unmark": "Remove marker",
         "deselect": "Deselect",
@@ -309,7 +342,8 @@
     "sort": {
         "newest": "Newest first",
         "oldest": "Oldest first",
-        "name": "A-Z"
+        "name": "A-Z",
+        "interactions": "Most interactions"
     },
     "renames": {
         "title": "Username changes",
@@ -329,7 +363,6 @@
         "title": "Snapshots",
         "help": "Keep the zips you downloaded from Instagram: if the browser clears its data, just open them again.",
         "date": "Date",
-        "format": "Format",
         "file": "File",
         "remove": "Remove the snapshot of {{date}}",
         "removed": "Snapshot of {{date}} removed.",
@@ -365,11 +398,11 @@
     },
     "error": {
         "unknownList": "{{file}} contains a list in an unknown format.",
-        "tooLarge": "{{file}} is too large: export only \"Followers and following\".",
+        "tooLarge": "{{file}} is too large: export only the entries listed in the guide.",
         "badZip": "{{file}} is not a readable zip: try downloading it again.",
         "badJson": "{{file}} contains a damaged file ({{entry}}).",
-        "htmlDates": "{{file}} is in HTML format, with dates the app cannot read: export again choosing JSON, or with Instagram in English.",
-        "noLists": "{{file}} does not contain the followers and following lists.",
+        "html": "{{file}} is an export in HTML format, which the app does not read: export again and select JSON as the format.",
+        "noLists": "{{file}} does not contain the followers and following lists: export again and select \"Followers and following\" too, which is required.",
         "newerMarkers": "{{file}} was created by a newer version of the app.",
         "generic": "{{file}}: could not be read or saved."
     },

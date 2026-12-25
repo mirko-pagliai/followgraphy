@@ -9,22 +9,35 @@
 
 // --- Snapshots ------------------------------------------------------------
 
-type ExportFormat = 'json' | 'html';
-
 /** Username -> date of the follow or of the request, in seconds. 0 when the export has no date. */
 type AccountMap = Map<string, number>;
 
-/** The lists of an export. The last two are missing when the export does not have them. */
+/** A label with its value, or a group of them. */
+interface LabelValue {
+    label?: string;
+    value?: string;
+    dict?: LabelValue[];
+}
+
+/** What the user did with the contents of each account. Only accounts of the lists, with at least one. */
+type InteractionMap = Map<string, { likes: number; comments: number }>;
+
+/** The lists of an export. The optional ones are missing when the export does not have them. */
 interface SnapshotLists {
     followers: AccountMap;
     following: AccountMap;
     recentlyUnfollowed?: AccountMap;
     pendingRequests?: AccountMap;
+    closeFriends?: AccountMap;
+    favorites?: AccountMap;
 }
 
 type ListName = keyof SnapshotLists;
 
-/** An export, whatever its format: JSON and HTML give the same shape. Saved in the browser as it is. */
+/** Lists where the user put the accounts they care about, on Instagram. */
+type CloseList = 'closeFriends' | 'favorites';
+
+/** An export. Saved in the browser as it is. */
 interface Snapshot {
     /** Equal for copies of the same export. */
     id: string;
@@ -37,23 +50,40 @@ interface Snapshot {
     time: number;
     /** Export date (YYYY-MM-DD). */
     date: string;
-    /** Missing in the snapshots saved by the first versions: they were all JSON. */
-    format?: ExportFormat;
     fileName: string;
     /** Entries that could not be read. */
     skipped: number;
     lists: SnapshotLists;
+    /** Only when the export has the insights, which Instagram gives to professional accounts. */
+    audience?: Audience;
+    /** Only when the export has likes or comments. */
+    interactions?: InteractionMap;
 }
 
-/**
- * One entry of a list as it is in the JSON exports. The HTML reader gives the same
- * shape: there, a null timestamp is a date that cannot be understood.
- */
+/** `share` is from 0 to 1. Names are in the language Instagram had. */
+type AudienceShare = { name: string; share: number };
+
+/** The followers as a whole, in the period chosen by Instagram (about 90 days). */
+interface Audience {
+    /** As written by Instagram, such as "25 Sep - 23 Dec". */
+    period: string;
+    /** Accounts that started and stopped following. */
+    follows: { gained: number; lost: number } | null;
+    genders: { men: number; women: number } | null;
+    ages: AudienceShare[];
+    /** Only the first five, as the countries. */
+    cities: AudienceShare[];
+    countries: AudienceShare[];
+}
+
+/** One entry of a list, as it is in the exports. */
 interface ExportEntry {
     title?: string;
-    timestamp?: number | null;
-    string_list_data?: { href?: string; value?: string; timestamp?: number | null }[];
-    label_values?: { label?: string; value?: string }[];
+    timestamp?: number;
+    string_list_data?: { href?: string; value?: string; timestamp?: number }[];
+    label_values?: LabelValue[];
+    /** Only in the insights: label -> value. */
+    string_map_data?: Record<string, { value: string }>;
 }
 
 // --- Markers --------------------------------------------------------------
@@ -191,11 +221,11 @@ interface PeriodCount {
 
 // --- Interface ------------------------------------------------------------
 
-type View = 'overview' | 'trends' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots' | 'guide';
+type View = 'overview' | 'trends' | 'audience' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots' | 'guide';
 
 type Filter = 'all' | 'todo' | MarkerStatus;
 
-type SortOrder = 'oldest' | 'newest' | 'name';
+type SortOrder = 'oldest' | 'newest' | 'name' | 'interactions';
 
 type Tone = 'muted' | 'warn' | 'ok';
 
@@ -241,7 +271,7 @@ interface ImportResult {
     markers: number;
     markerFiles: number;
     ignored: number;
-    problems: string[];
+    problems: JQuery[];
 }
 
 // --- Modules --------------------------------------------------------------
@@ -263,14 +293,28 @@ interface I18nModule {
     shortDate(date: Date): string;
     month(date: Date): string;
     shortMonth(date: Date): string;
-    /** From 0 to 1. */
-    percent(value: number): string;
+    /** From 0 to 1. Without decimals, unless some are asked for. */
+    percent(value: number, decimals?: number): string;
     firstWeekday(): number;
     t(key: string, params?: MessageParams): string;
 }
 
-interface HtmlReaderModule {
-    readEntries(html: string): ExportEntry[] | null;
+interface InteractionKind {
+    counts: 'likes' | 'comments';
+    /** Where the account is: owner of a post, title of the entry, or in a comment. */
+    shape: 'owner' | 'title' | 'comment';
+}
+
+interface InteractionsModule {
+    /** What a file of the export has, from its path without extension. Undefined when it is of no use here. */
+    kindOf(path: string): InteractionKind | undefined;
+    /** Only `known` accounts are kept. */
+    read(files: (InteractionKind & { entries: ExportEntry[] })[], known: Set<string>): InteractionMap;
+}
+
+interface AudienceModule {
+    /** From the values of `audience_insights`, in their order. Null when there is nothing to show. */
+    read(values: string[]): Audience | null;
 }
 
 interface ImportError extends Error {
@@ -289,8 +333,6 @@ interface ParserModule {
 interface AnalysisModule {
     DELETED_PREFIX: string;
     momentOf(snapshot: Snapshot): number;
-    precisionOf(...snapshots: Snapshot[]): number;
-    isLater(timestamp: number, other: number, precision: number): boolean;
     profileUrl(username: string): string;
     renameKey(from: string, to: string): string;
     detectRenames(base: Snapshot, current: Snapshot): Rename[];
@@ -386,6 +428,10 @@ interface PageModule {
     loaded(): PageData;
     compute(): void;
     checkOf(username: string, marker: Marker): UnfollowCheck;
+    /** Which of these lists the account is in, in the latest snapshot. */
+    closeListsOf(username: string): CloseList[];
+    /** From the latest snapshot that has them. */
+    interactions(): InteractionMap | undefined;
     isOldEnough(row: Row): boolean;
     matchesFilter(username: string, filter: Filter): boolean;
     sortRows(rows: Row[]): Row[];
@@ -393,14 +439,17 @@ interface PageModule {
 
 interface ElementsModule {
     ROW_CLASS: string;
-    ICONS: Record<View | Filter | FollowList, string>;
-    formatOf(snapshot: Snapshot): ExportFormat;
+    ICONS: Record<View | Filter | FollowList | CloseList, string>;
     dayLabel(snapshot: Snapshot): string;
     el<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, className?: string, text?: string): JQuery<HTMLElementTagNameMap[Tag]>;
+    withElements(key: string, elements: Record<string, JQuery>, params?: MessageParams): JQuery;
+    fileName(name: string): JQuery;
     icon(name: string): JQuery;
     button(text: string, className?: string, iconName?: string): JQuery<HTMLButtonElement>;
     toggleClass(name: string, active: boolean): string;
     badge(text: string, tone: Tone, iconName?: string): JQuery;
+    closeBadges(username: string): JQuery[];
+    interactionTexts(username: string): JQuery;
     heading(view: View | null, title: string, help?: string): JQuery;
     isDeleted(username: string): boolean;
     profileLink(username: string, className: string, ...content: (JQuery | Text | string)[]): JQuery;
@@ -416,7 +465,7 @@ interface RemovalQuestion {
 
 interface NoticesModule {
     confirmRemoval(question: RemovalQuestion): void;
-    notify(lines: string | string[], undo?: () => void): void;
+    notify(lines: string | JQuery | (string | JQuery)[], undo?: () => void): void;
     reportFailure(error: unknown): void;
 }
 
@@ -430,7 +479,6 @@ interface NavigationModule {
     /** Draws the view named in the address, after it changed. */
     openAddress(): void;
     go(view: View): void;
-    opensView($link: JQuery, view: View): JQuery;
 }
 
 interface MarkingModule {
@@ -456,6 +504,10 @@ interface FilesModule {
     exportList(rows: Row[]): void;
     removeSnapshot(snapshot: Snapshot): Promise<void>;
     confirmRemoveSnapshots(): void;
+}
+
+interface AudiencePageModule {
+    renderAudience($main: JQuery): void;
 }
 
 interface PagesModule {
@@ -487,9 +539,10 @@ interface AppModules {
     markersFormat: string;
     theme: ThemeModule;
     i18n: I18nModule;
-    htmlReader: HtmlReaderModule;
     parser: ParserModule;
     analysis: AnalysisModule;
+    audience: AudienceModule;
+    interactions: InteractionsModule;
     trends: TrendsModule;
     storage: StorageModule;
     markers: MarkersModule;
@@ -506,6 +559,7 @@ interface AppModules {
     files: FilesModule;
     pages: PagesModule;
     charts: ChartsModule;
+    audiencePage: AudiencePageModule;
     layout: LayoutModule;
 }
 

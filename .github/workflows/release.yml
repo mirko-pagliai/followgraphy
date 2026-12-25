@@ -33,6 +33,9 @@ jobs:
       - name: Read the notes of this version from the changelog
         run: node tools/release-notes.js > "$RUNNER_TEMP/notes.md"
       - run: npm ci --ignore-scripts
+      # They are not in the repository: the zip and the site must include them.
+      - name: Copy the libraries to lib/
+        run: node tools/copy-libraries.js
       # They also stop the release when a generated file is not up to date.
       - run: node --test
       - name: Collect the files of the app

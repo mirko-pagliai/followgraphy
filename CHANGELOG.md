@@ -2,11 +2,22 @@
 
 ## 1.0.0-beta2
 
+- Only JSON exports are read. HTML ones, less precise, are no longer supported: if you open one, a message says to export again choosing JSON. If you have snapshots read from HTML exports, remove them.
+- The lists show how many likes and comments you left to each account, and can be sorted by them, when the export also has them.
+- Audience page, for professional accounts: age, gender, cities and countries of your followers, and how many started and stopped following you. It appears when the export also has "Past Instagram insights".
+- A label shows which accounts are among your close friends or favorites on Instagram, so that you do not unfollow them by mistake. For the snapshots you already have, open the same zips again.
+- The first page and the guide say which entry of the export is required ("Followers and following"), and which optional ones you can add. Any other data in the export is ignored.
+- "What's new" in the menu opens the releases on GitHub.
+- New languages, for the app and the guide: Spanish, Brazilian Portuguese, German and French, translated by Claude, an AI. Corrections are welcome.
+- The guide in Italian shows Instagram in Italian.
 - The README explains how to use the app online, or download a copy that also works offline.
+- The source code no longer includes the libraries, which are installed with `npm install`. The website and the zip attached to each release still have them.
 - All the snapshots of an account can be removed at once, with an undo. Markers and the zips on your device stay.
 - After exporting the markers, the message says to keep the file with your zips, without naming a folder that only the downloaded copy has.
-- The guide always opens from its link on the first page.
-- "Open files" and "Open folder" replace "Add files" and "Load folder", and a line next to them says that files stay on your device: nothing was ever uploaded, and now the words say so too.
+- The guide opens in a new tab from its link on the first page, so that the steps stay in sight.
+- File names are in italics in every message, in the list of snapshots and in the guide.
+- "Open files" and "Open folder" replace "Add files" and "Load folder": nothing was ever uploaded, and now the words say so too.
+- Clearer icons for pending requests, accounts that followed you again, deactivated accounts and the "Open files" button.
 
 ## 1.0.0-beta1
 

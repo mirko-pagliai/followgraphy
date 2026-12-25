@@ -24,13 +24,13 @@
         "nav": "Elenchi",
         "menu": "Elenchi e snapshot",
         "folderInput": "Cartella degli snapshot",
-        "filesInput": "Zip o file dei marcatori",
-        "local": "I file restano sul tuo dispositivo"
+        "filesInput": "Zip o file dei marcatori"
     },
     "footer": {
         "license": "Licenza MIT",
         "disclaimer": "Non affiliata a Instagram o Meta",
-        "releases": "Le novità di ogni versione"
+        "releases": "Le novità di ogni versione",
+        "news": "Novità"
     },
     "section": {
         "situation": "Situazione",
@@ -39,7 +39,16 @@
     },
     "welcome": {
         "title": "Apri il tuo primo snapshot",
-        "step1": "Esporta i tuoi follower da Instagram in formato JSON (se non sai come fare, consulta la {{guide}}).",
+        "step1": "Esporta da Instagram, in formato JSON:",
+        "required": "Obbligatoria: {{followers}}.",
+        "optional": "Facoltative: {{likes}}, {{comments}}, {{stories}} e, per gli account professionali, {{insights}}.",
+        "how": "La {{guide}} spiega come fare e a cosa serve ogni voce.",
+        "extra": "Se l'export contiene anche altri dati non è un problema: l'app li ignora.",
+        "followers": "Follower e persone/Pagine seguite",
+        "likes": "Mi piace",
+        "comments": "Commenti",
+        "stories": "Interazioni con le storie",
+        "insights": "Insight precedenti di Instagram",
         "step2": "Scarica lo zip sul tuo dispositivo, senza decomprimerlo.",
         "step3": "Premi {{button}} e seleziona lo zip.",
         "guide": "guida",
@@ -73,6 +82,26 @@
         "renames_other": "{{count}} possibili cambi di nome da confermare",
         "unsaved_one": "{{count}} modifica ai marcatori da esportare",
         "unsaved_other": "{{count}} modifiche ai marcatori da esportare"
+    },
+    "interactions": {
+        "likes_one": "{{count}} tuo like",
+        "likes_other": "{{count}} tuoi like",
+        "comments_one": "{{count}} tuo commento",
+        "comments_other": "{{count}} tuoi commenti"
+    },
+    "audience": {
+        "title": "Pubblico",
+        "help": "I tuoi follower nel loro insieme, secondo Instagram. Periodo: {{period}}.",
+        "gained": "Hanno iniziato a seguirti",
+        "lost": "Hanno smesso di seguirti",
+        "women": "Donne",
+        "men": "Uomini",
+        "ages": "Età",
+        "cities": "Prime città",
+        "countries": "Primi Paesi",
+        "note": "Tra chi ha smesso di seguirti c'è anche chi è arrivato e se n'è andato tra due snapshot, che gli elenchi non possono mostrare. Instagram dà solo il totale, non i nomi.",
+        "empty": "Lo snapshot del {{date}} non contiene gli insight sul pubblico. La {{guide}} spiega come includerli nell'esportazione.",
+        "guide": "guida"
     },
     "trends": {
         "title": "Andamento",
@@ -211,7 +240,9 @@
     },
     "badge": {
         "deleted": "account eliminato",
-        "maybeVanished": "forse account sparito"
+        "maybeVanished": "forse account sparito",
+        "closeFriends": "amici più stretti",
+        "favorites": "preferiti"
     },
     "note": {
         "label": "Nota per @{{username}}",
@@ -259,6 +290,8 @@
         "selected_other": "{{count}} account selezionati",
         "outside_one": "({{count}} non visibile ora nell'elenco)",
         "outside_other": "({{count}} non visibili ora nell'elenco)",
+        "close_one": "({{count}} tra amici più stretti o preferiti)",
+        "close_other": "({{count}} tra amici più stretti o preferiti)",
         "actions": "Marcatori per gli account selezionati",
         "unmark": "Togli marcatore",
         "deselect": "Deseleziona",
@@ -309,7 +342,8 @@
     "sort": {
         "newest": "Più recenti",
         "oldest": "Meno recenti",
-        "name": "A-Z"
+        "name": "A-Z",
+        "interactions": "Più interazioni"
     },
     "renames": {
         "title": "Cambi di nome",
@@ -329,7 +363,6 @@
         "title": "Snapshot",
         "help": "Conserva gli zip scaricati da Instagram: se il browser cancella i suoi dati, basta riaprirli.",
         "date": "Data",
-        "format": "Formato",
         "file": "File",
         "remove": "Rimuovi lo snapshot del {{date}}",
         "removed": "Snapshot del {{date}} rimosso.",
@@ -365,11 +398,11 @@
     },
     "error": {
         "unknownList": "{{file}} contiene un elenco in un formato non riconosciuto.",
-        "tooLarge": "{{file}} è troppo grande: esporta solo \"Follower e persone/Pagine seguite\".",
+        "tooLarge": "{{file}} è troppo grande: esporta solo le voci indicate nella guida.",
         "badZip": "{{file}} non è uno zip leggibile: prova a scaricarlo di nuovo.",
         "badJson": "{{file}} contiene un file danneggiato ({{entry}}).",
-        "htmlDates": "{{file}} è in formato HTML, con date che l'app non sa leggere: ripeti l'esportazione scegliendo JSON, oppure con Instagram in inglese.",
-        "noLists": "{{file}} non contiene gli elenchi dei follower e dei seguiti.",
+        "html": "{{file}} è un export in formato HTML, che l'app non legge: ripeti l'esportazione scegliendo JSON come formato.",
+        "noLists": "{{file}} non contiene gli elenchi dei follower e dei seguiti: ripeti l'esportazione selezionando anche \"Follower e persone/Pagine seguite\", che è obbligatoria.",
         "newerMarkers": "{{file}} è stato creato da una versione più recente dell'app.",
         "generic": "{{file}}: lettura o salvataggio non riusciti."
     },

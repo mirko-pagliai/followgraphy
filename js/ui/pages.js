@@ -7,28 +7,38 @@
     const t = App.i18n.t;
     const number = App.i18n.number;
     const { state, accountSnapshots, loaded, compute, checkOf, matchesFilter } = App.page;
-    const { ROW_CLASS, ICONS, formatOf, dayLabel, el, icon, button, badge, heading, isDeleted } = App.elements;
+    const { ROW_CLASS, ICONS, dayLabel, el, withElements, fileName, icon, button, badge, heading, isDeleted } = App.elements;
     const { notify, reportFailure } = App.notices;
-    const { go, opensView } = App.navigation;
+    const { go } = App.navigation;
     const { CHECK_TONES, confirmClearMarkers } = App.marking;
     const { renderList } = App.list;
     const { exportMarkers, removeSnapshot, confirmRemoveSnapshots } = App.files;
 
-    /**
-     * A message whose placeholders are replaced by elements, such as a link inside a sentence.
-     *
-     * @param {string} key
-     * @param {Record<string, JQuery>} elements
-     */
-    function withElements(key, elements) {
-        return t(key).split(/\{\{(\w+)\}\}/).map((part, index) => (index % 2 ? elements[part] : document.createTextNode(part)));
-    }
-
     /** @type {PagesModule['renderWelcome']} */
     function renderWelcome($main) {
-        const $guide = opensView(el('a', '', t('welcome.guide')).attr('href', '#guide'), 'guide');
+        // In a new tab, so that the steps stay in sight.
+        const $guide = el('a', '', t('welcome.guide')).attr({ href: '#guide', target: '_blank', rel: 'noopener' });
+        // Names of the entries, as Instagram writes them.
+        const entry = (/** @type {string} */ name) => el('strong', '', t('welcome.' + name));
+        /**
+         * @param {string} iconName
+         * @param {JQuery} $text
+         */
+        const item = (iconName, $text) => el('li', 'd-flex gap-2').append(icon(iconName), $text);
         const $steps = el('ol', 'mb-4').append(
-            el('li', 'mb-2').append(withElements('welcome.step1', { guide: $guide })),
+            el('li', 'mb-2').append(
+                t('welcome.step1'),
+                el('ul', 'list-unstyled my-1').append(
+                    item('check-circle-fill text-success', withElements('welcome.required', { followers: entry('followers') })),
+                    item('plus-circle text-body-secondary', withElements('welcome.optional', {
+                        likes: entry('likes'),
+                        comments: entry('comments'),
+                        stories: entry('stories'),
+                        insights: entry('insights')
+                    }))
+                ),
+                el('p', 'mb-0').append(withElements('welcome.how', { guide: $guide }), ' ', t('welcome.extra'))
+            ),
             el('li', 'mb-2', t('welcome.step2')),
             el('li', 'mb-2').append(withElements('welcome.step3', { button: el('strong', '', t('action.openFiles')) }))
         );
@@ -36,7 +46,7 @@
         $main.append(el('section', 'welcome mx-auto my-4').append(
             el('h2', 'h3 mb-3', t('welcome.title')),
             $steps,
-            button(t('action.openFiles'), 'btn btn-primary', 'file-earmark').on('click', () => $('#files-input').trigger('click')),
+            button(t('action.openFiles'), 'btn btn-primary', 'file-earmark-zip').on('click', () => $('#files-input').trigger('click')),
             el('p', 'text-body-secondary mt-3').append(withElements('welcome.privacy', { local: el('strong', '', t('welcome.local')) }))
         ));
     }
@@ -157,7 +167,7 @@
             button(
                 t('action.exportMarkers') + (unsaved ? ' (' + number(unsaved) + ')' : ''),
                 'btn ' + (unsaved ? 'btn-primary' : 'btn-outline-secondary'),
-                'download'
+                'filetype-json'
             ).attr('title', unsaved ? t('markers.unsaved', { count: unsaved }) : t('markers.saved'))
                 .on('click', () => exportMarkers().catch(reportFailure))
         );
@@ -226,15 +236,14 @@
         const $body = el('tbody');
         const $head = el('tr');
 
-        [t('snapshots.date'), t('overview.followers'), t('overview.following'), t('snapshots.format'), t('snapshots.file'), ''].forEach((title) => el('th', '', title).attr('scope', 'col').appendTo($head));
+        [t('snapshots.date'), t('overview.followers'), t('overview.following'), t('snapshots.file'), ''].forEach((title) => el('th', '', title).attr('scope', 'col').appendTo($head));
 
         accountSnapshots().reverse().forEach((item) => {
             el('tr').append(
                 el('td', '', dayLabel(item)),
                 el('td', '', number(item.lists.followers.size)),
                 el('td', '', number(item.lists.following.size)),
-                el('td').append(badge(formatOf(item).toUpperCase(), 'muted')),
-                el('td', 'file text-body-secondary text-break', item.fileName),
+                el('td', 'file text-body-secondary text-break').append(fileName(item.fileName)),
                 el('td').append(button(t('action.remove'), 'btn btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
                     .on('click', () => removeSnapshot(item).catch(reportFailure)))
             ).appendTo($body);
