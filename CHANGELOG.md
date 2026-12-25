@@ -1,5 +1,7 @@
 # Changelog
 
+## 1.0.0-beta5
+
 ## 1.0.0-beta4
 
 - The CSV file of "You no longer follow" also has the day you stopped following each account, when the export has it.
