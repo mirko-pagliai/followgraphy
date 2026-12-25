@@ -12,7 +12,7 @@ From a computer, in the browser:
    ![Export your information, with the Create export button](../img/guide/create-export.png)
 
 3. Select the profile you want, if more than one appears, then **Export to device**.
-4. Choose **Customize information**, deselect everything except **Followers and following** and press **Save**.
+4. Choose **Customize information**, deselect everything except **Followers and following**, the only required one, and press **Save**. Other entries are optional and add likes, comments and data about your audience: see [what to export](#what-to-export).
 
    ![Followers and following selected, under Connections](../img/guide/followers-and-following.png)
 
@@ -45,17 +45,15 @@ The app compares the latest snapshot with the one before it. To choose others, u
 
 Click a username to see its history through all your snapshots.
 
-## See your likes and comments
+## What to export
 
-Before you unfollow someone, you can check how much you like what they post. The lists can show how many likes and comments you left to each account, and sort the accounts by them.
+Only one entry is required, the others add something. If an optional entry is missing, the app works all the same: you simply do not see that part.
 
-To see them, when you choose what to export select **Likes**, **Comments** and **Story interactions** too, besides **Followers and following**. The numbers only cover the date range of the export.
+- **Followers and following** (required): all the lists, the comparison between snapshots and the charts. It already includes pending requests, close friends and favorites.
+- **Likes**, **Comments** and **Story interactions** (optional): how many likes and comments you left to each account. You see them in the lists, which you can sort by **Most interactions**, so you know how much you like what an account posts before you unfollow it. The numbers only cover the date range of the export.
+- **Past Instagram insights** (optional, only for professional accounts): age, gender, cities and countries of your followers, and how many started and stopped following you in about 90 days. The **Audience** page appears in the menu.
 
-## See your audience
-
-If you have a professional account, Instagram can also tell you the age, gender, cities and countries of your followers, and how many started and stopped following you in about 90 days.
-
-To see them, when you choose what to export select **Past Instagram insights** too, besides **Followers and following**. The **Audience** page then appears in the menu.
+To add an optional entry, select it together with the required one when you choose **Customize information**.
 
 ## Where your data is
 
@@ -78,7 +76,7 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 ## Privacy
 
 - **Your data is not sent anywhere.** The app reads the zips on your device. It has no account to create, no statistics and no tracking, and the browser blocks its connections to any server.
-- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed, pending requests, close friends and favorites lists and, if you exported them, the audience insights and your likes and comments. It only counts them, for each account in the lists: the contents are not saved.
+- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed, pending requests, close friends and favorites lists and, if you exported them, the audience insights and your likes and comments. Likes and comments are only counted, for each account in the lists: their contents are not saved.
 - **If you use it online,** the page comes from GitHub, which receives your IP address as any website does. Your zips are not sent there.
 - **Links open only when you click them.** From then on you are on another website, such as Instagram or GitHub.
 

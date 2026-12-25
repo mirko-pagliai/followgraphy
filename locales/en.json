@@ -389,11 +389,11 @@
     },
     "error": {
         "unknownList": "{{file}} contains a list in an unknown format.",
-        "tooLarge": "{{file}} is too large: export only \"Followers and following\".",
+        "tooLarge": "{{file}} is too large: export only the entries listed in the guide.",
         "badZip": "{{file}} is not a readable zip: try downloading it again.",
         "badJson": "{{file}} contains a damaged file ({{entry}}).",
         "htmlDates": "{{file}} is in HTML format, with dates the app cannot read: export again choosing JSON, or with Instagram in English.",
-        "noLists": "{{file}} does not contain the followers and following lists.",
+        "noLists": "{{file}} does not contain the followers and following lists: export again and select \"Followers and following\" too, which is required.",
         "newerMarkers": "{{file}} was created by a newer version of the app.",
         "generic": "{{file}}: could not be read or saved."
     },

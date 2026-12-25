@@ -389,11 +389,11 @@
     },
     "error": {
         "unknownList": "{{file}} contiene un elenco in un formato non riconosciuto.",
-        "tooLarge": "{{file}} è troppo grande: esporta solo \"Follower e persone/Pagine seguite\".",
+        "tooLarge": "{{file}} è troppo grande: esporta solo le voci indicate nella guida.",
         "badZip": "{{file}} non è uno zip leggibile: prova a scaricarlo di nuovo.",
         "badJson": "{{file}} contiene un file danneggiato ({{entry}}).",
         "htmlDates": "{{file}} è in formato HTML, con date che l'app non sa leggere: ripeti l'esportazione scegliendo JSON, oppure con Instagram in inglese.",
-        "noLists": "{{file}} non contiene gli elenchi dei follower e dei seguiti.",
+        "noLists": "{{file}} non contiene gli elenchi dei follower e dei seguiti: ripeti l'esportazione selezionando anche \"Follower e persone/Pagine seguite\", che è obbligatoria.",
         "newerMarkers": "{{file}} è stato creato da una versione più recente dell'app.",
         "generic": "{{file}}: lettura o salvataggio non riusciti."
     },

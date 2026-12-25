@@ -20,7 +20,7 @@ test('shows the audience insights, only when an export has them', async ({ app, 
     await page.getByLabel('Snapshot', { exact: true }).selectOption({ index: 1 });
     await expect(app.main).toContainText('has no audience insights');
     await app.main.getByRole('link', { name: 'guide' }).click();
-    await expect(app.main.getByRole('heading', { name: 'See your audience' })).toBeVisible();
+    await expect(app.main.getByRole('heading', { name: 'What to export' })).toBeVisible();
 });
 
 test('the audience page fits a small screen', async ({ app, page }) => {
