@@ -8,7 +8,7 @@
     const { state, accountSnapshots, find, loaded, compute } = App.page;
     const { dayLabel, el, withElements, fileName } = App.elements;
     const { notify, reportFailure, confirmRemoval } = App.notices;
-    const { setView, go } = App.navigation;
+    const { focusMain, setView, go } = App.navigation;
 
     const MAX_JSON_BYTES = 20 * 1024 * 1024;
 
@@ -33,6 +33,27 @@
         }
 
         return true;
+    }
+
+    /**
+     * Something new is a success, unless some files were refused. Without anything
+     * new, files already known are not a problem, while the others are.
+     *
+     * @param {ImportResult} result
+     * @returns {NoticeType}
+     */
+    function importOutcome(result) {
+        const isKnown = result.known > 0 || result.markerFiles > 0;
+
+        if (result.problems.length) {
+            return result.added.length || isKnown ? 'warning' : 'danger';
+        }
+
+        if (result.added.length || result.markers) {
+            return 'success';
+        }
+
+        return isKnown ? 'info' : 'warning';
     }
 
     /** @param {ImportResult} result */
@@ -94,7 +115,7 @@
         /** @type {ImportResult} */
         const result = { added: [], known: 0, markers: 0, markerFiles: 0, ignored: 0, problems: [] };
 
-        notify(t('notice.reading'));
+        notify('info', t('notice.reading'));
 
         for (const file of files) {
             const isZip = /\.zip$/i.test(file.name);
@@ -149,7 +170,7 @@
 
         compute();
         App.layout.render();
-        notify(importSummary(result));
+        notify(importOutcome(result), importSummary(result));
     }
 
     /** @param {Date} date */
@@ -184,7 +205,7 @@
         state.lastExport = now.getTime();
         await App.storage.putAll('settings', [{ name: 'lastExport', value: state.lastExport }]);
         App.layout.render();
-        notify(t('notice.exported'));
+        notify('success', t('notice.exported'));
     }
 
     /**
@@ -202,20 +223,33 @@
         const name = App.slug + '-' + list + '-' + day + '.csv';
 
         download(name, App.csv.accounts(state.account, rows, dateTitle, navigator.languages[0]), 'text/csv');
-        notify(withElements('csv.exported', { file: fileName(name) }, { count: rows.length }));
+        notify('success', withElements('csv.exported', { file: fileName(name) }, { count: rows.length }));
     }
 
-    /** @type {FilesModule['removeSnapshot']} */
+    /**
+     * The zip on the device stays: opening it again brings the snapshot back.
+     *
+     * @param {Snapshot} snapshot
+     */
     async function removeSnapshot(snapshot) {
-        if (!window.confirm(t('snapshots.confirmRemove', { date: dayLabel(snapshot) }))) {
-            return;
-        }
-
         await App.storage.remove('snapshots', [snapshot.id]);
         state.snapshots = state.snapshots.filter((item) => item.id !== snapshot.id);
         compute();
         App.layout.render();
-        notify(t('snapshots.removed', { date: dayLabel(snapshot) }));
+        // The pressed button is gone with its row.
+        focusMain();
+        notify('success', t('snapshots.removed', { date: dayLabel(snapshot) }));
+    }
+
+    /** @type {FilesModule['confirmRemoveSnapshot']} */
+    function confirmRemoveSnapshot(snapshot) {
+        confirmRemoval({
+            title: t('snapshots.confirmTitle', { date: dayLabel(snapshot) }),
+            content: [el('p', '', t('snapshots.confirmText'))],
+            cancel: t('snapshots.cancel'),
+            confirm: t('snapshots.confirm'),
+            action: () => removeSnapshot(snapshot)
+        });
     }
 
     /**
@@ -233,14 +267,14 @@
         compute();
         // Another account, or the welcome page when there is none.
         go('overview');
-        notify(t('removeAll.done', { account: account }), () => {
+        notify('success', t('removeAll.done', { account: account }), () => {
             App.storage.putAll('snapshots', removed).then(() => {
                 // Pressing the button twice must not add them twice.
                 state.snapshots.push(...removed.filter((item) => !find(item.id)));
                 Object.assign(state, { account: account, currentId: currentId, baseId: baseId });
                 compute();
                 go('snapshots');
-                notify(t('removeAll.undone', { account: account }));
+                notify('success', t('removeAll.undone', { account: account }));
             }).catch(reportFailure);
         });
     }
@@ -267,7 +301,7 @@
         importFiles: importFiles,
         exportMarkers: exportMarkers,
         exportList: exportList,
-        removeSnapshot: removeSnapshot,
+        confirmRemoveSnapshot: confirmRemoveSnapshot,
         confirmRemoveSnapshots: confirmRemoveSnapshots
     };
 }(globalThis.App));

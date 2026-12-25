@@ -465,9 +465,13 @@ interface RemovalQuestion {
     action: () => Promise<void>;
 }
 
+/** The Bootstrap color of a message: done, just to know, partly done or to be checked, failed. */
+type NoticeType = 'success' | 'info' | 'warning' | 'danger';
+
 interface NoticesModule {
+    clearNotice(): void;
     confirmRemoval(question: RemovalQuestion): void;
-    notify(lines: string | JQuery | (string | JQuery)[], undo?: () => void): void;
+    notify(type: NoticeType, lines: string | JQuery | (string | JQuery)[], undo?: () => void): void;
     reportFailure(error: unknown): void;
 }
 
@@ -504,7 +508,7 @@ interface FilesModule {
     importFiles(files: File[], fromFolder: boolean): Promise<void>;
     exportMarkers(): Promise<void>;
     exportList(rows: Row[]): void;
-    removeSnapshot(snapshot: Snapshot): Promise<void>;
+    confirmRemoveSnapshot(snapshot: Snapshot): void;
     confirmRemoveSnapshots(): void;
 }
 

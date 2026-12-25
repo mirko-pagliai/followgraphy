@@ -46,9 +46,8 @@
         <input type="file" id="files-input" accept=".zip,.json" multiple hidden data-i18n-label="header.filesInput" aria-label="Zip or markers files">
     </header>
 
-    <div class="sticky-top bg-primary-subtle text-primary-emphasis">
-        <div class="container-xxl d-flex align-items-center gap-2 py-2" id="notice" role="status" aria-live="polite" hidden></div>
-    </div>
+    <!-- Always there, also when empty: screen readers only read the changes of what they already know. -->
+    <div class="container-xxl sticky-top pe-none" id="notice" role="status"></div>
 
     <div class="container-xxl flex-grow-1 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start gap-4 py-4">
         <div class="sidebar" id="sidebar" hidden>

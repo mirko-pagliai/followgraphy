@@ -111,7 +111,10 @@ main:focus {
     background: rgb(0 0 0 / 50%);
 }
 
+/* Beside a short text the undo stays on the same line, on a narrow screen it goes below. */
 .notice-text {
+    flex: 1 1 13rem;
+    min-width: 0;
     max-height: 30vh;
 }
 
@@ -156,7 +159,7 @@ main:focus {
 
 /* The notice at the top of the page must not cover the title of a section. */
 .guide [id] {
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 6rem;
 }
 
 /* Screenshots of a dense screen, near their real size. */
