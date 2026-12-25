@@ -88,3 +88,18 @@ test.describe('on a small screen', () => {
         }
     });
 });
+
+test('without the libraries, tells how to get the app', async ({ page, app }) => {
+    const message = page.locator('#missing-libraries');
+
+    await expect(app.main).not.toBeEmpty();
+    await expect(message).toBeHidden();
+
+    // As in a copy of the repository without npm install.
+    const source = await page.context().newPage();
+
+    await source.route('**/lib/**', (route) => route.abort());
+    await source.goto(page.url());
+    await expect(source.locator('#missing-libraries')).toBeVisible();
+    await expect(source.locator('#missing-libraries')).toContainText('npm install');
+});
