@@ -146,13 +146,16 @@ The tests also check that `js/locales.js` is up to date and that every text used
 
 Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
 
-When `develop` is ready:
+Right after a release, prepare the next version on `develop`:
 
-1. On `develop`, write the new version in `VERSION`, and nowhere else.
-2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta1`. The tests fail if the latest entry is not about the version in `VERSION`.
+1. Write its number in `VERSION`, and nowhere else.
+2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta2`. The tests fail if the latest entry is not about the version in `VERSION`, or is empty.
 3. Commit and push: the [Git hook](#generated-files) updates the version shown in the app.
-4. Open a pull request from `develop` to `main`. When the tests pass, merge it with a merge commit, not with a squash or a rebase, and keep `develop`: the two branches go on sharing the same history.
-5. Publish the release from `main`, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta1`. Leave the description empty: the workflow replaces it.
+
+From then on, add to that entry every change that matters to those who use the app. When `develop` is ready:
+
+1. Open a pull request from `develop` to `main`. When the tests pass, merge it with a merge commit, not with a squash or a rebase, and keep `develop`: the two branches go on sharing the same history.
+2. Publish the release from `main`, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta2`. Leave the description empty: the workflow replaces it.
 
 If the tag is wrong, or the changelog has no entry for the version, the workflow stops before changing the release and the site.
 

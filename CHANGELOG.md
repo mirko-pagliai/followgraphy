@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta2
+
+- The README explains how to use the app online, or download a copy that also works offline.
+
 ## 1.0.0-beta1
 
 First beta.
