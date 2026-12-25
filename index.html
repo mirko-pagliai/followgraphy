@@ -8,11 +8,12 @@
     <meta name="referrer" content="no-referrer">
     <title>FollowGraphy</title>
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+    <script async src="js/preload.js"></script>
     <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="lib/bootstrap-icons/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/config.js"></script>
-    <script src="js/version.js"></script>
+    <script defer src="js/version.js"></script>
     <script src="js/theme.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -83,31 +84,32 @@
 
     <noscript><p class="container-xxl">This app needs JavaScript.</p></noscript>
 
-    <script src="lib/jquery/jquery.slim.min.js"></script>
-    <script src="lib/jszip/jszip.min.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/locales.js"></script>
-    <script src="js/guide.js"></script>
-    <script src="js/parser.js"></script>
-    <script src="js/analysis.js"></script>
-    <script src="js/audience.js"></script>
-    <script src="js/interactions.js"></script>
-    <script src="js/trends.js"></script>
-    <script src="js/storage.js"></script>
-    <script src="js/markers.js"></script>
-    <script src="js/csv.js"></script>
-    <script src="js/ui/page.js"></script>
-    <script src="js/ui/elements.js"></script>
-    <script src="js/ui/notices.js"></script>
-    <script src="js/ui/navigation.js"></script>
-    <script src="js/ui/files.js"></script>
-    <script src="js/ui/marking.js"></script>
-    <script src="js/ui/history.js"></script>
-    <script src="js/ui/list.js"></script>
-    <script src="js/ui/pages.js"></script>
-    <script src="js/ui/charts.js"></script>
-    <script src="js/ui/audience.js"></script>
-    <script src="js/ui/layout.js"></script>
-    <script src="js/app.js"></script>
+    <!-- With "defer" they download together, and run in this order. -->
+    <script defer src="lib/jquery/jquery.slim.min.js"></script>
+    <script defer src="lib/jszip/jszip.min.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/locales.js"></script>
+    <script defer src="js/guide.js"></script>
+    <script defer src="js/parser.js"></script>
+    <script defer src="js/analysis.js"></script>
+    <script defer src="js/audience.js"></script>
+    <script defer src="js/interactions.js"></script>
+    <script defer src="js/trends.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/markers.js"></script>
+    <script defer src="js/csv.js"></script>
+    <script defer src="js/ui/page.js"></script>
+    <script defer src="js/ui/elements.js"></script>
+    <script defer src="js/ui/notices.js"></script>
+    <script defer src="js/ui/navigation.js"></script>
+    <script defer src="js/ui/files.js"></script>
+    <script defer src="js/ui/marking.js"></script>
+    <script defer src="js/ui/history.js"></script>
+    <script defer src="js/ui/list.js"></script>
+    <script defer src="js/ui/pages.js"></script>
+    <script defer src="js/ui/charts.js"></script>
+    <script defer src="js/ui/audience.js"></script>
+    <script defer src="js/ui/layout.js"></script>
+    <script defer src="js/app.js"></script>
 </body>
 </html>

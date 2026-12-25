@@ -24,14 +24,18 @@ main:focus {
 /*
  * Outlined colors. Some of Bootstrap's are too pale on white or too dark on a
  * dark background: these have a contrast of at least 4.5:1 in both themes, also
- * on the light background they get under the mouse.
+ * in the gray box of the lists and on the background they get under the mouse.
  */
 .btn-outline-success {
+    --bs-btn-color: #146c43;
+    --bs-btn-border-color: #146c43;
     --bs-btn-hover-color: #146c43;
     --bs-btn-hover-bg: var(--bs-success-bg-subtle);
 }
 
 .btn-outline-danger {
+    --bs-btn-color: #b02a37;
+    --bs-btn-border-color: #b02a37;
     --bs-btn-hover-color: #b02a37;
     --bs-btn-hover-bg: var(--bs-danger-bg-subtle);
 }

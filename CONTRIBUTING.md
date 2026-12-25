@@ -110,6 +110,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `js/ui/audience.js` | Audience page |
 | `js/ui/layout.js` | Menus and drawing of the whole page |
 | `js/theme.js` | Light or dark theme |
+| `js/preload.js` | Early download of the icon font, for the website |
 | `tests/` | Tests of the logic, run by Node.js |
 | `tests/ui/` | Tests of the interface, run by Playwright |
 

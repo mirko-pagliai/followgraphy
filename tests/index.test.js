@@ -17,6 +17,12 @@ test('every file used by index.html is bundled', () => {
     files.forEach((name) => assert.ok(fs.existsSync(path.join(root, name)), name));
 });
 
+test('the preloaded font has the same address as in the styles', () => {
+    const [, address] = read('lib/bootstrap-icons/bootstrap-icons.min.css').match(/url\("([^"]+\.woff2[^"]*)"\)/);
+
+    assert.ok(read('js/preload.js').includes('\'lib/bootstrap-icons/' + address + '\''), address);
+});
+
 test('every icon used by the interface exists', () => {
     const css = read('lib/bootstrap-icons/bootstrap-icons.min.css');
     const app = fs.readdirSync(path.join(root, 'js/ui')).map((name) => read('js/ui/' + name)).join('\n');
