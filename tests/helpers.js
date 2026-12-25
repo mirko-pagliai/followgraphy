@@ -2,7 +2,7 @@
 
 // The app uses classic scripts that attach to globalThis.App: load them in order.
 globalThis.JSZip = require('../lib/jszip/jszip.min.js');
-['config', 'version', 'i18n', 'locales', 'html-reader', 'audience', 'parser', 'analysis', 'trends', 'storage', 'markers', 'csv']
+['config', 'version', 'i18n', 'locales', 'html-reader', 'audience', 'interactions', 'parser', 'analysis', 'trends', 'storage', 'markers', 'csv']
     .forEach((name) => require('../js/' + name + '.js'));
 
 const FOLDER = 'connections/followers_and_following/';
@@ -83,6 +83,37 @@ const audienceHtml = (values) => '<main><div><div><table>' + Object.entries(valu
     .map(([label, value]) => '<tr><td colspan="2" class="x">' + label + '<div><div>' + value.replace('\'', '&#039;') + '</div></div></td></tr>')
     .join('') + '</table></div></div></main>';
 
+/** A like, in an export in another language: labels cannot be relied on. */
+const likedPost = (username, name) => ({
+    timestamp: 1,
+    media: [],
+    label_values: [
+        { label: 'URL', value: 'https://www.instagram.com/p/demo/', href: 'https://www.instagram.com/p/demo/' },
+        { title: 'Hashtag', dict: [{ title: '', dict: [{ label: 'Nome', value: 'alice.demo' }] }] },
+        { title: 'Titolare', dict: [{ title: '', dict: [{ label: 'URL', value: '' }, { label: 'Nome', value: name }, { label: 'Nome utente', value: username }] }] },
+        { title: 'Brand partner', dict: [{ title: '', dict: [{ label: 'URL', value: '' }, { label: 'Nome', value: '' }, { label: 'Nome utente', value: 'alice.demo' }] }] }
+    ]
+});
+
+const comment = (text, owner) => ({
+    string_map_data: { Comment: { value: text }, ...(owner && { 'Media Owner': { value: owner } }), Time: { timestamp: 1 } }
+});
+
+const htmlLikedPost = (username, name) => {
+    const group = (title, pairs) => '<tr><td colspan="2"><div><div><h2>' + title + '</h2><div><div><div><table><tr><td colspan="2"><div><table>'
+        + pairs.filter((pair) => pair[1]).map((pair) => '<tr><td class="x">' + pair.join('</td><td class="y">') + '</td></tr>').join('')
+        + '</table></div></td></tr></table></div></div></div></div></div></td></tr>';
+
+    return '<div><div><table><tr><td colspan="2">URL<div><a target="_blank" href="https://www.instagram.com/p/demo/">x</a></div></td></tr>'
+        + group('Hashtag', [['Nome', 'alice.demo']]) + group('Titolare', [['Nome', name], ['Nome utente', username]])
+        + '</table></div><div>set 09, 2026 5:30 pm</div></div>';
+};
+
+const htmlComment = (text, owner) => '<div><div><table>'
+    + [['Comment', text], ['Media Owner', owner]].filter((pair) => pair[1])
+        .map(([label, value]) => '<tr><td colspan="2" class="x">' + label + '<div><div>' + value + '</div></div></td></tr>').join('')
+        + '<tr><td>Time</td><td>set 09, 2026 5:30 pm</td></tr></table></div></div>';
+
 function snapshot(time, followers, following, recentlyUnfollowed) {
     const lists = { followers: new Map(followers), following: new Map(following) };
 
@@ -106,5 +137,9 @@ module.exports = {
     snapshot,
     AUDIENCE,
     audienceJson,
-    audienceHtml
+    audienceHtml,
+    likedPost,
+    comment,
+    htmlLikedPost,
+    htmlComment
 };

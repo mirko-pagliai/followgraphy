@@ -73,6 +73,12 @@
         "unsaved_one": "{{count}} modifica ai marcatori da esportare",
         "unsaved_other": "{{count}} modifiche ai marcatori da esportare"
     },
+    "interactions": {
+        "likes_one": "{{count}} tuo like",
+        "likes_other": "{{count}} tuoi like",
+        "comments_one": "{{count}} tuo commento",
+        "comments_other": "{{count}} tuoi commenti"
+    },
     "audience": {
         "title": "Pubblico",
         "help": "I tuoi follower nel loro insieme, secondo Instagram. Periodo: {{period}}.",
@@ -326,7 +332,8 @@
     "sort": {
         "newest": "Più recenti",
         "oldest": "Meno recenti",
-        "name": "A-Z"
+        "name": "A-Z",
+        "interactions": "Più interazioni"
     },
     "renames": {
         "title": "Cambi di nome",

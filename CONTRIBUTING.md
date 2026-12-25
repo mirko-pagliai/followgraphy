@@ -85,6 +85,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `js/html-reader.js` | Reading the lists of HTML exports |
 | `js/analysis.js` | Lists and comparisons |
 | `js/audience.js` | Reading the insights about the followers |
+| `js/interactions.js` | Counting likes and comments for each account |
 | `js/trends.js` | Numbers behind the charts |
 | `js/markers.js` | Markers and username changes |
 | `js/csv.js` | Lists as CSV files |

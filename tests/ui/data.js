@@ -1,6 +1,6 @@
 'use strict';
 
-const { exportFile, AUDIENCE, audienceJson, follower, followed, labelled, htmlPage, htmlFollower, htmlFollowed } = require('../helpers.js');
+const { exportFile, AUDIENCE, audienceJson, likedPost, comment, follower, followed, labelled, htmlPage, htmlFollower, htmlFollowed } = require('../helpers.js');
 
 const seconds = (date) => Date.parse(date + 'T10:00:00Z') / 1000;
 
@@ -8,13 +8,15 @@ const seconds = (date) => Date.parse(date + 'T10:00:00Z') / 1000;
 const upload = (name, content) => ({ name: name, mimeType: 'application/octet-stream', buffer: Buffer.from(content) });
 
 /** A JSON export. `followers`, `following` and `pending` map usernames to dates; the other lists are optional. */
-async function jsonExport(account, date, { followers, following, pending = {}, closeFriends, favorites, audience }) {
+async function jsonExport(account, date, { followers, following, pending = {}, closeFriends, favorites, audience, likes, comments }) {
     const entries = (list, build) => Object.entries(list).map(([username, day]) => build(username, seconds(day)));
     const file = await exportFile('instagram-' + account + '-' + date + '-demo.zip', {
         'followers_1.json': entries(followers, follower),
         'following.json': { relationships_following: entries(following, followed) },
         'pending_follow_requests.json': { relationships_follow_requests_sent: entries(pending, follower) },
         ...(closeFriends && { 'close_friends.json': entries(closeFriends, labelled) }),
+        ...(likes && { 'your_instagram_activity/likes/liked_posts.json': likes.map((username) => likedPost(username, '')) }),
+        ...(comments && { 'your_instagram_activity/comments/post_comments_1.json': comments.map((username) => comment('Nice!', username)) }),
         ...(audience && { 'logged_information/past_instagram_insights/audience_insights.json': audienceJson(audience) }),
         ...(favorites && { 'profiles_you\'ve_favorited.json': entries(favorites, labelled) })
     }, new Date(date + 'T10:00:00Z'));
@@ -75,6 +77,12 @@ const withCloseLists = () => jsonExport('demo.account', '2026-09-20', {
     favorites: { 'dora.demo': '2026-05-01', 'elio.demo': '2026-05-02' }
 });
 
+const withInteractions = () => jsonExport('demo.account', '2026-09-20', {
+    ...LATER,
+    likes: ['elio.demo', 'elio.demo', 'fabio.demo'],
+    comments: ['elio.demo']
+});
+
 const withAudience = () => jsonExport('demo.account', '2026-09-20', { ...LATER, audience: AUDIENCE });
 
 async function htmlExport() {
@@ -86,4 +94,4 @@ async function htmlExport() {
     return upload(file.name, await file.arrayBuffer());
 }
 
-module.exports = { upload, earlier, later, withCloseLists, withAudience, otherAccount, longList, trends, htmlExport };
+module.exports = { upload, earlier, later, withCloseLists, withInteractions, withAudience, otherAccount, longList, trends, htmlExport };

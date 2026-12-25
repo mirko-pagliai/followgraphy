@@ -6,8 +6,8 @@
 
     const t = App.i18n.t;
     const number = App.i18n.number;
-    const { PAGE_SIZE, STATUSES, SORT_ORDERS, FILTERS, state, isOldEnough, closeListsOf, matchesFilter, sortRows } = App.page;
-    const { ROW_CLASS, ICONS, el, icon, button, toggleClass, badge, closeBadges, heading, isDeleted, profileLink } = App.elements;
+    const { PAGE_SIZE, STATUSES, SORT_ORDERS, FILTERS, state, isOldEnough, closeListsOf, interactions, matchesFilter, sortRows } = App.page;
+    const { ROW_CLASS, ICONS, el, icon, button, toggleClass, badge, closeBadges, interactionTexts, heading, isDeleted, profileLink } = App.elements;
     const { reportFailure } = App.notices;
     const { exportList } = App.files;
     const { markSelected, markerButtons, checkBadge, noteEditor } = App.marking;
@@ -46,7 +46,7 @@
             $meta.append(badge(t('badge.maybeVanished'), 'warn'));
         }
 
-        $meta.append(closeBadges(row.username), checkBadge(row.username));
+        $meta.append(closeBadges(row.username), checkBadge(row.username), interactionTexts(row.username));
         $info.append($meta);
 
         if (marker.note && state.openNote !== row.username) {
@@ -268,7 +268,11 @@
             $sort
         );
 
-        SORT_ORDERS.forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
+        const orders = SORT_ORDERS.filter((order) => order !== 'interactions' || interactions());
+
+        // Another account may not have what the chosen order needs.
+        state.sort = orders.includes(state.sort) ? state.sort : orders[0];
+        orders.forEach((order) => el('option', '', t('sort.' + order)).val(order).appendTo($sort));
         $sort.val(state.sort).on('change', function () {
             state.sort = SORT_ORDERS.find((order) => order === this.value) || state.sort;
             refresh();

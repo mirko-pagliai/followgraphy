@@ -135,6 +135,25 @@
     }
 
     /**
+     * What the user did with the contents of the account. Nothing when the export does not tell.
+     *
+     * @type {ElementsModule['interactionTexts']}
+     */
+    function interactionTexts(username) {
+        const { likes = 0, comments = 0 } = App.page.interactions()?.get(username) || {};
+
+        if (!likes && !comments) {
+            return $();
+        }
+
+        // Together, so that they go to a new line as one.
+        return el('span', 'd-inline-flex flex-wrap column-gap-2').append(
+            likes ? el('span', '', App.i18n.t('interactions.likes', { count: likes })).prepend(icon('hand-thumbs-up'), ' ') : $(),
+            comments ? el('span', '', App.i18n.t('interactions.comments', { count: comments })).prepend(icon('chat'), ' ') : $()
+        );
+    }
+
+    /**
      * Title of a page, with the same icon it has in the menu. No icon without a view.
      *
      * @type {ElementsModule['heading']}
@@ -182,6 +201,7 @@
         toggleClass: toggleClass,
         badge: badge,
         closeBadges: closeBadges,
+        interactionTexts: interactionTexts,
         heading: heading,
         isDeleted: isDeleted,
         profileLink: profileLink

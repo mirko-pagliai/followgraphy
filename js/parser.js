@@ -174,6 +174,33 @@
     }
 
     /**
+     * Likes and comments are an extra too: a file that cannot be read is left out.
+     *
+     * @param {ZipEntry[]} files
+     * @param {ExportFormat} format
+     * @param {Partial<SnapshotLists>} lists
+     */
+    async function parseInteractions(files, format, lists) {
+        const found = [];
+
+        for (const file of files) {
+            const kind = App.interactions.kindOf(file.name.slice(0, -format.length - 1));
+
+            if (kind) {
+                const text = await file.async('string');
+
+                try {
+                    found.push({ ...kind, entries: format === 'html' ? App.htmlReader.readBlocks(text) : findEntries(JSON.parse(text)) });
+                } catch {
+                    // Nothing to tell: the lists are what matters.
+                }
+            }
+        }
+
+        return found.length ? App.interactions.read(found, new Set(Object.values(lists).flatMap((list) => [...list.keys()]))) : null;
+    }
+
+    /**
      * FNV-1a hash: enough to recognize two copies of the same export.
      *
      * @param {string} text
@@ -244,6 +271,7 @@
 
         const insights = files.find((entry) => AUDIENCE_FILE.test(entry.name.slice(0, -extension.length)));
         const audience = insights ? parseAudience(await insights.async('string'), format) : null;
+        const interactions = await parseInteractions(files, format, lists);
         const nameParts = FILE_NAME.exec(file.name);
         const hasZipDate = generatedAt > Date.UTC(2010, 0, 1);
         const time = hasZipDate
@@ -262,7 +290,8 @@
             fileName: file.name,
             skipped: skipped,
             lists: { ...lists, followers: followers, following: following },
-            ...(audience && { audience: audience })
+            ...(audience && { audience: audience }),
+            ...(interactions && { interactions: interactions })
         };
     }
 

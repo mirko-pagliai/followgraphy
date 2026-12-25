@@ -14,6 +14,16 @@ type ExportFormat = 'json' | 'html';
 /** Username -> date of the follow or of the request, in seconds. 0 when the export has no date. */
 type AccountMap = Map<string, number>;
 
+/** A label with its value, or a group of them. */
+interface LabelValue {
+    label?: string;
+    value?: string;
+    dict?: LabelValue[];
+}
+
+/** What the user did with the contents of each account. Only accounts of the lists, with at least one. */
+type InteractionMap = Map<string, { likes: number; comments: number }>;
+
 /** The lists of an export. The optional ones are missing when the export does not have them. */
 interface SnapshotLists {
     followers: AccountMap;
@@ -50,6 +60,8 @@ interface Snapshot {
     lists: SnapshotLists;
     /** Only when the export has the insights, which Instagram gives to professional accounts. */
     audience?: Audience;
+    /** Only when the export has likes or comments. */
+    interactions?: InteractionMap;
 }
 
 /** `share` is from 0 to 1. Names are in the language Instagram had. */
@@ -76,7 +88,7 @@ interface ExportEntry {
     title?: string;
     timestamp?: number | null;
     string_list_data?: { href?: string; value?: string; timestamp?: number | null }[];
-    label_values?: { label?: string; value?: string }[];
+    label_values?: LabelValue[];
     /** Only in the insights: label -> value. */
     string_map_data?: Record<string, { value: string }>;
 }
@@ -220,7 +232,7 @@ type View = 'overview' | 'trends' | 'audience' | SituationList | ChangesList | '
 
 type Filter = 'all' | 'todo' | MarkerStatus;
 
-type SortOrder = 'oldest' | 'newest' | 'name';
+type SortOrder = 'oldest' | 'newest' | 'name' | 'interactions';
 
 type Tone = 'muted' | 'warn' | 'ok';
 
@@ -296,8 +308,23 @@ interface I18nModule {
 
 interface HtmlReaderModule {
     readEntries(html: string): ExportEntry[] | null;
+    /** The HTML of each entry, for pages with more than labels. */
+    readBlocks(html: string): string[];
     /** Values of a page made of labels and values, such as the insights. */
     readValues(html: string): string[];
+}
+
+interface InteractionKind {
+    counts: 'likes' | 'comments';
+    /** Where the account is: owner of a post, title of the entry, or in a comment. */
+    shape: 'owner' | 'title' | 'comment';
+}
+
+interface InteractionsModule {
+    /** What a file of the export has, from its path without extension. Undefined when it is of no use here. */
+    kindOf(path: string): InteractionKind | undefined;
+    /** Entries are objects in JSON and pieces of page in HTML. Only `known` accounts are kept. */
+    read(files: (InteractionKind & { entries: (ExportEntry | string)[] })[], known: Set<string>): InteractionMap;
 }
 
 interface AudienceModule {
@@ -420,6 +447,8 @@ interface PageModule {
     checkOf(username: string, marker: Marker): UnfollowCheck;
     /** Which of these lists the account is in, in the latest snapshot. */
     closeListsOf(username: string): CloseList[];
+    /** From the latest snapshot that has them. */
+    interactions(): InteractionMap | undefined;
     isOldEnough(row: Row): boolean;
     matchesFilter(username: string, filter: Filter): boolean;
     sortRows(rows: Row[]): Row[];
@@ -438,6 +467,7 @@ interface ElementsModule {
     toggleClass(name: string, active: boolean): string;
     badge(text: string, tone: Tone, iconName?: string): JQuery;
     closeBadges(username: string): JQuery[];
+    interactionTexts(username: string): JQuery;
     heading(view: View | null, title: string, help?: string): JQuery;
     isDeleted(username: string): boolean;
     profileLink(username: string, className: string, ...content: (JQuery | Text | string)[]): JQuery;
@@ -531,6 +561,7 @@ interface AppModules {
     parser: ParserModule;
     analysis: AnalysisModule;
     audience: AudienceModule;
+    interactions: InteractionsModule;
     trends: TrendsModule;
     storage: StorageModule;
     markers: MarkersModule;

@@ -73,6 +73,12 @@
         "unsaved_one": "{{count}} marker change to export",
         "unsaved_other": "{{count}} marker changes to export"
     },
+    "interactions": {
+        "likes_one": "{{count}} like from you",
+        "likes_other": "{{count}} likes from you",
+        "comments_one": "{{count}} comment from you",
+        "comments_other": "{{count}} comments from you"
+    },
     "audience": {
         "title": "Audience",
         "help": "All your followers together, according to Instagram. Period: {{period}}.",
@@ -326,7 +332,8 @@
     "sort": {
         "newest": "Newest first",
         "oldest": "Oldest first",
-        "name": "A-Z"
+        "name": "A-Z",
+        "interactions": "Most interactions"
     },
     "renames": {
         "title": "Username changes",

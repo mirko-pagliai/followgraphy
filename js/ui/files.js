@@ -70,9 +70,16 @@
      * @param {Snapshot} snapshot
      */
     async function addMissingData(known, snapshot) {
-        if (Object.keys(snapshot.lists).some((name) => !(name in known.lists)) || (snapshot.audience && !known.audience)) {
+        const hasMore = Object.keys(snapshot.lists).some((name) => !(name in known.lists))
+            || (snapshot.audience && !known.audience) || (snapshot.interactions && !known.interactions);
+
+        if (hasMore) {
             known.lists = { ...snapshot.lists, ...known.lists };
-            Object.assign(known, snapshot.audience && { audience: snapshot.audience });
+            Object.assign(
+                known,
+                snapshot.audience && { audience: snapshot.audience },
+                snapshot.interactions && { interactions: snapshot.interactions }
+            );
             await App.storage.putAll('snapshots', [known]);
         }
     }

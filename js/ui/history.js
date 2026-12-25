@@ -6,7 +6,7 @@
 
     const t = App.i18n.t;
     const { state, accountSnapshots, loaded } = App.page;
-    const { ICONS, dayLabel, el, icon, button, badge, closeBadges, isDeleted, profileLink } = App.elements;
+    const { ICONS, dayLabel, el, icon, button, badge, closeBadges, interactionTexts, isDeleted, profileLink } = App.elements;
     const { markerButtons, checkBadge, noteEditor } = App.marking;
 
     // Icons of the history of an account, by event.
@@ -118,6 +118,7 @@
                     status('followers'),
                     status('following'),
                     closeBadges(history.username),
+                    interactionTexts(history.username),
                     isDeleted(history.username)
                         ? badge(t('badge.deleted'), 'muted')
                         : profileLink(history.username, 'ms-sm-auto', icon('box-arrow-up-right'), ' ', document.createTextNode(t('history.instagram')))
