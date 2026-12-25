@@ -23,13 +23,17 @@ Issues, pull requests and comments must be in English.
 
 ## Development
 
-Edit the files and reload `index.html`: there is nothing to build, except for the [guide](#guide) and the [translations](#translations). The tools need Node.js 22.13 or later in the 22 series, or 24 and later, and are installed with npm:
+The repository does not contain the [libraries](#libraries) the app needs: until you install them, `index.html` only shows a message. You need Node.js 22.13 or later in the 22 series, or 24 and later. In the folder of the repository, run:
 
 ```
 npm install
 ```
 
-This also turns on a [Git hook](#generated-files), unless you already have others. Tests use invented data:
+This installs the libraries and the development tools, and turns on a [Git hook](#generated-files), unless you already have others. Then open `index.html` with a double click.
+
+Edit the files and reload the page: there is nothing to build, except for the [guide](#guide) and the [translations](#translations).
+
+Tests use invented data:
 
 ```
 node --test
@@ -66,7 +70,10 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 |---|---|
 | `VERSION` | Current version: the only place where it is edited |
 | `CHANGELOG.md` | What changed in each version, the latest first |
-| `package.json`, `eslint.config.mjs`, `tsconfig.json`, `playwright.config.mjs` | Development tools: the app does not use them |
+| `package.json` | Versions of the libraries and of the development tools |
+| `eslint.config.mjs`, `tsconfig.json`, `playwright.config.mjs` | Settings of the development tools: the app does not use them |
+| `tools/copy-libraries.js` | Copies the libraries to `lib/` |
+| `lib/` | Libraries loaded by the app: not in the repository, do not edit |
 | `types/app.d.ts` | Types shared by the scripts, only for the type check and the editors |
 | `js/config.js` | App name |
 | `tools/build-version.js` | Checks the version and writes `js/version.js` |
@@ -103,6 +110,21 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `js/theme.js` | Light or dark theme |
 | `tests/` | Tests of the logic, run by Node.js |
 | `tests/ui/` | Tests of the interface, run by Playwright |
+
+## Libraries
+
+The app uses Bootstrap, Bootstrap Icons, jQuery (slim) and JSZip. They are npm packages, with their exact versions in `package.json`. `npm install` copies the few files the app loads, with their licenses, to `lib`, which Git ignores. The app only reads `lib`, so it works offline. The zip and the site of each release already include it.
+
+If `lib` is missing or out of date, for example after changing branch, run `npm install` again.
+
+To update a library, install the exact version you want, then copy the files and try the app:
+
+```
+npm install --save-exact bootstrap@<version>
+node tools/copy-libraries.js
+```
+
+Commit `package.json` and `package-lock.json`. To load another file or library, add it to the list in `tools/copy-libraries.js`.
 
 ## Generated files
 
@@ -148,7 +170,7 @@ For transparency and insight into our release cycle and to maintain backward com
 
 Here, backward compatibility means that a new version keeps working with the data saved in the browser and with the markers files exported by the earlier ones. A change that breaks this needs a new major version.
 
-Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
+Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, [libraries](#libraries) included, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
 
 Right after a release, prepare the next version on `develop`:
 

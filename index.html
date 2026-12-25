@@ -16,6 +16,13 @@
     <script src="js/theme.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <!-- Bootstrap hides this: it shows only when the libraries are missing, as in a copy of the source code. -->
+    <div class="d-none" id="missing-libraries">
+        <p><strong>FollowGraphy cannot start: this is its source code, without the libraries it needs.</strong></p>
+        <p>To use the app, <a href="https://mirko-pagliai.github.io/followgraphy/">open it online</a> or download the zip whose name starts with <em>followgraphy-</em> from the <a href="https://github.com/mirko-pagliai/followgraphy/releases">releases</a>.</p>
+        <p>To work on the code, run <code>npm install</code> in this folder and reload the page.</p>
+    </div>
+
     <header class="navbar bg-body-tertiary border-bottom py-2 py-md-3">
         <div class="container-xxl gap-2">
             <h1 class="fs-5 mb-0">
