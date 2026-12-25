@@ -8,7 +8,7 @@ Los textos en español los ha traducido Claude, una inteligencia artificial. Si 
 
 Desde una computadora, en el navegador:
 
-1. En Instagram, abre el [Centro de cuentas](https://accountscenter.instagram.com/).
+1. En Instagram, abre el [Centro de cuentas](https://accountscenter.instagram.com/) (en algunas cuentas ya se llama **Cuenta de Meta**).
 2. Elige **Tu información y permisos**, luego **Exportar tu información** y **Crear exportación**.
 
    ![Exportar tu información, con el botón Crear exportación (Instagram en inglés)](../img/guide/create-export.png)

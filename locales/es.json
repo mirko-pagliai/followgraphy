@@ -235,6 +235,7 @@
     },
     "gone": {
         "unfollowed": "dejaste de seguirla",
+        "unfollowedOn": "dejaste de seguirla el {{date}}",
         "vanished": "la cuenta ya no aparece",
         "unknown": "motivo no disponible"
     },
@@ -366,7 +367,10 @@
         "file": "Archivo",
         "remove": "Quitar la instantánea del {{date}}",
         "removed": "Se ha quitado la instantánea del {{date}}.",
-        "confirmRemove": "¿Quitar de la app la instantánea del {{date}}?\n\nEl zip de tu dispositivo no se toca: si vuelves a abrirlo, la instantánea regresa."
+        "confirmTitle": "¿Quitar de la app la instantánea del {{date}}?",
+        "confirmText": "El zip de tu dispositivo no se toca: si vuelves a abrirlo, la instantánea regresa.",
+        "cancel": "Conservarla",
+        "confirm": "Quitar instantánea"
     },
     "removeAll": {
         "button": "Quitar todas",

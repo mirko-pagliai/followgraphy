@@ -92,6 +92,17 @@ test('uses the exact day you stopped following only when it fits the snapshots',
     assert.deepEqual(story([before, snapshot(20 * DAY, [], [])], 'ann'), ['following started 5', 'following missing 10-20']);
 });
 
+test('the list of who you no longer follow has the day only when it fits the snapshots', () => {
+    const before = snapshot(10 * DAY, [], [['ann', day(5)], ['bob', day(5)], ['eve', day(5)]]);
+    const after = snapshot(20 * DAY, [], [], [['ann', day(12)], ['bob', day(3)]]);
+
+    assert.deepEqual(
+        App.analysis.compare(before, after, new Set()).stoppedFollowing
+            .map((row) => [row.username, row.reason, row.unfollowedAt]),
+        [['ann', 'unfollowed', 12 * DAY], ['bob', 'unfollowed', 0], ['eve', 'vanished', 0]]
+    );
+});
+
 test('recognizes an account that was only missing for a while', () => {
     const present = (time) => snapshot(time * DAY, [['ann', day(5)]], [], []);
     const snapshots = [present(10), snapshot(20 * DAY, [], [], []), present(30)];

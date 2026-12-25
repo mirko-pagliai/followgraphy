@@ -24,14 +24,18 @@ main:focus {
 /*
  * Outlined colors. Some of Bootstrap's are too pale on white or too dark on a
  * dark background: these have a contrast of at least 4.5:1 in both themes, also
- * on the light background they get under the mouse.
+ * in the gray box of the lists and on the background they get under the mouse.
  */
 .btn-outline-success {
+    --bs-btn-color: #146c43;
+    --bs-btn-border-color: #146c43;
     --bs-btn-hover-color: #146c43;
     --bs-btn-hover-bg: var(--bs-success-bg-subtle);
 }
 
 .btn-outline-danger {
+    --bs-btn-color: #b02a37;
+    --bs-btn-border-color: #b02a37;
     --bs-btn-hover-color: #b02a37;
     --bs-btn-hover-bg: var(--bs-danger-bg-subtle);
 }
@@ -107,7 +111,10 @@ main:focus {
     background: rgb(0 0 0 / 50%);
 }
 
+/* Beside a short text the undo stays on the same line, on a narrow screen it goes below. */
 .notice-text {
+    flex: 1 1 13rem;
+    min-width: 0;
     max-height: 30vh;
 }
 
@@ -152,7 +159,7 @@ main:focus {
 
 /* The notice at the top of the page must not cover the title of a section. */
 .guide [id] {
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 6rem;
 }
 
 /* Screenshots of a dense screen, near their real size. */

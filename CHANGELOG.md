@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-beta3
+
+- The page opens faster on slow connections, and the icons appear sooner.
+- In the lists, search, order and filters are in a gray box, apart from the accounts.
+- On phones the header has more space, and its rows are as wide as the page.
+- "You no longer follow" also tells the day you stopped following each account, when the export has it.
+- Messages have a color and an icon that tell whether something is done, needs attention or failed. Before, they all looked the same.
+- Removing a single snapshot asks for confirmation in a window of the app, no longer in the one of the browser.
+
 ## 1.0.0-beta2
 
 - Only JSON exports are read. HTML ones, less precise, are no longer supported: if you open one, a message says to export again choosing JSON. If you have snapshots read from HTML exports, remove them.

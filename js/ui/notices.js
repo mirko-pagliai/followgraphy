@@ -1,5 +1,5 @@
 /**
- * Messages at the top of the page, with an optional undo, and the question before removing everything.
+ * Messages at the top of the page, with an optional undo, and the question before removing something.
  */
 (function (App, $) {
     'use strict';
@@ -7,28 +7,47 @@
     const t = App.i18n.t;
     const { el, icon, button } = App.elements;
 
+    /** @type {Record<NoticeType, string>} */
+    const NOTICE_ICONS = {
+        success: 'check-circle-fill',
+        info: 'info-circle-fill',
+        warning: 'exclamation-circle-fill',
+        danger: 'exclamation-triangle-fill'
+    };
+
+    /** @type {NoticesModule['clearNotice']} */
+    function clearNotice() {
+        $('#notice').empty();
+    }
+
     /** @type {NoticesModule['notify']} */
-    function notify(lines, undo) {
-        const $notice = $('#notice').empty().prop('hidden', false);
-        const $text = el('div', 'notice-text flex-grow-1 overflow-auto text-break').appendTo($notice);
+    function notify(type, lines, undo) {
+        const $text = el('div', 'notice-text overflow-auto text-break');
+        const $body = el('div', 'd-flex flex-wrap flex-grow-1 column-gap-3 row-gap-1').append($text);
 
         [lines].flat().forEach((line) => el('p', 'mb-0').append(typeof line === 'string' ? document.createTextNode(line) : line).appendTo($text));
 
         if (undo) {
-            button(t('action.undo'), 'btn btn-outline-secondary text-nowrap', 'arrow-counterclockwise').on('click', undo).appendTo($notice);
+            button(t('action.undo'), 'alert-link text-decoration-underline bg-transparent border-0 p-0').on('click', undo).appendTo($body);
         }
 
-        button(t('action.close'), 'btn btn-outline-secondary text-nowrap', 'x-lg').on('click', () => $notice.prop('hidden', true)).appendTo($notice);
+        $('#notice').empty().append(
+            el('div', 'alert alert-' + type + ' alert-dismissible d-flex gap-2 shadow-sm mt-3 mb-0 pe-auto').append(
+                icon(NOTICE_ICONS[type]),
+                $body,
+                button('', 'btn-close').attr('aria-label', t('action.close')).on('click', clearNotice)
+            )
+        );
     }
 
     /** @type {NoticesModule['reportFailure']} */
     function reportFailure(error) {
         window.console.error(error);
-        notify(t('notice.failure', { message: error instanceof Error && error.message ? error.message : '?' }));
+        notify('danger', t('notice.failure', { message: error instanceof Error && error.message ? error.message : '?' }));
     }
 
     /**
-     * Asks before removing many things at once. The native dialog keeps the focus inside
+     * Asks before removing something. The native dialog keeps the focus inside
      * and closes with Esc. The harmless button has the focus, so Enter alone removes nothing.
      *
      * @type {NoticesModule['confirmRemoval']}
@@ -56,6 +75,7 @@
 
     App.notices = {
         notify: notify,
+        clearNotice: clearNotice,
         reportFailure: reportFailure,
         confirmRemoval: confirmRemoval
     };

@@ -235,6 +235,7 @@
     },
     "gone": {
         "unfollowed": "vous avez cessé de le suivre",
+        "unfollowedOn": "vous avez cessé de le suivre le {{date}}",
         "vanished": "compte disparu",
         "unknown": "raison non disponible"
     },
@@ -366,7 +367,10 @@
         "file": "Fichier",
         "remove": "Retirer l’instantané du {{date}}",
         "removed": "Instantané du {{date}} retiré.",
-        "confirmRemove": "Retirer de l’app l’instantané du {{date}} ?\n\nLe zip sur votre appareil n’est pas touché : si vous l’ouvrez à nouveau, l’instantané revient."
+        "confirmTitle": "Retirer de l’app l’instantané du {{date}} ?",
+        "confirmText": "Le zip sur votre appareil n’est pas touché : si vous l’ouvrez à nouveau, l’instantané revient.",
+        "cancel": "Le garder",
+        "confirm": "Retirer l’instantané"
     },
     "removeAll": {
         "button": "Tout retirer",

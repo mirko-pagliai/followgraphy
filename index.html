@@ -8,11 +8,12 @@
     <meta name="referrer" content="no-referrer">
     <title>FollowGraphy</title>
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+    <script async src="js/preload.js"></script>
     <link rel="stylesheet" href="lib/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="lib/bootstrap-icons/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/config.js"></script>
-    <script src="js/version.js"></script>
+    <script defer src="js/version.js"></script>
     <script src="js/theme.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -23,21 +24,21 @@
         <p>To work on the code, run <code>npm install</code> in this folder and reload the page.</p>
     </div>
 
-    <header class="navbar bg-body-tertiary border-bottom py-2 py-md-3">
-        <div class="container-xxl gap-2">
-            <h1 class="fs-5 mb-0">
+    <header class="navbar bg-body-tertiary border-bottom py-3">
+        <div class="container-xxl justify-content-end row-gap-3 column-gap-2">
+            <h1 class="fs-5 mb-0 me-auto">
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold fs-3 py-0 me-0" id="home" href="index.html">
                     <img src="img/icon.svg" width="48" height="48" alt="">
                     <span id="app-name"></span>
                 </a>
             </h1>
-            <div class="d-flex gap-2 col-12 col-md-auto ms-md-auto order-last order-md-0">
+            <div class="d-flex gap-2 col-12 col-md-auto order-last order-md-0">
                 <button type="button" class="btn btn-primary flex-fill" id="open-files"><i class="bi bi-file-earmark-zip" aria-hidden="true"></i> <span data-i18n="action.openFiles">Open files</span></button>
                 <button type="button" class="btn btn-outline-secondary flex-fill" id="open-folder"><i class="bi bi-folder2-open" aria-hidden="true"></i> <span data-i18n="action.openFolder">Open folder</span></button>
             </div>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 col-12 col-sm-auto">
                 <label class="d-none d-sm-block" for="language"><i class="bi bi-translate" aria-hidden="true"></i></label>
-                <select class="form-select w-auto" id="language" data-i18n-label="header.language" aria-label="Language"></select>
+                <select class="form-select w-auto flex-fill" id="language" data-i18n-label="header.language" aria-label="Language"></select>
                 <button type="button" class="btn btn-outline-secondary" id="theme" aria-label="Switch theme"></button>
             </div>
         </div>
@@ -45,9 +46,8 @@
         <input type="file" id="files-input" accept=".zip,.json" multiple hidden data-i18n-label="header.filesInput" aria-label="Zip or markers files">
     </header>
 
-    <div class="sticky-top bg-primary-subtle text-primary-emphasis">
-        <div class="container-xxl d-flex align-items-center gap-2 py-2" id="notice" role="status" aria-live="polite" hidden></div>
-    </div>
+    <!-- Always there, also when empty: screen readers only read the changes of what they already know. -->
+    <div class="container-xxl sticky-top pe-none" id="notice" role="status"></div>
 
     <div class="container-xxl flex-grow-1 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-start gap-4 py-4">
         <div class="sidebar" id="sidebar" hidden>
@@ -83,31 +83,32 @@
 
     <noscript><p class="container-xxl">This app needs JavaScript.</p></noscript>
 
-    <script src="lib/jquery/jquery.slim.min.js"></script>
-    <script src="lib/jszip/jszip.min.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/locales.js"></script>
-    <script src="js/guide.js"></script>
-    <script src="js/parser.js"></script>
-    <script src="js/analysis.js"></script>
-    <script src="js/audience.js"></script>
-    <script src="js/interactions.js"></script>
-    <script src="js/trends.js"></script>
-    <script src="js/storage.js"></script>
-    <script src="js/markers.js"></script>
-    <script src="js/csv.js"></script>
-    <script src="js/ui/page.js"></script>
-    <script src="js/ui/elements.js"></script>
-    <script src="js/ui/notices.js"></script>
-    <script src="js/ui/navigation.js"></script>
-    <script src="js/ui/files.js"></script>
-    <script src="js/ui/marking.js"></script>
-    <script src="js/ui/history.js"></script>
-    <script src="js/ui/list.js"></script>
-    <script src="js/ui/pages.js"></script>
-    <script src="js/ui/charts.js"></script>
-    <script src="js/ui/audience.js"></script>
-    <script src="js/ui/layout.js"></script>
-    <script src="js/app.js"></script>
+    <!-- With "defer" they download together, and run in this order. -->
+    <script defer src="lib/jquery/jquery.slim.min.js"></script>
+    <script defer src="lib/jszip/jszip.min.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/locales.js"></script>
+    <script defer src="js/guide.js"></script>
+    <script defer src="js/parser.js"></script>
+    <script defer src="js/analysis.js"></script>
+    <script defer src="js/audience.js"></script>
+    <script defer src="js/interactions.js"></script>
+    <script defer src="js/trends.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/markers.js"></script>
+    <script defer src="js/csv.js"></script>
+    <script defer src="js/ui/page.js"></script>
+    <script defer src="js/ui/elements.js"></script>
+    <script defer src="js/ui/notices.js"></script>
+    <script defer src="js/ui/navigation.js"></script>
+    <script defer src="js/ui/files.js"></script>
+    <script defer src="js/ui/marking.js"></script>
+    <script defer src="js/ui/history.js"></script>
+    <script defer src="js/ui/list.js"></script>
+    <script defer src="js/ui/pages.js"></script>
+    <script defer src="js/ui/charts.js"></script>
+    <script defer src="js/ui/audience.js"></script>
+    <script defer src="js/ui/layout.js"></script>
+    <script defer src="js/app.js"></script>
 </body>
 </html>

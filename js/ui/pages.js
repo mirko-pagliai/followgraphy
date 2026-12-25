@@ -12,7 +12,7 @@
     const { go } = App.navigation;
     const { CHECK_TONES, confirmClearMarkers } = App.marking;
     const { renderList } = App.list;
-    const { exportMarkers, removeSnapshot, confirmRemoveSnapshots } = App.files;
+    const { exportMarkers, confirmRemoveSnapshot, confirmRemoveSnapshots } = App.files;
 
     /** @type {PagesModule['renderWelcome']} */
     function renderWelcome($main) {
@@ -193,7 +193,7 @@
             App.markers.decideRename(state.account, item, decision).then(() => {
                 compute();
                 App.layout.render();
-                notify(message);
+                notify('success', message);
             }).catch(reportFailure);
         };
 
@@ -245,7 +245,7 @@
                 el('td', '', number(item.lists.following.size)),
                 el('td', 'file text-body-secondary text-break').append(fileName(item.fileName)),
                 el('td').append(button(t('action.remove'), 'btn btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
-                    .on('click', () => removeSnapshot(item).catch(reportFailure)))
+                    .on('click', () => confirmRemoveSnapshot(item)))
             ).appendTo($body);
         });
 

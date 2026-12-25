@@ -42,11 +42,11 @@
         compute();
         App.layout.render();
         $('dialog').trigger('markers', [message]);
-        notify(message, () => {
+        notify('success', message, () => {
             App.markers.restore(account, username, known).then(() => {
                 compute();
                 App.layout.render();
-                notify(t('notice.undone', { username: username }));
+                notify('success', t('notice.undone', { username: username }));
             }).catch(reportFailure);
         });
     }
@@ -79,7 +79,7 @@
         App.layout.render();
         // The pressed button is gone with the selection.
         focusMain();
-        notify(lines, () => {
+        notify(previous.length ? 'success' : 'info', lines, () => {
             App.markers.restoreAll(previous).then(() => {
                 if (state.account === account && state.view === view && !state.selected.size) {
                     state.selected = new Set(usernames);
@@ -87,7 +87,7 @@
 
                 compute();
                 App.layout.render();
-                notify(t('bulk.undone', { count: previous.length }));
+                notify('success', t('bulk.undone', { count: previous.length }));
             }).catch(reportFailure);
         });
     }
@@ -101,11 +101,11 @@
         const removed = await App.markers.clear(account);
 
         go('markers');
-        notify(t('clear.done', { account: account }), () => {
+        notify('success', t('clear.done', { account: account }), () => {
             App.markers.restoreAll(removed).then(() => {
                 compute();
                 App.layout.render();
-                notify(t('clear.undone', { account: account }));
+                notify('success', t('clear.undone', { account: account }));
             }).catch(reportFailure);
         });
     }

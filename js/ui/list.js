@@ -39,7 +39,11 @@
         }
 
         if (row.reason) {
-            $meta.append(badge(t('gone.' + row.reason), row.reason === 'vanished' ? 'warn' : 'muted'));
+            const reason = row.unfollowedAt
+                ? t('gone.unfollowedOn', { date: App.i18n.date(new Date(row.unfollowedAt)) })
+                : t('gone.' + row.reason);
+
+            $meta.append(badge(reason, row.reason === 'vanished' ? 'warn' : 'muted'));
         }
 
         if (row.vanished) {
@@ -241,7 +245,7 @@
     /** @type {ListModule['renderList']} */
     function renderList($main, rows) {
         const $rows = el('div');
-        const $filters = el('div', 'd-flex flex-wrap gap-1 mb-3').attr({ role: 'group', 'aria-label': t('list.filter') });
+        const $filters = el('div', 'd-flex flex-wrap gap-1').attr({ role: 'group', 'aria-label': t('list.filter') });
         const $days = el('input', 'days form-control').attr({ type: 'number', min: 0, max: 3650 }).val(state.minDays);
         const setDays = (/** @type {number} */ value) => {
             state.minDays = Math.max(0, value || 0);
@@ -286,7 +290,12 @@
             $tools.append(el('label', 'd-flex align-items-center gap-2 text-body-secondary').append(document.createTextNode(t('list.minDays')), $days));
         }
 
-        $main.append(heading(state.view, t(state.view + '.title'), t(state.view + '.help')), $tools, $filters, $rows, selectionBar());
+        $main.append(
+            heading(state.view, t(state.view + '.title'), t(state.view + '.help')),
+            el('div', 'bg-body-tertiary border rounded p-3 mb-3').append($tools, $filters),
+            $rows,
+            selectionBar()
+        );
         refresh();
     }
 

@@ -151,6 +151,21 @@
     }
 
     /**
+     * When you stopped following an account (milliseconds), or 0 if the export does
+     * not tell, or gives a date that is not between the two snapshots.
+     *
+     * @param {string} username
+     * @param {Snapshot} base
+     * @param {Snapshot} current
+     */
+    function unfollowTime(username, base, current) {
+        const recent = current.lists.recentlyUnfollowed;
+        const time = ((recent && recent.get(username)) || 0) * 1000;
+
+        return time > momentOf(base) && time <= momentOf(current) ? time : 0;
+    }
+
+    /**
      * Lists that need a single snapshot.
      *
      * @type {AnalysisModule['describe']}
@@ -194,7 +209,8 @@
                 return before !== undefined && row.timestamp > before;
             }),
             stoppedFollowing: gone('following').map((row) => Object.assign(row, {
-                reason: goneReason(row.username, base.time, current)
+                reason: goneReason(row.username, base.time, current),
+                unfollowedAt: unfollowTime(row.username, base, current)
             })),
             newFollowing: added('following')
         };
@@ -325,9 +341,7 @@
                 add('stopped', { from: momentOf(previous) < time ? previous : again, to: again }, time);
                 start('restarted');
             } else if (!isPresent && wasPresent) {
-                const recent = list === 'following' ? snapshot.lists.recentlyUnfollowed : null;
-                const stopped = ((recent && recent.get(names[index])) || 0) * 1000;
-                const isExact = stopped > momentOf(previous) && stopped <= moment;
+                const stopped = list === 'following' ? unfollowTime(names[index], previous, snapshot) : 0;
                 const wasFollowed = previous.lists.following.has(names[index - 1]) && !snapshot.lists.following.has(names[index]);
                 /** @type {GoneReason | ''} */
                 const reason = wasFollowed ? goneReason(names[index], previous.time, snapshot) : '';
@@ -335,7 +349,7 @@
                 // It is your choice only when Instagram lists it as such.
                 add(list === 'following' && reason !== 'unfollowed' ? 'missing' : 'stopped', Object.assign(
                     { reason: reason },
-                    isExact ? { time: stopped } : { from: previous, to: snapshot }
+                    stopped ? { time: stopped } : { from: previous, to: snapshot }
                 ), moment);
             }
 

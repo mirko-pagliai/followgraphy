@@ -80,6 +80,23 @@ test('explains what is wrong with a file', async ({ app, errors }) => {
     expect(errors.splice(0)).toHaveLength(2);
 });
 
+test('tells by the color of the message how it went', async ({ app }) => {
+    const alert = app.notice.locator('.alert');
+    const wrong = data.upload('notes.txt', 'x');
+
+    await app.add(wrong);
+    await expect(alert).toHaveClass(/alert-danger/);
+    await app.add(await data.earlier(), wrong);
+    await expect(alert).toHaveClass(/alert-warning/);
+    await app.add(await data.later());
+    await expect(alert).toHaveClass(/alert-success/);
+    await app.add(await data.later());
+    await expect(alert).toHaveClass(/alert-info/);
+
+    await alert.getByRole('button', { name: 'Close' }).click();
+    await expect(alert).toHaveCount(0);
+});
+
 test('keeps the snapshots after a reload and does not load them twice', async ({ app }) => {
     await app.addSnapshots();
     await app.reload();
@@ -161,12 +178,15 @@ test('removes a snapshot only after a confirmation', async ({ app, page }) => {
 
     const remove = page.getByRole('button', { name: 'Remove the snapshot of 20/09/2026' });
 
-    page.once('dialog', (dialog) => dialog.dismiss());
     await remove.click();
+    await expect(app.dialog).toContainText('Remove the snapshot of 20/09/2026 from the app?');
+    // The focused button is the harmless one.
+    await page.keyboard.press('Enter');
+    await expect(app.dialog).toHaveCount(0);
     await expect(app.main.locator('tbody tr')).toHaveCount(2);
 
-    page.once('dialog', (dialog) => dialog.accept());
     await remove.click();
+    await app.dialog.getByRole('button', { name: 'Remove snapshot' }).click();
     await expect(app.notice).toContainText('Snapshot of 20/09/2026 removed.');
     await app.reload();
     await expect(app.main.locator('tbody tr')).toHaveText([/05\/09\/2026/]);

@@ -235,6 +235,7 @@
     },
     "gone": {
         "unfollowed": "você deixou de seguir",
+        "unfollowedOn": "você deixou de seguir em {{date}}",
         "vanished": "a conta não aparece mais",
         "unknown": "motivo não disponível"
     },
@@ -366,7 +367,10 @@
         "file": "Arquivo",
         "remove": "Remover o snapshot de {{date}}",
         "removed": "Snapshot de {{date}} removido.",
-        "confirmRemove": "Remover do app o snapshot de {{date}}?\n\nO zip no seu dispositivo não é alterado: se você o abrir de novo, o snapshot volta."
+        "confirmTitle": "Remover do app o snapshot de {{date}}?",
+        "confirmText": "O zip no seu dispositivo não é alterado: se você o abrir de novo, o snapshot volta.",
+        "cancel": "Manter",
+        "confirm": "Remover snapshot"
     },
     "removeAll": {
         "button": "Remover todos",

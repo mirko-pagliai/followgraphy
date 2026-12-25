@@ -118,7 +118,7 @@
 
     /** @type {ElementsModule['badge']} */
     function badge(text, tone, iconName) {
-        const $badge = el('span', 'badge fw-normal ' + TONES[tone], text);
+        const $badge = el('span', 'badge fw-normal text-wrap text-start ' + TONES[tone], text);
 
         return iconName ? $badge.prepend(icon(iconName), ' ') : $badge;
     }
