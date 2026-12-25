@@ -235,6 +235,7 @@
     },
     "gone": {
         "unfollowed": "vous avez cessé de le suivre",
+        "unfollowedOn": "vous avez cessé de le suivre le {{date}}",
         "vanished": "compte disparu",
         "unknown": "raison non disponible"
     },

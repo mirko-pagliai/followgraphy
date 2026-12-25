@@ -39,7 +39,11 @@
         }
 
         if (row.reason) {
-            $meta.append(badge(t('gone.' + row.reason), row.reason === 'vanished' ? 'warn' : 'muted'));
+            const reason = row.unfollowedAt
+                ? t('gone.unfollowedOn', { date: App.i18n.date(new Date(row.unfollowedAt)) })
+                : t('gone.' + row.reason);
+
+            $meta.append(badge(reason, row.reason === 'vanished' ? 'warn' : 'muted'));
         }
 
         if (row.vanished) {

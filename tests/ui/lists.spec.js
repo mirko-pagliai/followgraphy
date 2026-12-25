@@ -151,3 +151,13 @@ test('tells the likes and comments left to an account, and sorts by them', async
     await page.getByRole('button', { name: '@elio.demo', exact: true }).click();
     await expect(app.dialog).toContainText('2 likes from you');
 });
+
+test('tells the day you stopped following an account, when it is known', async ({ app }) => {
+    await app.add(await data.earlier());
+    await app.add(await data.withUnfollowed());
+    await app.show('You no longer follow');
+
+    await expect(app.row('dora.demo')).toContainText('Followed since 03/03/2026');
+    await expect(app.row('dora.demo')).toContainText('you unfollowed it on 12/09/2026');
+    await expect(app.row('elio.demo').getByText('you unfollowed it', { exact: true })).toBeVisible();
+});

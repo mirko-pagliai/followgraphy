@@ -8,12 +8,13 @@ const seconds = (date) => Date.parse(date + 'T10:00:00Z') / 1000;
 const upload = (name, content) => ({ name: name, mimeType: 'application/octet-stream', buffer: Buffer.from(content) });
 
 /** A JSON export. `followers`, `following` and `pending` map usernames to dates; the other lists are optional. */
-async function jsonExport(account, date, { followers, following, pending = {}, closeFriends, favorites, audience, likes, comments }) {
+async function jsonExport(account, date, { followers, following, pending = {}, closeFriends, favorites, audience, likes, comments, unfollowed }) {
     const entries = (list, build) => Object.entries(list).map(([username, day]) => build(username, seconds(day)));
     const file = await exportFile('instagram-' + account + '-' + date + '-demo.zip', {
         'followers_1.json': entries(followers, follower),
         'following.json': { relationships_following: entries(following, followed) },
         'pending_follow_requests.json': { relationships_follow_requests_sent: entries(pending, follower) },
+        ...(unfollowed && { 'recently_unfollowed_profiles.json': entries(unfollowed, labelled) }),
         ...(closeFriends && { 'close_friends.json': entries(closeFriends, labelled) }),
         ...(likes && { 'your_instagram_activity/likes/liked_posts.json': likes.map((username) => likedPost(username, '')) }),
         ...(comments && { 'your_instagram_activity/comments/post_comments_1.json': comments.map((username) => comment('Nice!', username)) }),
@@ -89,6 +90,13 @@ const withInteractions = () => jsonExport('demo.account', '2026-09-20', {
     comments: ['elio.demo']
 });
 
+/** dora.demo and elio.demo are no longer followed, but the date of elio.demo is before the earlier snapshot. */
+const withUnfollowed = () => jsonExport('demo.account', '2026-09-20', {
+    ...LATER,
+    following: { 'anna.demo': '2026-03-01', 'carla.demo': '2026-03-02', 'fabio.demo': '2026-03-05' },
+    unfollowed: { 'dora.demo': '2026-09-12', 'elio.demo': '2026-04-01' }
+});
+
 const withAudience = () => jsonExport('demo.account', '2026-09-20', { ...LATER, audience: AUDIENCE });
 
 /** The other format of Instagram, which the app does not read. */
@@ -98,4 +106,4 @@ async function htmlExport() {
     return upload(file.name, await file.arrayBuffer());
 }
 
-module.exports = { upload, earlier, later, withCloseLists, withInteractions, withAudience, otherAccount, longList, trends, latest, htmlExport };
+module.exports = { upload, earlier, later, withCloseLists, withInteractions, withUnfollowed, withAudience, otherAccount, longList, trends, latest, htmlExport };

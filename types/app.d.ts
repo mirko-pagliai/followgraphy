@@ -143,6 +143,8 @@ interface Row {
     timestamp: number;
     /** Only in `stoppedFollowing`. */
     reason?: GoneReason;
+    /** Only in `stoppedFollowing`: milliseconds, 0 when the exact day is not known. */
+    unfollowedAt?: number;
     /** Only in `lostFollowers`: the account may have disappeared by itself. */
     vanished?: boolean;
 }

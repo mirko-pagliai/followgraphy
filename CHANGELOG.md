@@ -5,6 +5,7 @@
 - The page opens faster on slow connections, and the icons appear sooner.
 - In the lists, search, order and filters are in a gray box, apart from the accounts.
 - On phones the header has more space, and its rows are as wide as the page.
+- "You no longer follow" also tells the day you stopped following each account, when the export has it.
 
 ## 1.0.0-beta2
 
