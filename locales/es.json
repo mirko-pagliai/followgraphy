@@ -275,6 +275,7 @@
         "username": "Nombre de usuario",
         "profile": "Perfil",
         "followedOn": "Fecha de seguimiento",
+        "unfollowedOn": "Fecha en que dejaste de seguir",
         "requestedOn": "Fecha de la solicitud",
         "markedOn": "Marcada el",
         "marker": "Marcador",

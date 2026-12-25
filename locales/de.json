@@ -275,6 +275,7 @@
         "username": "Benutzername",
         "profile": "Profil",
         "followedOn": "Gefolgt am",
+        "unfollowedOn": "Entfolgt am",
         "requestedOn": "Angefragt am",
         "markedOn": "Markiert am",
         "marker": "Markierung",

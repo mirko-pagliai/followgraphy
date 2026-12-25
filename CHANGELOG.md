@@ -2,6 +2,8 @@
 
 ## 1.0.0-beta4
 
+- The CSV file of "You no longer follow" also has the day you stopped following each account, when the export has it.
+
 ## 1.0.0-beta3
 
 - The page opens faster on slow connections, and the icons appear sooner.
