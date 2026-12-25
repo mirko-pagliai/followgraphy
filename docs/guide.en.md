@@ -33,7 +33,7 @@ If you do not change the date range, Instagram exports only the last year. HTML 
 
 Repeat the export and open the new zip in the same way. You can also select more than one, or drop them on the page.
 
-If you collect the zips in a folder, press **Open folder** and select it: they are read all together, and the snapshots you already have are not duplicated. In this case do not rename the zips, because the app recognizes them by their name. If you downloaded the app, there is already a folder for them, **snapshots**.
+If you collect the zips in a folder, press **Open folder** and select it: they are read all together, and the snapshots you already have are not duplicated. In this case do not rename the zips, because the app recognizes them by their name. If you downloaded the app, there is already a folder for them, *snapshots*.
 
 The snapshots you opened are still there the next time you open the app, in the same browser.
 

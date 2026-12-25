@@ -7,26 +7,17 @@
     const t = App.i18n.t;
     const number = App.i18n.number;
     const { state, accountSnapshots, loaded, compute, checkOf, matchesFilter } = App.page;
-    const { ROW_CLASS, ICONS, formatOf, dayLabel, el, icon, button, badge, heading, isDeleted } = App.elements;
+    const { ROW_CLASS, ICONS, formatOf, dayLabel, el, withElements, fileName, icon, button, badge, heading, isDeleted } = App.elements;
     const { notify, reportFailure } = App.notices;
-    const { go, opensView } = App.navigation;
+    const { go } = App.navigation;
     const { CHECK_TONES, confirmClearMarkers } = App.marking;
     const { renderList } = App.list;
     const { exportMarkers, removeSnapshot, confirmRemoveSnapshots } = App.files;
 
-    /**
-     * A message whose placeholders are replaced by elements, such as a link inside a sentence.
-     *
-     * @param {string} key
-     * @param {Record<string, JQuery>} elements
-     */
-    function withElements(key, elements) {
-        return t(key).split(/\{\{(\w+)\}\}/).map((part, index) => (index % 2 ? elements[part] : document.createTextNode(part)));
-    }
-
     /** @type {PagesModule['renderWelcome']} */
     function renderWelcome($main) {
-        const $guide = opensView(el('a', '', t('welcome.guide')).attr('href', '#guide'), 'guide');
+        // In a new tab, so that the steps stay in sight.
+        const $guide = el('a', '', t('welcome.guide')).attr({ href: '#guide', target: '_blank', rel: 'noopener' });
         const $steps = el('ol', 'mb-4').append(
             el('li', 'mb-2').append(withElements('welcome.step1', { guide: $guide })),
             el('li', 'mb-2', t('welcome.step2')),
@@ -234,7 +225,7 @@
                 el('td', '', number(item.lists.followers.size)),
                 el('td', '', number(item.lists.following.size)),
                 el('td').append(badge(formatOf(item).toUpperCase(), 'muted')),
-                el('td', 'file text-body-secondary text-break', item.fileName),
+                el('td', 'file text-body-secondary text-break').append(fileName(item.fileName)),
                 el('td').append(button(t('action.remove'), 'btn btn-outline-danger', 'trash').attr('aria-label', t('snapshots.remove', { date: dayLabel(item) }))
                     .on('click', () => removeSnapshot(item).catch(reportFailure)))
             ).appendTo($body);

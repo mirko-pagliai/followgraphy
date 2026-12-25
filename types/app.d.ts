@@ -241,7 +241,7 @@ interface ImportResult {
     markers: number;
     markerFiles: number;
     ignored: number;
-    problems: string[];
+    problems: JQuery[];
 }
 
 // --- Modules --------------------------------------------------------------
@@ -397,6 +397,8 @@ interface ElementsModule {
     formatOf(snapshot: Snapshot): ExportFormat;
     dayLabel(snapshot: Snapshot): string;
     el<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, className?: string, text?: string): JQuery<HTMLElementTagNameMap[Tag]>;
+    withElements(key: string, elements: Record<string, JQuery>, params?: MessageParams): JQuery;
+    fileName(name: string): JQuery;
     icon(name: string): JQuery;
     button(text: string, className?: string, iconName?: string): JQuery<HTMLButtonElement>;
     toggleClass(name: string, active: boolean): string;
@@ -416,7 +418,7 @@ interface RemovalQuestion {
 
 interface NoticesModule {
     confirmRemoval(question: RemovalQuestion): void;
-    notify(lines: string | string[], undo?: () => void): void;
+    notify(lines: string | JQuery | (string | JQuery)[], undo?: () => void): void;
     reportFailure(error: unknown): void;
 }
 
@@ -430,7 +432,6 @@ interface NavigationModule {
     /** Draws the view named in the address, after it changed. */
     openAddress(): void;
     go(view: View): void;
-    opensView($link: JQuery, view: View): JQuery;
 }
 
 interface MarkingModule {

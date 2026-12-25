@@ -33,7 +33,7 @@ Se non cambi l'intervallo di date, Instagram esporta solo l'ultimo anno. Al post
 
 Ripeti l'esportazione e apri il nuovo zip allo stesso modo. Puoi anche selezionarne più di uno, oppure trascinarli sulla pagina.
 
-Se raccogli gli zip in una cartella, premi **Apri cartella** e selezionala: vengono letti tutti insieme, e gli snapshot che hai già non vengono duplicati. In questo caso non rinominare gli zip, perché l'app li riconosce dal nome. Chi ha scaricato l'app ha già una cartella apposta, **snapshots**.
+Se raccogli gli zip in una cartella, premi **Apri cartella** e selezionala: vengono letti tutti insieme, e gli snapshot che hai già non vengono duplicati. In questo caso non rinominare gli zip, perché l'app li riconosce dal nome. Chi ha scaricato l'app ha già una cartella apposta, *snapshots*.
 
 Gli snapshot che hai aperto restano lì anche la prossima volta che apri l'app, nello stesso browser.
 

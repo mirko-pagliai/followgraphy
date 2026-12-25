@@ -17,17 +17,6 @@ test('without data it explains how to start', async ({ app, page }) => {
     await expect(app.main).toContainText('Snapshot of 20/09/2026.');
 });
 
-test('always says that files stay on the device', async ({ app, page }) => {
-    const line = page.getByRole('banner').getByText('Files stay on your device');
-
-    await expect(line).toBeVisible();
-    await app.addSnapshots();
-    await app.show('Mutuals');
-    await expect(line).toBeVisible();
-    await app.show('Guide');
-    await expect(line).toBeVisible();
-});
-
 test('loads JSON zips and compares them', async ({ app }) => {
     await app.addSnapshots();
 
@@ -87,14 +76,15 @@ test('explains what is wrong with a file', async ({ app, errors }) => {
     await app.add(
         data.upload('instagram-demo.account-2026-01-01-x.zip', 'not a zip'),
         data.upload('other.json', '{}'),
-        data.upload('notes.txt', 'x')
+        data.upload('<b>notes.txt', 'x')
     );
 
     await expect(app.notice.locator('p')).toHaveText([
         'instagram-demo.account-2026-01-01-x.zip is not a readable zip: try downloading it again.',
         'other.json is not a markers file. For exports, open the zip itself.',
-        'notes.txt is neither a zip nor a markers file.'
+        '<b>notes.txt is neither a zip nor a markers file.'
     ]);
+    await expect(app.notice.locator('em')).toHaveText(['instagram-demo.account-2026-01-01-x.zip', 'other.json', '<b>notes.txt']);
     // The app writes the reason in the console too.
     expect(errors.splice(0)).toHaveLength(1);
 });

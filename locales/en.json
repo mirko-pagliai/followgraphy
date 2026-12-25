@@ -24,8 +24,7 @@
         "nav": "Lists",
         "menu": "Lists and snapshots",
         "folderInput": "Snapshots folder",
-        "filesInput": "Zip or markers files",
-        "local": "Files stay on your device"
+        "filesInput": "Zip or markers files"
     },
     "footer": {
         "license": "MIT license",

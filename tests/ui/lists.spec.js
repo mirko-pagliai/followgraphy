@@ -108,4 +108,5 @@ test('exports to CSV the accounts that match the search', async ({ app, page }) 
         ''
     ]);
     await expect(app.notice).toContainText('2 accounts exported to followgraphy-not-following-back-2026-09-20.csv.');
+    await expect(app.notice.locator('em')).toHaveText('followgraphy-not-following-back-2026-09-20.csv');
 });

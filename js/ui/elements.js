@@ -69,6 +69,27 @@
         return text === undefined ? $element : $element.text(text);
     }
 
+    /**
+     * A message whose placeholders are replaced by elements, such as a link inside a sentence.
+     * What comes from the user goes in the elements: `params` are only numbers and dates.
+     *
+     * @type {ElementsModule['withElements']}
+     */
+    function withElements(key, elements, params) {
+        const parts = App.i18n.t(key, params).split(/\{\{(\w+)\}\}/);
+
+        return el('span').append(parts.map((part, index) => (index % 2 ? elements[part] : document.createTextNode(part))));
+    }
+
+    /**
+     * File names are always in italics.
+     *
+     * @type {ElementsModule['fileName']}
+     */
+    function fileName(name) {
+        return el('em', '', name);
+    }
+
     /** @type {ElementsModule['icon']} */
     function icon(name) {
         return el('i', 'bi bi-' + name).attr('aria-hidden', 'true');
@@ -142,6 +163,8 @@
         formatOf: formatOf,
         dayLabel: dayLabel,
         el: el,
+        withElements: withElements,
+        fileName: fileName,
         icon: icon,
         button: button,
         toggleClass: toggleClass,

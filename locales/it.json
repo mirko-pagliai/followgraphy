@@ -24,8 +24,7 @@
         "nav": "Elenchi",
         "menu": "Elenchi e snapshot",
         "folderInput": "Cartella degli snapshot",
-        "filesInput": "Zip o file dei marcatori",
-        "local": "I file restano sul tuo dispositivo"
+        "filesInput": "Zip o file dei marcatori"
     },
     "footer": {
         "license": "Licenza MIT",
