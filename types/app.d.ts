@@ -470,6 +470,7 @@ interface LayoutModule {
 interface AppModules {
     name: string;
     slug: string;
+    /** From the VERSION file. See tools/build-version.js. */
     version: string;
     databaseName: string;
     markersFormat: string;

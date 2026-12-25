@@ -14,12 +14,18 @@ const os = require('node:os');
 const path = require('node:path');
 const guide = require('./build-guide.js');
 const locales = require('./build-locales.js');
+const version = require('./build-version.js');
 
 const ROOT = path.join(__dirname, '..');
 const git = (args, input) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', input: input });
 
 /** Each generated file: its sources, and how to build it from the folder that holds them. */
 const GENERATED = [
+    {
+        name: 'js/version.js',
+        sources: ['VERSION'],
+        build: (root) => version.render(version.readVersion(root))
+    },
     {
         name: 'js/locales.js',
         sources: ['locales/*.json'],

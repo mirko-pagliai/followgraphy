@@ -6,6 +6,7 @@ on:
     paths: &tested
       - '.github/workflows/tests.yml'
       - 'VERSION'
+      - 'CHANGELOG.md'
       - 'eslint.config.mjs'
       - 'package.json'
       - 'package-lock.json'

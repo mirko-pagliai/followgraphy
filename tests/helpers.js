@@ -2,7 +2,7 @@
 
 // The app uses classic scripts that attach to globalThis.App: load them in order.
 globalThis.JSZip = require('../lib/jszip/jszip.min.js');
-['config', 'i18n', 'locales', 'html-reader', 'parser', 'analysis', 'trends', 'storage', 'markers', 'csv']
+['config', 'version', 'i18n', 'locales', 'html-reader', 'parser', 'analysis', 'trends', 'storage', 'markers', 'csv']
     .forEach((name) => require('../js/' + name + '.js'));
 
 const FOLDER = 'connections/followers_and_following/';

@@ -63,11 +63,14 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 
 | Path | Content |
 |---|---|
-| `VERSION` | Current version, the same as in `js/config.js` |
-| `CHANGELOG.md` | What changed in each version |
+| `VERSION` | Current version: the only place where it is edited |
+| `CHANGELOG.md` | What changed in each version, the latest first |
 | `package.json`, `eslint.config.mjs`, `tsconfig.json`, `playwright.config.mjs` | Development tools: the app does not use them |
 | `types/app.d.ts` | Types shared by the scripts, only for the type check and the editors |
-| `js/config.js` | App name and version |
+| `js/config.js` | App name |
+| `tools/build-version.js` | Checks the version and writes `js/version.js` |
+| `js/version.js` | Generated version, the one the app loads: do not edit |
+| `tools/release-notes.js` | Takes the description of a release from `CHANGELOG.md` |
 | `locales/` | Translations, one JSON file per language |
 | `tools/build-locales.js` | Checks the translations and writes `js/locales.js` |
 | `js/locales.js` | Generated translations, the ones the app loads: do not edit |
@@ -102,11 +105,11 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 
 ## Generated files
 
-Pages opened from the disk cannot read JSON or Markdown files, so the app loads two scripts made from them: `js/locales.js` and `js/guide.js`.
+Pages opened from the disk cannot read other files, so the app loads three scripts made from them: `js/version.js`, `js/locales.js` and `js/guide.js`.
 
-At every commit, a Git hook updates them and adds them to the commit. It uses only what you are committing, and stops the commit if a translation or the guide has a mistake. `npm install` turns it on, once for each clone.
+At every commit, a Git hook updates them and adds them to the commit. It uses only what you are committing, and stops the commit if the version, a translation or the guide has a mistake. `npm install` turns it on, once for each clone.
 
-To see a change in the app before committing it, run `node tools/build-locales.js` or `node tools/build-guide.js` and reload the page. The tests fail if the two scripts are not up to date.
+To see a change in the app before committing it, run `node tools/build-version.js`, `node tools/build-locales.js` or `node tools/build-guide.js` and reload the page. The tests fail if the three scripts are not up to date.
 
 ## Guide
 
@@ -140,9 +143,14 @@ The tests also check that `js/locales.js` is up to date and that every text used
 
 ## Releases
 
-Publishing a release on GitHub starts `.github/workflows/release.yml`. It attaches a zip with only the files of the app to the release, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
+Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
 
-The tag must be the content of `VERSION` with a `v` in front, such as `v1.0.0-beta1`: otherwise the workflow stops before publishing the site.
+1. Write the new version in `VERSION`, and nowhere else.
+2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta1`. The tests fail if the latest entry is not about the version in `VERSION`.
+3. Commit and push: the [Git hook](#generated-files) updates the version shown in the app.
+4. Publish the release, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta1`. Leave the description empty: the workflow replaces it.
+
+If the tag is wrong, or the changelog has no entry for the version, the workflow stops before changing the release and the site.
 
 ## License
 

@@ -1,7 +1,8 @@
 name: Release
 
-# When a release is published on GitHub, attaches the zip of the app to it and
-# puts the same files online with GitHub Pages. Pushes to main change nothing.
+# When a release is published on GitHub, writes its description from CHANGELOG.md,
+# attaches the zip of the app to it and puts the same files online with GitHub Pages.
+# Pushes to main change nothing.
 on:
   release:
     types: [published]
@@ -29,18 +30,21 @@ jobs:
           node-version: lts/*
       - name: Check that the tag matches the VERSION file
         run: test "$TAG" = "v$(cat VERSION)"
+      - name: Read the notes of this version from the changelog
+        run: node tools/release-notes.js > "$RUNNER_TEMP/notes.md"
       - run: npm ci --ignore-scripts
-      # They also stop the release when the guide or the translations are not up to date.
+      # They also stop the release when a generated file is not up to date.
       - run: node --test
       - name: Collect the files of the app
         run: |
           mkdir -p build/followgraphy
           cp -r index.html css img js lib snapshots LICENSE CHANGELOG.md build/followgraphy/
-      - name: Attach the zip to the release
+      - name: Write the description of the release and attach the zip
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
           (cd build && zip -qr "followgraphy-$TAG.zip" followgraphy)
           gh release upload "$TAG" "build/followgraphy-$TAG.zip" --clobber
       - uses: actions/upload-pages-artifact@v5

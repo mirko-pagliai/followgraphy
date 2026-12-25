@@ -1,4 +1,4 @@
 #!/bin/sh
 # When only some files are committed, Git does not tell its index what the pre-commit
 # hook added: without this, the generated files would look changed back.
-git reset --quiet -- js/locales.js js/guide.js || true
+git reset --quiet -- js/version.js js/locales.js js/guide.js || true

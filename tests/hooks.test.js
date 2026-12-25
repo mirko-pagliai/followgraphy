@@ -29,7 +29,9 @@ function repository(t) {
     };
 
     t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
-    ['.githooks', 'docs', 'img/guide', 'locales', 'tools', 'js/locales.js', 'js/guide.js'].forEach((name) => {
+    [
+        '.githooks', 'docs', 'img/guide', 'locales', 'tools', 'VERSION', 'js/version.js', 'js/locales.js', 'js/guide.js'
+    ].forEach((name) => {
         fs.cpSync(path.join(root, name), file(name), { recursive: true });
     });
     fs.symlinkSync(path.join(root, 'node_modules'), file('node_modules'), 'junction');
@@ -61,11 +63,13 @@ test('a commit includes the generated files', (t) => {
     install();
     replace('docs/guide.en.md', '# Guide\n', '# Guide\n\nHello from the test.\n');
     replace('locales/en.json', '"Load folder"', '"Load the folder"');
-    git('add', 'docs', 'locales');
+    replace('VERSION', read('VERSION'), '99.0.0-test1\n');
+    git('add', 'docs', 'locales', 'VERSION');
     git('commit', '--quiet', '--message', 'Change');
 
     assert.ok(committed('js/guide.js').includes('Hello from the test.'));
     assert.ok(committed('js/locales.js').includes('"Load the folder"'));
+    assert.ok(committed('js/version.js').includes('\'99.0.0-test1\''));
     assert.equal(read('js/guide.js'), committed('js/guide.js'));
     assert.equal(git('status', '--porcelain'), '');
 });
@@ -96,7 +100,7 @@ test('what is left out of a commit stays out of the generated files', (t) => {
 });
 
 test('a mistake stops the commit', (t) => {
-    const { git, install, run, replace } = repository(t);
+    const { git, install, run, replace, read } = repository(t);
 
     install();
     replace('docs/guide.en.md', '(#limits)', '(#nowhere)');
@@ -107,6 +111,11 @@ test('a mistake stops the commit', (t) => {
     assert.equal(status, 1);
     assert.match(stderr, /there is no section "#nowhere"/);
     assert.equal(git('rev-list', '--count', 'HEAD').trim(), '1');
+
+    replace('docs/guide.en.md', '(#nowhere)', '(#limits)');
+    replace('VERSION', read('VERSION'), 'v1.0\n');
+    git('add', '.');
+    assert.match(run('git', 'commit', '--message', 'Mistake').stderr, /"v1.0" is not a version/);
 });
 
 test('the installation keeps the hooks that are already there', (t) => {

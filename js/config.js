@@ -8,12 +8,10 @@
 (function (global) {
     'use strict';
 
-    // Keep the version equal to the VERSION file: pages opened from file:// cannot read it.
-    // The other scripts add their modules to it.
+    // The other scripts add their modules to it, and js/version.js the version.
     global.App = /** @type {AppModules} */ ({
         name: 'FollowGraphy',
         slug: 'followgraphy',
-        version: '1.0.0-beta1',
         databaseName: 'instagram-follow-snapshots',
         markersFormat: 'instagram-follow-markers'
     });

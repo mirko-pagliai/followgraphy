@@ -4,7 +4,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { App } = require('./helpers.js');
 
 const root = path.join(__dirname, '..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
@@ -16,10 +15,6 @@ test('every file used by index.html is bundled', () => {
 
     assert.ok(files.length > 0);
     files.forEach((name) => assert.ok(fs.existsSync(path.join(root, name)), name));
-});
-
-test('the VERSION file matches the version in the app', () => {
-    assert.equal(read('VERSION').trim(), App.version);
 });
 
 test('every icon used by the interface exists', () => {
