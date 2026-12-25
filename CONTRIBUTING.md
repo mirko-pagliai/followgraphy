@@ -138,16 +138,19 @@ To see a change in the app before committing it, run `node tools/build-version.j
 
 ## Guide
 
-The guide is written in Markdown, in `docs/guide.en.md` and `docs/guide.it.md`: the app shows it as a page, and it can be read on GitHub too.
+The guide is written in Markdown, in `docs/guide.*.md`, one file per language: the app shows it as a page, and it can be read on GitHub too.
 
 - Images are PNG files in `img/guide/`, with invented or covered data.
 - Links start with `https://`, or with `#` for a section of the guide. HTML is not allowed.
 - It must suit both those who use the app online and those who download it.
+- Images show Instagram in Italian in the Italian guide, and in English in all the others. There, say so in the text that describes each image, and keep the English names of the export entries next to the translated ones.
 - To add a language, copy `guide.en.md` to a file named after the language code, such as `guide.fr.md`. Languages without a guide show the English one.
 
 ## Translations
 
 Each language is a JSON file in `locales`, in the [i18next](https://www.i18next.com/misc/json-format) format. `en.json` holds the original texts.
+
+The Italian texts are by Mirko Pagliai, the author. The other translations, for now Spanish and Brazilian Portuguese, are made by Claude, an AI: corrections from people who speak these languages are welcome. If you find a mistake or something inconsistent, [open an issue](#bug-reports) or fix it yourself with a [pull request](#pull-requests), as explained below.
 
 1. **To fix a language,** edit its file. **To add one,** copy `en.json` to a file named after the language code, such as `fr.json`, and translate the texts. `language.name` is the name of the language as its speakers write it.
 2. Update the file the app loads:

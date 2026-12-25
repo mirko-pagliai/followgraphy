@@ -50,6 +50,16 @@ test('Back and Forward move between the lists', async ({ app, page }) => {
     await expect(app.main.getByRole('heading', { name: '@demo.account' })).toBeVisible();
 });
 
+test.describe('in a Portuguese browser', () => {
+    test.use({ locale: 'pt-PT' });
+
+    test('starts in Portuguese, the Brazilian one', async ({ page, app }) => {
+        await expect(app.main).not.toBeEmpty();
+        await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
+        await expect(page.getByRole('button', { name: 'Abrir pasta' })).toBeVisible();
+    });
+});
+
 test.describe('on a small screen', () => {
     test.use({ viewport: { width: 320, height: 640 } });
 
@@ -66,25 +76,33 @@ test.describe('on a small screen', () => {
         await expect(app.names).toHaveText(['@anna.demo']);
     });
 
-    test('no page is wider than the screen', async ({ app, page }) => {
+    test('no page is wider than the screen, in any language', async ({ app, page }) => {
+        const languages = await page.evaluate(() => globalThis.App.i18n.available().map(({ code }) => code));
+        const views = ['trends', 'audience', 'notFollowingBack', 'lostFollowers', 'markers', 'renames', 'snapshots', 'guide'];
+        const width = () => page.evaluate(() => document.documentElement.scrollWidth);
+
+        for (const language of languages) {
+            await page.locator('#language').selectOption(language);
+            await expect(page.locator('html')).toHaveAttribute('lang', language);
+            expect(await width(), language + ', first page').toBeLessThanOrEqual(320);
+        }
+
+        await page.locator('#language').selectOption('en');
         await app.addSnapshots();
 
-        const headings = {
-            overview: '@demo.account',
-            trends: 'Trends',
-            notFollowingBack: 'Not following back',
-            markers: 'Markers',
-            renames: 'Username changes',
-            snapshots: 'Snapshots',
-            guide: 'Guide'
-        };
+        for (const language of languages) {
+            await page.locator('#language').selectOption(language);
 
-        for (const [view, heading] of Object.entries(headings)) {
-            await page.evaluate((name) => {
-                window.location.hash = name;
-            }, view);
-            await expect(app.main.getByRole('heading', { name: heading })).toBeVisible();
-            expect(await page.evaluate(() => document.documentElement.scrollWidth), view).toBeLessThanOrEqual(320);
+            for (const [view, heading] of [
+                ['overview', '@demo.account'],
+                ...await page.evaluate((names) => names.map((name) => [name, globalThis.App.i18n.t(name + '.title')]), views)
+            ]) {
+                await page.evaluate((name) => {
+                    window.location.hash = name;
+                }, view);
+                await expect(app.main.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+                expect(await width(), language + ', ' + view).toBeLessThanOrEqual(320);
+            }
         }
     });
 });

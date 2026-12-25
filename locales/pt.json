@@ -1,0 +1,417 @@
+{
+    "language": {
+        "name": "Português (Brasil)",
+        "auto": "Auto"
+    },
+    "action": {
+        "openFiles": "Abrir arquivos",
+        "openFolder": "Abrir pasta",
+        "exportMarkers": "Exportar marcadores",
+        "undo": "Desfazer",
+        "close": "Fechar",
+        "save": "Salvar",
+        "note": "Nota",
+        "remove": "Remover"
+    },
+    "header": {
+        "account": "Conta",
+        "snapshot": "Snapshot",
+        "base": "Comparar com",
+        "noBase": "nenhum anterior",
+        "language": "Idioma",
+        "darkTheme": "Mudar para o tema escuro",
+        "lightTheme": "Mudar para o tema claro",
+        "nav": "Listas",
+        "menu": "Listas e snapshots",
+        "folderInput": "Pasta dos snapshots",
+        "filesInput": "Arquivos zip ou de marcadores"
+    },
+    "footer": {
+        "license": "Licença MIT",
+        "disclaimer": "Sem vínculo com o Instagram ou a Meta",
+        "releases": "O que mudou em cada versão",
+        "news": "Novidades"
+    },
+    "section": {
+        "situation": "Agora",
+        "changes": "Mudanças",
+        "manage": "Gerenciar"
+    },
+    "welcome": {
+        "title": "Abra seu primeiro snapshot",
+        "step1": "Exporte do Instagram, em formato JSON:",
+        "required": "Obrigatório: {{followers}}.",
+        "optional": "Opcional: {{likes}}, {{comments}}, {{stories}} e, para contas profissionais, {{insights}}.",
+        "how": "O {{guide}} explica como fazer e para que serve cada item.",
+        "followers": "Seguidores e seguindo",
+        "likes": "Curtidas",
+        "comments": "Comentários",
+        "stories": "Interações com stories (Story interactions)",
+        "insights": "Insights anteriores do Instagram (Past Instagram insights)",
+        "step2": "Baixe o zip no seu dispositivo, sem descompactar.",
+        "step3": "Clique em {{button}} e selecione o zip.",
+        "guide": "guia",
+        "privacy": "Você também pode arrastar os zips para cá. O navegador pode falar em \"upload\" ou \"carregar\": {{local}}.",
+        "local": "os arquivos são apenas lidos e não saem do seu dispositivo"
+    },
+    "guide": {
+        "title": "Guia"
+    },
+    "overview": {
+        "title": "Resumo",
+        "followers": "Seguidores",
+        "following": "Seguindo",
+        "unchanged": "sem mudanças",
+        "alerts": "Para revisar",
+        "compared": "Snapshot de {{date}}, comparado com o de {{base}}.",
+        "single": "Snapshot de {{date}}. Abra outro para ver quem deixou de seguir você."
+    },
+    "alert": {
+        "whitelistLost_one": "{{count}} conta da lista branca não segue mais você",
+        "whitelistLost_other": "{{count}} contas da lista branca não seguem mais você",
+        "lost_one": "{{count}} conta deixou de seguir você",
+        "lost_other": "{{count}} contas deixaram de seguir você",
+        "todo_one": "{{count}} conta que não segue você de volta ainda está sem marcador",
+        "todo_other": "{{count}} contas que não seguem você de volta ainda estão sem marcador",
+        "pending_one": "{{count}} marcador \"Para deixar de seguir\" precisa ser verificado",
+        "pending_other": "{{count}} marcadores \"Para deixar de seguir\" precisam ser verificados",
+        "done_one": "{{count}} marcador \"Para deixar de seguir\" está concluído",
+        "done_other": "{{count}} marcadores \"Para deixar de seguir\" estão concluídos",
+        "renames_one": "{{count}} possível mudança de nome de usuário para confirmar",
+        "renames_other": "{{count}} possíveis mudanças de nome de usuário para confirmar",
+        "unsaved_one": "{{count}} alteração nos marcadores para exportar",
+        "unsaved_other": "{{count}} alterações nos marcadores para exportar"
+    },
+    "interactions": {
+        "likes_one": "{{count}} curtida sua",
+        "likes_other": "{{count}} curtidas suas",
+        "comments_one": "{{count}} comentário seu",
+        "comments_other": "{{count}} comentários seus"
+    },
+    "audience": {
+        "title": "Público",
+        "help": "Todos os seus seguidores em conjunto, segundo o Instagram. Período: {{period}}.",
+        "gained": "Começaram a seguir você",
+        "lost": "Deixaram de seguir você",
+        "women": "Mulheres",
+        "men": "Homens",
+        "ages": "Idade",
+        "cities": "Principais cidades",
+        "countries": "Principais países",
+        "note": "Entre quem deixou de seguir você está também quem chegou e saiu entre dois snapshots, o que as listas não conseguem mostrar. O Instagram informa só o total, não os nomes.",
+        "empty": "O snapshot de {{date}} não contém os insights sobre o público. O {{guide}} explica como incluí-los na exportação.",
+        "guide": "guia"
+    },
+    "trends": {
+        "title": "Evolução",
+        "help": "Snapshot de {{date}}. Aqui não importa com qual ele é comparado.",
+        "notes": "Tenha em mente",
+        "followBacks": "Quanto tempo levam para seguir você de volta",
+        "followBacksHelp": "Tempo entre você seguir a conta e ela seguir você, para as contas que seguiram você de volta.",
+        "days": "Dias",
+        "accounts": "Contas",
+        "reached": "Até aqui",
+        "summary_one": "De {{count}} conta, metade seguiu você de volta em até {{half}} e nove em cada dez em até {{most}}.",
+        "summary_other": "De {{count}} contas, metade seguiu você de volta em até {{half}} e nove em cada dez em até {{most}}.",
+        "summaryMost_one": "De {{count}} conta, pelo menos nove em cada dez seguiram você de volta em até {{most}}.",
+        "summaryMost_other": "De {{count}} contas, pelo menos nove em cada dez seguiram você de volta em até {{most}}.",
+        "advice": "Antes de decidir que alguém não segue você de volta, pode valer a pena esperar {{days}}. Em \"{{list}}\" você pode definir isso em \"{{setting}}\": agora o valor é {{now}}.",
+        "openList": "Abrir \"{{list}}\"",
+        "few_one": "Há só {{count}} conta: não é suficiente para dar um conselho.",
+        "few_other": "Há só {{count}} contas: não são suficientes para dar um conselho.",
+        "noFollowBacks": "Nenhuma conta seguiu você de volta, ou faltam as datas.",
+        "missing_one": "{{count}} conta que você segue não segue você e não é contada aqui: o gráfico não diz qual é a chance de alguém seguir você de volta.",
+        "missing_other": "{{count}} contas que você segue não seguem você e não são contadas aqui: o gráfico não diz qual é a chance de alguém seguir você de volta.",
+        "theyFirst_one": "{{count}} conta mútua não é contada porque seguiu você primeiro.",
+        "theyFirst_other": "{{count}} contas mútuas não são contadas porque seguiram você primeiro.",
+        "unknownOrder_one": "{{count}} conta mútua não é contada porque as datas não dizem quem seguiu primeiro.",
+        "unknownOrder_other": "{{count}} contas mútuas não são contadas porque as datas não dizem quem seguiu primeiro.",
+        "recent": "As contas que você segue há pouco tempo ainda podem seguir você de volta: se forem muitas, os tempos reais são maiores do que os que você vê.",
+        "again": "Se um dos dois deixou de seguir o outro e depois voltou a seguir, só a última data conta.",
+        "newFollowers": "Novos seguidores ao longo do tempo",
+        "newFollowersHelp": "Quando as contas que seguem você neste snapshot começaram a seguir.",
+        "noFollowers": "Nenhum seguidor com data neste snapshot.",
+        "period": "Agrupar por",
+        "week": "Semana",
+        "month": "Mês",
+        "chartHelp": "Novos seguidores ao longo do tempo: use as setas do teclado para passar de um período a outro",
+        "newCount_one": "{{count}} novo seguidor",
+        "newCount_other": "{{count}} novos seguidores",
+        "partial": "incompleto",
+        "partialHelp": "Período incompleto: o snapshot é de {{date}}.",
+        "earlier_one": "{{count}} seguidor segue você desde antes de {{date}} e não está no gráfico.",
+        "earlier_other": "{{count}} seguidores seguem você desde antes de {{date}} e não estão no gráfico.",
+        "table": "Mostrar os valores em uma tabela",
+        "gone": "Quem seguiu você e depois deixou de seguir não aparece. Quanto mais antigo o período, mais gente falta: o crescimento pode ser só aparente.",
+        "unknownDate_one": "{{count}} seguidor não é contado porque a exportação não traz a data.",
+        "unknownDate_other": "{{count}} seguidores não são contados porque a exportação não traz a data."
+    },
+    "notFollowingBack": {
+        "title": "Não seguem de volta",
+        "help": "Contas que você segue e que não seguem você.",
+        "date": "Você segue desde {{date}}"
+    },
+    "fans": {
+        "title": "Você não segue de volta",
+        "help": "Seguidores que você não segue.",
+        "date": "Segue você desde {{date}}"
+    },
+    "mutuals": {
+        "title": "Mútuos",
+        "help": "Vocês se seguem.",
+        "date": "Você segue desde {{date}}"
+    },
+    "pendingRequests": {
+        "title": "Solicitações pendentes",
+        "help": "Solicitações para seguir que você enviou e que ainda não foram aceitas.",
+        "date": "Solicitação de {{date}}"
+    },
+    "lostFollowers": {
+        "title": "Deixaram de seguir",
+        "help": "Seguiam você no snapshot anterior e agora não seguem mais. Contas desativadas, ou que você removeu, também podem aparecer aqui.",
+        "date": "Seguia você desde {{date}}"
+    },
+    "newFollowers": {
+        "title": "Novos seguidores",
+        "help": "Não seguiam você no snapshot anterior.",
+        "date": "Segue você desde {{date}}"
+    },
+    "returnedFollowers": {
+        "title": "Voltaram a seguir",
+        "help": "Entre os dois snapshots deixaram de seguir você e depois voltaram a seguir.",
+        "date": "Segue você de novo desde {{date}}"
+    },
+    "stoppedFollowing": {
+        "title": "Você não segue mais",
+        "help": "Você seguia estas contas no snapshot anterior e agora não segue mais.",
+        "date": "Você seguia desde {{date}}"
+    },
+    "newFollowing": {
+        "title": "Você começou a seguir",
+        "help": "Você não seguia estas contas no snapshot anterior.",
+        "date": "Você segue desde {{date}}"
+    },
+    "markers": {
+        "title": "Marcadores",
+        "help": "Existem só neste app e não mudam nada no Instagram. \"Para deixar de seguir\" é verificado a cada novo snapshot.",
+        "date": "Marcada em {{date}}",
+        "of": "Marcadores de @{{username}}",
+        "unsaved_one": "{{count}} alteração ainda não exportada",
+        "unsaved_other": "{{count}} alterações ainda não exportadas",
+        "saved": "Todas as alterações foram exportadas"
+    },
+    "clear": {
+        "button": "Remover todos",
+        "title": "Todos os marcadores e notas serão perdidos",
+        "text": "Você está prestes a remover tudo o que marcou para @{{account}}, em todas as listas:",
+        "markers_one": "{{count}} marcador",
+        "markers_other": "{{count}} marcadores",
+        "notes_one": "{{count}} nota",
+        "notes_other": "{{count}} notas",
+        "files": "Abrir um arquivo de marcadores exportado antes não vai trazê-los de volta.",
+        "undo": "Você só pode desfazer logo depois, pela mensagem que aparece. Quando a mensagem some, ou a página é fechada, eles são perdidos para sempre.",
+        "cancel": "Manter",
+        "confirm": "Remover todos os marcadores e notas",
+        "done": "Todos os marcadores e notas de @{{account}} foram removidos.",
+        "undone": "Os marcadores e notas de @{{account}} foram restaurados."
+    },
+    "status": {
+        "all": "Todas",
+        "todo": "Sem marcador",
+        "whitelist": "Lista branca",
+        "unfollow": "Para deixar de seguir",
+        "later": "Mais tarde",
+        "deactivated": "Desativada"
+    },
+    "check": {
+        "waiting": "aguardando o próximo snapshot",
+        "pending": "você ainda segue",
+        "refollowed": "feito, mas você voltou a seguir",
+        "renamed": "talvez tenha mudado de nome de usuário",
+        "unfollowed": "feito",
+        "vanished": "a conta não aparece mais",
+        "unknown": "você não segue mais"
+    },
+    "gone": {
+        "unfollowed": "você deixou de seguir",
+        "vanished": "a conta não aparece mais",
+        "unknown": "motivo não disponível"
+    },
+    "badge": {
+        "deleted": "conta excluída",
+        "maybeVanished": "talvez a conta não exista mais",
+        "closeFriends": "melhores amigos",
+        "favorites": "favoritos"
+    },
+    "note": {
+        "label": "Nota para @{{username}}",
+        "edit": "Editar a nota",
+        "present": "há uma nota",
+        "saved": "Nota salva para @{{username}}."
+    },
+    "list": {
+        "count_one": "{{count}} conta",
+        "count_other": "{{count}} contas",
+        "countOf_one": "{{shown}} de {{count}} conta",
+        "countOf_other": "{{shown}} de {{count}} contas",
+        "recent_one": "({{count}} oculta: você segue há menos de {{days}})",
+        "recent_other": "({{count}} ocultas: você segue há menos de {{days}})",
+        "days_one": "{{count}} dia",
+        "days_other": "{{count}} dias",
+        "showRecent": "Mostrar também estas",
+        "search": "Buscar nome de usuário",
+        "sort": "Ordenar por",
+        "filter": "Filtrar por marcador",
+        "minDays": "Mínimo de dias desde que você segue",
+        "more": "Mostrar mais {{count}}",
+        "noMatch": "Nenhuma conta corresponde a estes filtros.",
+        "empty": "Nenhuma conta nesta lista."
+    },
+    "csv": {
+        "export": "Exportar CSV",
+        "help": "Todas as contas que correspondem à busca e aos filtros, mesmo as que ainda não aparecem",
+        "username": "Nome de usuário",
+        "profile": "Perfil",
+        "followedOn": "Data em que começou a seguir",
+        "requestedOn": "Data da solicitação",
+        "markedOn": "Marcada em",
+        "marker": "Marcador",
+        "note": "Nota",
+        "exported_one": "{{count}} conta exportada para {{file}}.",
+        "exported_other": "{{count}} contas exportadas para {{file}}."
+    },
+    "bulk": {
+        "select": "Selecionar @{{username}}",
+        "selectAll": "Selecionar todas ({{shown}})",
+        "notShown_one": "({{count}} ainda não aparece)",
+        "notShown_other": "({{count}} ainda não aparecem)",
+        "selected_one": "{{count}} conta selecionada",
+        "selected_other": "{{count}} contas selecionadas",
+        "outside_one": "({{count}} não visível agora na lista)",
+        "outside_other": "({{count}} não visíveis agora na lista)",
+        "close_one": "({{count}} está entre seus melhores amigos ou favoritos)",
+        "close_other": "({{count}} estão entre seus melhores amigos ou favoritos)",
+        "actions": "Marcadores para as contas selecionadas",
+        "unmark": "Remover marcador",
+        "deselect": "Limpar seleção",
+        "marked_one": "{{count}} conta marcada como \"{{marker}}\".",
+        "marked_other": "{{count}} contas marcadas como \"{{marker}}\".",
+        "unmarked_one": "Marcador removido de {{count}} conta.",
+        "unmarked_other": "Marcador removido de {{count}} contas.",
+        "replaced_one": "{{count}} tinha outro marcador, que foi substituído.",
+        "replaced_other": "{{count}} tinham outro marcador, que foi substituído.",
+        "same_one": "{{count}} já tinha este marcador.",
+        "same_other": "{{count}} já tinham este marcador.",
+        "undone_one": "Alteração desfeita para {{count}} conta.",
+        "undone_other": "Alteração desfeita para {{count}} contas."
+    },
+    "history": {
+        "open": "Mostrar o histórico desta conta",
+        "profile": "Abrir @{{username}} no Instagram",
+        "instagram": "Abrir no Instagram",
+        "title": "Histórico",
+        "empty": "Esta conta não está em nenhum dos seus snapshots.",
+        "basis_one": "Com base em {{count}} snapshot.",
+        "basis_other": "Com base em {{count}} snapshots.",
+        "help": "Quando não se sabe o dia exato, você vê os dois snapshots entre os quais aconteceu. O que começou e terminou entre dois snapshots não pode ser visto.",
+        "between": "Entre {{from}} e {{to}}",
+        "by": "Até {{date}}",
+        "toConfirm": "a confirmar",
+        "requested": "Você enviou uma solicitação para seguir",
+        "renamed": "Mudou o nome de usuário de @{{from}} para @{{to}}",
+        "followers": {
+            "yes": "Segue você",
+            "no": "Não segue você",
+            "started": "Começou a seguir você",
+            "restarted": "Voltou a seguir você",
+            "stopped": "Deixou de seguir você",
+            "missing": "Sumiu dos seus seguidores",
+            "reappeared": "Reapareceu entre os seus seguidores com a mesma data: provavelmente a conta estava desativada"
+        },
+        "following": {
+            "yes": "Você segue",
+            "no": "Você não segue",
+            "started": "Você começou a seguir",
+            "restarted": "Você voltou a seguir",
+            "stopped": "Você deixou de seguir",
+            "missing": "Sumiu das contas que você segue",
+            "reappeared": "Reapareceu entre as contas que você segue com a mesma data: provavelmente a conta estava desativada"
+        }
+    },
+    "sort": {
+        "newest": "Mais recentes",
+        "oldest": "Mais antigas",
+        "name": "A-Z",
+        "interactions": "Mais interações"
+    },
+    "renames": {
+        "title": "Mudanças de nome",
+        "help": "Um nome de usuário que sumiu e um novo têm a mesma data, até nos segundos: muito provavelmente são a mesma conta. Enquanto você não descartar essa hipótese, eles não contam como perdidos nem como novos.",
+        "seen": "Visto no snapshot de {{date}}",
+        "confirm": "Confirmar",
+        "reject": "Não é a mesma",
+        "reset": "Desfazer escolha",
+        "confirmed": "confirmado",
+        "rejected": "não é a mesma conta",
+        "confirmDone": "Confirmado: se havia um marcador, ele passou para o novo nome de usuário.",
+        "rejectDone": "Agora os dois nomes de usuário são tratados como contas diferentes.",
+        "resetDone": "Escolha desfeita.",
+        "empty": "Nenhuma mudança de nome de usuário encontrada."
+    },
+    "snapshots": {
+        "title": "Snapshots",
+        "help": "Guarde os zips que você baixou do Instagram: se o navegador apagar os dados dele, basta abri-los de novo.",
+        "date": "Data",
+        "file": "Arquivo",
+        "remove": "Remover o snapshot de {{date}}",
+        "removed": "Snapshot de {{date}} removido.",
+        "confirmRemove": "Remover do app o snapshot de {{date}}?\n\nO zip no seu dispositivo não é alterado: se você o abrir de novo, o snapshot volta."
+    },
+    "removeAll": {
+        "button": "Remover todos",
+        "title": "Todos os snapshots serão removidos do app",
+        "text_one": "Você está prestes a remover {{count}} snapshot de @{{account}} dos dados salvos neste navegador.",
+        "text_other": "Você está prestes a remover {{count}} snapshots de @{{account}} dos dados salvos neste navegador.",
+        "files": "Os zips no seu dispositivo não são alterados: se você os abrir de novo, os snapshots voltam.",
+        "markers": "Os marcadores e as notas continuam salvos: você vai encontrá-los de novo quando abrir um snapshot desta conta.",
+        "undo": "Você pode desfazer logo depois, pela mensagem que aparece.",
+        "cancel": "Manter",
+        "confirm": "Remover todos os snapshots",
+        "done": "Todos os snapshots de @{{account}} foram removidos.",
+        "undone": "Os snapshots de @{{account}} foram restaurados."
+    },
+    "import": {
+        "added_one": "{{count}} novo snapshot lido.",
+        "added_other": "{{count}} novos snapshots lidos.",
+        "known_one": "{{count}} snapshot já estava no app.",
+        "known_other": "{{count}} snapshots já estavam no app.",
+        "markers": "Alterações lidas do arquivo de marcadores: {{count}}.",
+        "markersKnown": "Os marcadores já estavam atualizados.",
+        "ignored_one": "{{count}} zip ignorado porque o nome não começa com \"instagram-\".",
+        "ignored_other": "{{count}} zips ignorados porque o nome não começa com \"instagram-\".",
+        "nothing": "Nenhum snapshot encontrado. São necessários os zips baixados do Instagram.",
+        "skipped_one": "{{file}}: não foi possível ler {{count}} item.",
+        "skipped_other": "{{file}}: não foi possível ler {{count}} itens.",
+        "notMarkers": "{{file}} não é um arquivo de marcadores. Para as exportações, abra o próprio zip.",
+        "notSupported": "{{file}} não é um zip nem um arquivo de marcadores."
+    },
+    "error": {
+        "unknownList": "{{file}} contém uma lista em um formato desconhecido.",
+        "tooLarge": "{{file}} é grande demais: exporte apenas os itens indicados no guia.",
+        "badZip": "{{file}} não é um zip legível: tente baixá-lo de novo.",
+        "badJson": "{{file}} contém um arquivo danificado ({{entry}}).",
+        "html": "{{file}} é uma exportação em formato HTML, que o app não lê: exporte de novo e selecione JSON como formato.",
+        "noLists": "{{file}} não contém as listas de seguidores e de contas que você segue: exporte de novo e selecione também \"Seguidores e seguindo\", que é obrigatório.",
+        "newerMarkers": "{{file}} foi criado por uma versão mais recente do app.",
+        "generic": "{{file}}: não foi possível ler ou salvar."
+    },
+    "notice": {
+        "reading": "Lendo os arquivos…",
+        "undone": "Alteração desfeita para @{{username}}.",
+        "marked": "@{{username}}: \"{{marker}}\".",
+        "unmarked": "Marcador \"{{marker}}\" removido de @{{username}}.",
+        "exported": "Arquivo de marcadores criado: guarde-o junto com os zips que você baixou do Instagram.",
+        "failure": "Algo deu errado: {{message}}",
+        "notPersistent": "O navegador não permite salvar dados: os snapshots e os marcadores serão perdidos quando você fechar a página. Exporte os marcadores antes de sair."
+    }
+}
