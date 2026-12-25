@@ -45,6 +45,18 @@ L'app confronta l'ultimo snapshot con quello precedente. Per sceglierne altri us
 
 Clicca uno username per vedere la sua storia in tutti i tuoi snapshot.
 
+## Vedere i tuoi like e commenti
+
+Prima di smettere di seguire qualcuno, puoi controllare quanto ti interessa quello che pubblica. Gli elenchi possono mostrare quanti like e commenti hai lasciato a ogni account, e ordinare gli account in base a questi.
+
+Per vederli, quando scegli cosa esportare seleziona anche **Mi piace**, **Commenti** e **Interazioni con le storie**, oltre a **Follower e persone/Pagine seguite**. I numeri riguardano solo l'intervallo di date dell'esportazione.
+
+## Vedere il tuo pubblico
+
+Se hai un account professionale, Instagram può dirti anche età, genere, città e Paesi dei tuoi follower, e quanti hanno iniziato e smesso di seguirti in circa 90 giorni.
+
+Per vederli, quando scegli cosa esportare seleziona anche **Insight precedenti di Instagram**, oltre a **Follower e persone/Pagine seguite**. Nel menu comparirà la pagina **Pubblico**.
+
 ## Dove sono i dati
 
 Snapshot, marcatori e impostazioni sono salvati nel browser che stai usando, e da nessun'altra parte.
@@ -66,7 +78,7 @@ Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcat
 ## Privacy
 
 - **I tuoi dati non vengono inviati da nessuna parte.** L'app legge gli zip sul tuo dispositivo. Non richiede un account, non raccoglie statistiche e non ti traccia, e il browser blocca le sue connessioni a qualsiasi server.
-- **Non accede a Instagram** e non chiede mai la password. Dallo zip legge solo gli elenchi dei follower, dei seguiti, degli account che hai smesso di seguire di recente e delle richieste in attesa.
+- **Non accede a Instagram** e non chiede mai la password. Dallo zip legge solo gli elenchi dei follower, dei seguiti, degli account che hai smesso di seguire di recente, delle richieste in attesa, degli amici più stretti e dei preferiti e, se li hai esportati, gli insight sul pubblico e i tuoi like e commenti. Questi li conta soltanto, per ogni account degli elenchi: i contenuti non vengono salvati.
 - **Se la usi online,** la pagina arriva da GitHub, che riceve il tuo indirizzo IP come qualsiasi sito. I tuoi zip non vengono inviati lì.
 - **I link si aprono solo se li clicchi.** Da lì in poi sei su un altro sito, come Instagram o GitHub.
 

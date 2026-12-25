@@ -45,6 +45,18 @@ The app compares the latest snapshot with the one before it. To choose others, u
 
 Click a username to see its history through all your snapshots.
 
+## See your likes and comments
+
+Before you unfollow someone, you can check how much you like what they post. The lists can show how many likes and comments you left to each account, and sort the accounts by them.
+
+To see them, when you choose what to export select **Likes**, **Comments** and **Story interactions** too, besides **Followers and following**. The numbers only cover the date range of the export.
+
+## See your audience
+
+If you have a professional account, Instagram can also tell you the age, gender, cities and countries of your followers, and how many started and stopped following you in about 90 days.
+
+To see them, when you choose what to export select **Past Instagram insights** too, besides **Followers and following**. The **Audience** page then appears in the menu.
+
 ## Where your data is
 
 Snapshots, markers and settings are saved in the browser you are using, and nowhere else.
@@ -66,7 +78,7 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 ## Privacy
 
 - **Your data is not sent anywhere.** The app reads the zips on your device. It has no account to create, no statistics and no tracking, and the browser blocks its connections to any server.
-- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed and pending requests lists.
+- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed, pending requests, close friends and favorites lists and, if you exported them, the audience insights and your likes and comments. It only counts them, for each account in the lists: the contents are not saved.
 - **If you use it online,** the page comes from GitHub, which receives your IP address as any website does. Your zips are not sent there.
 - **Links open only when you click them.** From then on you are on another website, such as Instagram or GitHub.
 

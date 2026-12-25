@@ -103,3 +103,23 @@ test('prefers JSON when an export has both formats', async () => {
     assert.equal(snapshot.format, 'json');
     assert.ok(!snapshot.lists.followers.has('other.demo'));
 });
+
+test('reads close friends and favorites, in both formats', async () => {
+    const date = 'gen 09, 2026 5:30 pm';
+    const json = await App.parser.parseZip(await exportFile(NAME, Object.assign(valid(), {
+        'close_friends.json': [labelled('alice.demo', 400, 'Nome utente')],
+        'profiles_you\'ve_favorited.json': [labelled('bob_demo', 500, 'Nome utente')]
+    })));
+    const html = await App.parser.parseZip(await exportFile(NAME, {
+        'followers_1.html': htmlPage([htmlFollower('alice.demo', date)]),
+        'following.html': htmlPage([htmlFollowed('bob_demo', date)]),
+        'close_friends.html': htmlPage([htmlLabelled([['Nome utente', 'alice.demo']], date)]),
+        'profiles_you’ve_favorited.html': htmlPage([htmlLabelled([['Nome utente', 'bob_demo']], date)])
+    }));
+
+    [json, html].forEach(({ lists }) => {
+        assert.deepEqual([...(lists.closeFriends || [])].map(([name]) => name), ['alice.demo']);
+        assert.deepEqual([...(lists.favorites || [])].map(([name]) => name), ['bob_demo']);
+    });
+    assert.equal((await App.parser.parseZip(await exportFile(NAME, valid()))).lists.favorites, undefined);
+});

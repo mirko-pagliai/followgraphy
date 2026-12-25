@@ -10,9 +10,12 @@
     /** @type {MarkerStatus[]} */
     const STATUSES = ['whitelist', 'unfollow', 'later', 'deactivated'];
     /** @type {SortOrder[]} */
-    const SORT_ORDERS = ['oldest', 'newest', 'name'];
+    const SORT_ORDERS = ['oldest', 'newest', 'name', 'interactions'];
     /** @type {Filter[]} */
     const FILTERS = ['all', 'todo', ...STATUSES];
+
+    /** @type {CloseList[]} */
+    const CLOSE_LISTS = ['closeFriends', 'favorites'];
 
     // Lists by section. Titles and descriptions are in the language files.
     /** @type {{ situation: SituationList[], changes: ChangesList[] }} */
@@ -24,7 +27,7 @@
     /** @type {View[]} */
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
     /** @type {View[]} */
-    const VIEWS = ['overview', 'trends', ...LIST_VIEWS, 'markers', 'renames', 'snapshots', 'guide'];
+    const VIEWS = ['overview', 'trends', 'audience', ...LIST_VIEWS, 'markers', 'renames', 'snapshots', 'guide'];
 
     /** @type {PageState} */
     const state = {
@@ -149,6 +152,22 @@
         return App.analysis.checkUnfollow(username, marker, loaded().latest, loaded().renamedFrom);
     }
 
+    /**
+     * The latest snapshot, as for the markers: these are the accounts not to lose now.
+     *
+     * @type {PageModule['closeListsOf']}
+     */
+    function closeListsOf(username) {
+        const { lists } = loaded().latest;
+
+        return CLOSE_LISTS.filter((name) => lists[name]?.has(username));
+    }
+
+    /** @type {PageModule['interactions']} */
+    function interactions() {
+        return accountSnapshots().findLast((snapshot) => snapshot.interactions)?.interactions;
+    }
+
     /** @type {PageModule['isOldEnough']} */
     function isOldEnough(row) {
         return state.view !== 'notFollowingBack' || !row.timestamp
@@ -166,12 +185,19 @@
     /** @type {PageModule['sortRows']} */
     function sortRows(rows) {
         const byName = (/** @type {Row} */ a, /** @type {Row} */ b) => a.username.localeCompare(b.username);
+        const known = interactions();
+        const total = (/** @type {Row} */ row) => {
+            const { likes, comments } = known?.get(row.username) || { likes: 0, comments: 0 };
+
+            return likes + comments;
+        };
         // Accounts without a date go last, in both orders.
         /** @type {Record<SortOrder, (a: Row, b: Row) => number>} */
         const orders = {
             newest: (a, b) => b.timestamp - a.timestamp || byName(a, b),
             oldest: (a, b) => (a.timestamp || Infinity) - (b.timestamp || Infinity) || byName(a, b),
-            name: byName
+            name: byName,
+            interactions: (a, b) => total(b) - total(a) || byName(a, b)
         };
 
         return rows.slice().sort(orders[state.sort]);
@@ -192,6 +218,8 @@
         loaded: loaded,
         compute: compute,
         checkOf: checkOf,
+        closeListsOf: closeListsOf,
+        interactions: interactions,
         isOldEnough: isOldEnough,
         matchesFilter: matchesFilter,
         sortRows: sortRows

@@ -63,6 +63,28 @@
     }
 
     /**
+     * Snapshots saved by older versions lack the data that was not read then:
+     * opening the same zip again adds it.
+     *
+     * @param {Snapshot} known
+     * @param {Snapshot} snapshot
+     */
+    async function addMissingData(known, snapshot) {
+        const hasMore = Object.keys(snapshot.lists).some((name) => !(name in known.lists))
+            || (snapshot.audience && !known.audience) || (snapshot.interactions && !known.interactions);
+
+        if (hasMore) {
+            known.lists = { ...snapshot.lists, ...known.lists };
+            Object.assign(
+                known,
+                snapshot.audience && { audience: snapshot.audience },
+                snapshot.interactions && { interactions: snapshot.interactions }
+            );
+            await App.storage.putAll('snapshots', [known]);
+        }
+    }
+
+    /**
      * Reads zips and markers files. From a folder, files that clearly belong to
      * something else are skipped; files picked one by one are always tried.
      *
@@ -86,7 +108,10 @@
                 if (isZip) {
                     const snapshot = await App.parser.parseZip(file);
 
-                    if (find(snapshot.id)) {
+                    const known = find(snapshot.id);
+
+                    if (known) {
+                        await addMissingData(known, snapshot);
                         result.known += 1;
                     } else {
                         await App.storage.putAll('snapshots', [snapshot]);

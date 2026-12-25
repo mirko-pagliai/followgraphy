@@ -20,8 +20,13 @@
         followers: /(?:^|\/)followers_\d+$/,
         following: /(?:^|\/)following(?:_\d+)?$/,
         recentlyUnfollowed: /(?:^|\/)recently_unfollowed_(?:profiles|accounts)$/,
-        pendingRequests: /(?:^|\/)pending_follow_requests$/
+        pendingRequests: /(?:^|\/)pending_follow_requests$/,
+        closeFriends: /(?:^|\/)close_friends$/,
+        // The apostrophe of "you've" may be written in more than one way.
+        favorites: /(?:^|\/)profiles_you[^/]{0,6}ve_favorited$/
     };
+
+    const AUDIENCE_FILE = /(?:^|\/)audience_insights$/;
 
     /** Expected problem with a file. `code` is the key of the translated message. */
     class ImportError extends Error {
@@ -148,6 +153,54 @@
     }
 
     /**
+     * The insights are an extra: if they cannot be read, the snapshot is good anyway.
+     *
+     * @param {string} text
+     * @param {ExportFormat} format
+     */
+    function parseAudience(text, format) {
+        if (format === 'html') {
+            return App.audience.read(App.htmlReader.readValues(text));
+        }
+
+        try {
+            /** @type {{ value: string }[]} */
+            const items = Object.values(findEntries(JSON.parse(text))[0].string_map_data || {});
+
+            return App.audience.read(items.map((item) => fixEncoding(item.value)));
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+     * Likes and comments are an extra too: a file that cannot be read is left out.
+     *
+     * @param {ZipEntry[]} files
+     * @param {ExportFormat} format
+     * @param {Partial<SnapshotLists>} lists
+     */
+    async function parseInteractions(files, format, lists) {
+        const found = [];
+
+        for (const file of files) {
+            const kind = App.interactions.kindOf(file.name.slice(0, -format.length - 1));
+
+            if (kind) {
+                const text = await file.async('string');
+
+                try {
+                    found.push({ ...kind, entries: format === 'html' ? App.htmlReader.readBlocks(text) : findEntries(JSON.parse(text)) });
+                } catch {
+                    // Nothing to tell: the lists are what matters.
+                }
+            }
+        }
+
+        return found.length ? App.interactions.read(found, new Set(Object.values(lists).flatMap((list) => [...list.keys()]))) : null;
+    }
+
+    /**
      * FNV-1a hash: enough to recognize two copies of the same export.
      *
      * @param {string} text
@@ -216,6 +269,9 @@
             throw new ImportError('error.noLists');
         }
 
+        const insights = files.find((entry) => AUDIENCE_FILE.test(entry.name.slice(0, -extension.length)));
+        const audience = insights ? parseAudience(await insights.async('string'), format) : null;
+        const interactions = await parseInteractions(files, format, lists);
         const nameParts = FILE_NAME.exec(file.name);
         const hasZipDate = generatedAt > Date.UTC(2010, 0, 1);
         const time = hasZipDate
@@ -233,7 +289,9 @@
             format: format,
             fileName: file.name,
             skipped: skipped,
-            lists: { ...lists, followers: followers, following: following }
+            lists: { ...lists, followers: followers, following: following },
+            ...(audience && { audience: audience }),
+            ...(interactions && { interactions: interactions })
         };
     }
 

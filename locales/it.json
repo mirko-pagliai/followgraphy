@@ -73,6 +73,26 @@
         "unsaved_one": "{{count}} modifica ai marcatori da esportare",
         "unsaved_other": "{{count}} modifiche ai marcatori da esportare"
     },
+    "interactions": {
+        "likes_one": "{{count}} tuo like",
+        "likes_other": "{{count}} tuoi like",
+        "comments_one": "{{count}} tuo commento",
+        "comments_other": "{{count}} tuoi commenti"
+    },
+    "audience": {
+        "title": "Pubblico",
+        "help": "I tuoi follower nel loro insieme, secondo Instagram. Periodo: {{period}}.",
+        "gained": "Hanno iniziato a seguirti",
+        "lost": "Hanno smesso di seguirti",
+        "women": "Donne",
+        "men": "Uomini",
+        "ages": "Età",
+        "cities": "Prime città",
+        "countries": "Primi Paesi",
+        "note": "Tra chi ha smesso di seguirti c'è anche chi è arrivato e se n'è andato tra due snapshot, che gli elenchi non possono mostrare. Instagram dà solo il totale, non i nomi.",
+        "empty": "Lo snapshot del {{date}} non contiene gli insight sul pubblico. La {{guide}} spiega come includerli nell'esportazione.",
+        "guide": "guida"
+    },
     "trends": {
         "title": "Andamento",
         "help": "Snapshot del {{date}}. Lo snapshot di confronto qui non conta.",
@@ -210,7 +230,9 @@
     },
     "badge": {
         "deleted": "account eliminato",
-        "maybeVanished": "forse account sparito"
+        "maybeVanished": "forse account sparito",
+        "closeFriends": "amici più stretti",
+        "favorites": "preferiti"
     },
     "note": {
         "label": "Nota per @{{username}}",
@@ -258,6 +280,8 @@
         "selected_other": "{{count}} account selezionati",
         "outside_one": "({{count}} non visibile ora nell'elenco)",
         "outside_other": "({{count}} non visibili ora nell'elenco)",
+        "close_one": "({{count}} tra amici più stretti o preferiti)",
+        "close_other": "({{count}} tra amici più stretti o preferiti)",
         "actions": "Marcatori per gli account selezionati",
         "unmark": "Togli marcatore",
         "deselect": "Deseleziona",
@@ -308,7 +332,8 @@
     "sort": {
         "newest": "Più recenti",
         "oldest": "Meno recenti",
-        "name": "A-Z"
+        "name": "A-Z",
+        "interactions": "Più interazioni"
     },
     "renames": {
         "title": "Cambi di nome",

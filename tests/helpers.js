@@ -2,7 +2,7 @@
 
 // The app uses classic scripts that attach to globalThis.App: load them in order.
 globalThis.JSZip = require('../lib/jszip/jszip.min.js');
-['config', 'version', 'i18n', 'locales', 'html-reader', 'parser', 'analysis', 'trends', 'storage', 'markers', 'csv']
+['config', 'version', 'i18n', 'locales', 'html-reader', 'audience', 'interactions', 'parser', 'analysis', 'trends', 'storage', 'markers', 'csv']
     .forEach((name) => require('../js/' + name + '.js'));
 
 const FOLDER = 'connections/followers_and_following/';
@@ -12,7 +12,7 @@ async function exportFile(name, files, date) {
     const zip = new JSZip();
 
     Object.entries(files).forEach(([path, content]) => {
-        zip.file(FOLDER + path, typeof content === 'string' ? content : JSON.stringify(content), {
+        zip.file(path.includes('/') ? path : FOLDER + path, typeof content === 'string' ? content : JSON.stringify(content), {
             date: date || new Date('2026-01-10T00:00:00Z')
         });
     });
@@ -53,6 +53,67 @@ const htmlLabelled = (cells, date) => '<div class="x"><div><div><div><table>'
     + cells.map(([label, value]) => '<tr><td class="z">' + label + '</td><td>' + value + '</td></tr>').join('')
     + '</table></div></div></div><div>' + date + '</div></div>';
 
+/** Values of invented audience insights, in the order Instagram gives them. */
+const AUDIENCE = {
+    'Date range': 'Jul 1 - Sep 28',
+    Followers: '1,250',
+    'Follower change': '+12.5% vs Apr 2 - Jun 30',
+    Follows: '1,120',
+    Unfollows: '95',
+    'Overall followers': '1,025',
+    Cities: 'Springfield: 8.4%, Washington, D.C.: 5%',
+    Countries: 'Italy: 75%, Côte d\'Ivoire: 1%',
+    Ages: '13-17: 0%, 18-24: 40.5%, 65+: 59.5%',
+    'Ages of men': '13-17: 0%, 18-24: 30%, 65+: 70%',
+    'Ages of women': '13-17: 0%, 18-24: 50%, 65+: 50%',
+    Men: '48.5%',
+    Women: '51.5%',
+    Monday: '900'
+};
+
+const audienceJson = (values) => ({
+    organic_insights_audience: [{
+        string_map_data: Object.fromEntries(Object.entries(values)
+            // Instagram writes UTF-8 bytes as if they were Latin-1 characters.
+            .map(([label, value]) => [label, { href: '', value: Buffer.from(value).toString('latin1'), timestamp: 0 }]))
+    }]
+});
+
+const audienceHtml = (values) => '<main><div><div><table>' + Object.entries(values)
+    .map(([label, value]) => '<tr><td colspan="2" class="x">' + label + '<div><div>' + value.replace('\'', '&#039;') + '</div></div></td></tr>')
+    .join('') + '</table></div></div></main>';
+
+/** A like, in an export in another language: labels cannot be relied on. */
+const likedPost = (username, name) => ({
+    timestamp: 1,
+    media: [],
+    label_values: [
+        { label: 'URL', value: 'https://www.instagram.com/p/demo/', href: 'https://www.instagram.com/p/demo/' },
+        { title: 'Hashtag', dict: [{ title: '', dict: [{ label: 'Nome', value: 'alice.demo' }] }] },
+        { title: 'Titolare', dict: [{ title: '', dict: [{ label: 'URL', value: '' }, { label: 'Nome', value: name }, { label: 'Nome utente', value: username }] }] },
+        { title: 'Brand partner', dict: [{ title: '', dict: [{ label: 'URL', value: '' }, { label: 'Nome', value: '' }, { label: 'Nome utente', value: 'alice.demo' }] }] }
+    ]
+});
+
+const comment = (text, owner) => ({
+    string_map_data: { Comment: { value: text }, ...(owner && { 'Media Owner': { value: owner } }), Time: { timestamp: 1 } }
+});
+
+const htmlLikedPost = (username, name) => {
+    const group = (title, pairs) => '<tr><td colspan="2"><div><div><h2>' + title + '</h2><div><div><div><table><tr><td colspan="2"><div><table>'
+        + pairs.filter((pair) => pair[1]).map((pair) => '<tr><td class="x">' + pair.join('</td><td class="y">') + '</td></tr>').join('')
+        + '</table></div></td></tr></table></div></div></div></div></div></td></tr>';
+
+    return '<div><div><table><tr><td colspan="2">URL<div><a target="_blank" href="https://www.instagram.com/p/demo/">x</a></div></td></tr>'
+        + group('Hashtag', [['Nome', 'alice.demo']]) + group('Titolare', [['Nome', name], ['Nome utente', username]])
+        + '</table></div><div>set 09, 2026 5:30 pm</div></div>';
+};
+
+const htmlComment = (text, owner) => '<div><div><table>'
+    + [['Comment', text], ['Media Owner', owner]].filter((pair) => pair[1])
+        .map(([label, value]) => '<tr><td colspan="2" class="x">' + label + '<div><div>' + value + '</div></div></td></tr>').join('')
+        + '<tr><td>Time</td><td>set 09, 2026 5:30 pm</td></tr></table></div></div>';
+
 function snapshot(time, followers, following, recentlyUnfollowed) {
     const lists = { followers: new Map(followers), following: new Map(following) };
 
@@ -73,5 +134,12 @@ module.exports = {
     htmlFollower,
     htmlFollowed,
     htmlLabelled,
-    snapshot
+    snapshot,
+    AUDIENCE,
+    audienceJson,
+    audienceHtml,
+    likedPost,
+    comment,
+    htmlLikedPost,
+    htmlComment
 };

@@ -205,5 +205,33 @@
         return entries;
     }
 
-    App.htmlReader = { readEntries: readEntries };
+    /** @type {HtmlReaderModule['readBlocks']} */
+    function readBlocks(html) {
+        const main = /<main\b[^>]*>([\s\S]*)<\/main>/i.exec(html);
+        const blocks = [];
+        let depth = 0;
+        let start = 0;
+
+        for (const match of main ? main[1].matchAll(/<(\/?)div\b[^>]*>/gi) : []) {
+            depth += match[1] ? -1 : 1;
+
+            if (match[1] && depth === 0) {
+                blocks.push(match.input.slice(start, match.index));
+                start = match.index;
+            }
+        }
+
+        return blocks;
+    }
+
+    /** @type {HtmlReaderModule['readValues']} */
+    function readValues(html) {
+        /** @type {Record<string, string>} */
+        const entities = { '&amp;': '&', '&#039;': '\'', '&quot;': '"' };
+
+        return [...html.matchAll(/<td\b[^>]*>[^<]*<div\b[^>]*><div\b[^>]*>([^<]*)/gi)]
+            .map((match) => match[1].replace(/&(?:amp|#039|quot);/g, (entity) => entities[entity]));
+    }
+
+    App.htmlReader = { readEntries: readEntries, readBlocks: readBlocks, readValues: readValues };
 }(globalThis.App));

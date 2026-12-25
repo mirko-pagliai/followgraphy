@@ -14,15 +14,30 @@ type ExportFormat = 'json' | 'html';
 /** Username -> date of the follow or of the request, in seconds. 0 when the export has no date. */
 type AccountMap = Map<string, number>;
 
-/** The lists of an export. The last two are missing when the export does not have them. */
+/** A label with its value, or a group of them. */
+interface LabelValue {
+    label?: string;
+    value?: string;
+    dict?: LabelValue[];
+}
+
+/** What the user did with the contents of each account. Only accounts of the lists, with at least one. */
+type InteractionMap = Map<string, { likes: number; comments: number }>;
+
+/** The lists of an export. The optional ones are missing when the export does not have them. */
 interface SnapshotLists {
     followers: AccountMap;
     following: AccountMap;
     recentlyUnfollowed?: AccountMap;
     pendingRequests?: AccountMap;
+    closeFriends?: AccountMap;
+    favorites?: AccountMap;
 }
 
 type ListName = keyof SnapshotLists;
+
+/** Lists where the user put the accounts they care about, on Instagram. */
+type CloseList = 'closeFriends' | 'favorites';
 
 /** An export, whatever its format: JSON and HTML give the same shape. Saved in the browser as it is. */
 interface Snapshot {
@@ -43,6 +58,26 @@ interface Snapshot {
     /** Entries that could not be read. */
     skipped: number;
     lists: SnapshotLists;
+    /** Only when the export has the insights, which Instagram gives to professional accounts. */
+    audience?: Audience;
+    /** Only when the export has likes or comments. */
+    interactions?: InteractionMap;
+}
+
+/** `share` is from 0 to 1. Names are in the language Instagram had. */
+type AudienceShare = { name: string; share: number };
+
+/** The followers as a whole, in the period chosen by Instagram (about 90 days). */
+interface Audience {
+    /** As written by Instagram, such as "25 Sep - 23 Dec". */
+    period: string;
+    /** Accounts that started and stopped following. */
+    follows: { gained: number; lost: number } | null;
+    genders: { men: number; women: number } | null;
+    ages: AudienceShare[];
+    /** Only the first five, as the countries. */
+    cities: AudienceShare[];
+    countries: AudienceShare[];
 }
 
 /**
@@ -53,7 +88,9 @@ interface ExportEntry {
     title?: string;
     timestamp?: number | null;
     string_list_data?: { href?: string; value?: string; timestamp?: number | null }[];
-    label_values?: { label?: string; value?: string }[];
+    label_values?: LabelValue[];
+    /** Only in the insights: label -> value. */
+    string_map_data?: Record<string, { value: string }>;
 }
 
 // --- Markers --------------------------------------------------------------
@@ -191,11 +228,11 @@ interface PeriodCount {
 
 // --- Interface ------------------------------------------------------------
 
-type View = 'overview' | 'trends' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots' | 'guide';
+type View = 'overview' | 'trends' | 'audience' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots' | 'guide';
 
 type Filter = 'all' | 'todo' | MarkerStatus;
 
-type SortOrder = 'oldest' | 'newest' | 'name';
+type SortOrder = 'oldest' | 'newest' | 'name' | 'interactions';
 
 type Tone = 'muted' | 'warn' | 'ok';
 
@@ -263,14 +300,36 @@ interface I18nModule {
     shortDate(date: Date): string;
     month(date: Date): string;
     shortMonth(date: Date): string;
-    /** From 0 to 1. */
-    percent(value: number): string;
+    /** From 0 to 1. Without decimals, unless some are asked for. */
+    percent(value: number, decimals?: number): string;
     firstWeekday(): number;
     t(key: string, params?: MessageParams): string;
 }
 
 interface HtmlReaderModule {
     readEntries(html: string): ExportEntry[] | null;
+    /** The HTML of each entry, for pages with more than labels. */
+    readBlocks(html: string): string[];
+    /** Values of a page made of labels and values, such as the insights. */
+    readValues(html: string): string[];
+}
+
+interface InteractionKind {
+    counts: 'likes' | 'comments';
+    /** Where the account is: owner of a post, title of the entry, or in a comment. */
+    shape: 'owner' | 'title' | 'comment';
+}
+
+interface InteractionsModule {
+    /** What a file of the export has, from its path without extension. Undefined when it is of no use here. */
+    kindOf(path: string): InteractionKind | undefined;
+    /** Entries are objects in JSON and pieces of page in HTML. Only `known` accounts are kept. */
+    read(files: (InteractionKind & { entries: (ExportEntry | string)[] })[], known: Set<string>): InteractionMap;
+}
+
+interface AudienceModule {
+    /** From the values of `audience_insights`, in their order. Null when there is nothing to show. */
+    read(values: string[]): Audience | null;
 }
 
 interface ImportError extends Error {
@@ -386,6 +445,10 @@ interface PageModule {
     loaded(): PageData;
     compute(): void;
     checkOf(username: string, marker: Marker): UnfollowCheck;
+    /** Which of these lists the account is in, in the latest snapshot. */
+    closeListsOf(username: string): CloseList[];
+    /** From the latest snapshot that has them. */
+    interactions(): InteractionMap | undefined;
     isOldEnough(row: Row): boolean;
     matchesFilter(username: string, filter: Filter): boolean;
     sortRows(rows: Row[]): Row[];
@@ -393,7 +456,7 @@ interface PageModule {
 
 interface ElementsModule {
     ROW_CLASS: string;
-    ICONS: Record<View | Filter | FollowList, string>;
+    ICONS: Record<View | Filter | FollowList | CloseList, string>;
     formatOf(snapshot: Snapshot): ExportFormat;
     dayLabel(snapshot: Snapshot): string;
     el<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, className?: string, text?: string): JQuery<HTMLElementTagNameMap[Tag]>;
@@ -403,6 +466,8 @@ interface ElementsModule {
     button(text: string, className?: string, iconName?: string): JQuery<HTMLButtonElement>;
     toggleClass(name: string, active: boolean): string;
     badge(text: string, tone: Tone, iconName?: string): JQuery;
+    closeBadges(username: string): JQuery[];
+    interactionTexts(username: string): JQuery;
     heading(view: View | null, title: string, help?: string): JQuery;
     isDeleted(username: string): boolean;
     profileLink(username: string, className: string, ...content: (JQuery | Text | string)[]): JQuery;
@@ -459,6 +524,10 @@ interface FilesModule {
     confirmRemoveSnapshots(): void;
 }
 
+interface AudiencePageModule {
+    renderAudience($main: JQuery): void;
+}
+
 interface PagesModule {
     renderWelcome($main: JQuery): void;
     renderOverview($main: JQuery): void;
@@ -491,6 +560,8 @@ interface AppModules {
     htmlReader: HtmlReaderModule;
     parser: ParserModule;
     analysis: AnalysisModule;
+    audience: AudienceModule;
+    interactions: InteractionsModule;
     trends: TrendsModule;
     storage: StorageModule;
     markers: MarkersModule;
@@ -507,6 +578,7 @@ interface AppModules {
     files: FilesModule;
     pages: PagesModule;
     charts: ChartsModule;
+    audiencePage: AudiencePageModule;
     layout: LayoutModule;
 }
 
