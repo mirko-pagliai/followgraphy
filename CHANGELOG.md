@@ -1,5 +1,7 @@
 # Changelog
 
+## 1.0.0-beta4
+
 ## 1.0.0-beta3
 
 - The page opens faster on slow connections, and the icons appear sooner.
