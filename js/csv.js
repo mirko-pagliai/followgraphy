@@ -39,6 +39,9 @@
     /** @type {CsvModule['accounts']} */
     function accounts(account, rows, dateTitle, locale) {
         const t = App.i18n.t;
+        const day = (/** @type {number} */ time) => time ? App.i18n.date(new Date(time), locale) : '';
+        // Only the accounts you no longer follow have it.
+        const hasUnfollows = rows.some((row) => row.unfollowedAt !== undefined);
         const table = rows.map((row) => {
             const marker = App.markers.get(account, row.username);
             const isDeleted = row.username.startsWith(App.analysis.DELETED_PREFIX);
@@ -46,13 +49,23 @@
             return [
                 row.username,
                 isDeleted ? '' : App.analysis.profileUrl(row.username),
-                row.timestamp ? App.i18n.date(new Date(row.timestamp * 1000), locale) : '',
+                day(row.timestamp * 1000),
+                ...(hasUnfollows ? [day(row.unfollowedAt || 0)] : []),
                 marker && marker.status ? t('status.' + marker.status) : '',
                 marker ? marker.note : ''
             ];
         });
 
-        return build([[t('csv.username'), t('csv.profile'), dateTitle, t('csv.marker'), t('csv.note')], ...table], locale);
+        const titles = [
+            t('csv.username'),
+            t('csv.profile'),
+            dateTitle,
+            ...(hasUnfollows ? [t('csv.unfollowedOn')] : []),
+            t('csv.marker'),
+            t('csv.note')
+        ];
+
+        return build([titles, ...table], locale);
     }
 
     App.csv = {

@@ -52,3 +52,20 @@ test('writes one row for each account, in the given order', () => {
         ''
     ]);
 });
+
+test('adds the day of the unfollow only to the accounts you no longer follow', () => {
+    const rows = [
+        { username: 'gone_demo', timestamp: at('2026-01-31'), unfollowedAt: at('2026-09-05') * 1000 },
+        { username: 'lost_demo', timestamp: at('2026-02-01'), unfollowedAt: 0 }
+    ];
+
+    App.i18n.use('en');
+    App.markers.load({ markers: [], renames: [] });
+
+    assert.deepEqual(App.csv.accounts('csv.account', rows, 'Follow date', 'it-IT').slice(1).split('\r\n'), [
+        '"Username";"Profile";"Follow date";"Unfollow date";"Marker";"Note"',
+        '"gone_demo";"https://www.instagram.com/gone_demo/";"31/01/2026";"05/09/2026";"";""',
+        '"lost_demo";"https://www.instagram.com/lost_demo/";"01/02/2026";"";"";""',
+        ''
+    ]);
+});
