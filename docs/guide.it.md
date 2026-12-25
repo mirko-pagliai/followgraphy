@@ -6,7 +6,7 @@ FollowGraphy confronta gli export del tuo account Instagram: ognuno è uno snaps
 
 Da computer, nel browser:
 
-1. su Instagram apri il [Centro gestione account](https://accountscenter.instagram.com/);
+1. su Instagram apri il [Centro gestione account](https://accountscenter.instagram.com/) (per alcuni è già **Account Meta**);
 2. scegli **Le tue informazioni e autorizzazioni**, poi **Esporta le tue informazioni**, quindi **Crea esportazione**;
 
    ![Esporta le tue informazioni, con il pulsante Crea esportazione](../img/guide/create-export-it.png)

@@ -6,7 +6,7 @@ FollowGraphy compares the exports of your Instagram account: each one is a snaps
 
 From a computer, in the browser:
 
-1. On Instagram, open [Accounts Center](https://accountscenter.instagram.com/).
+1. On Instagram, open [Accounts Center](https://accountscenter.instagram.com/) (**Meta Account** for some accounts).
 2. Choose **Your information and permissions**, then **Export your information** and **Create export**.
 
    ![Export your information, with the Create export button](../img/guide/create-export.png)
