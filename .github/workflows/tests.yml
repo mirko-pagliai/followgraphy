@@ -12,6 +12,8 @@ on:
       - 'playwright.config.mjs'
       - 'tsconfig.json'
       - 'index.html'
+      - '.githooks/**'
+      - 'docs/guide.*.md'
       - 'css/**'
       - 'img/**'
       - 'js/**'
@@ -38,6 +40,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
+      - run: npm ci --ignore-scripts
       - run: node --test
 
   lint:

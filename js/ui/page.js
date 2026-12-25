@@ -24,7 +24,7 @@
     /** @type {View[]} */
     const LIST_VIEWS = [...SECTIONS.situation, ...SECTIONS.changes];
     /** @type {View[]} */
-    const VIEWS = ['overview', 'trends', ...LIST_VIEWS, 'markers', 'renames', 'snapshots'];
+    const VIEWS = ['overview', 'trends', ...LIST_VIEWS, 'markers', 'renames', 'snapshots', 'guide'];
 
     /** @type {PageState} */
     const state = {
@@ -102,8 +102,8 @@
     }
 
     /**
-     * The data of the open page. All the pages need it, except the welcome one,
-     * which is there exactly when this is missing.
+     * The data of the open page. All the pages need it, except the guide and the
+     * welcome one, which is there exactly when this is missing.
      *
      * @type {PageModule['loaded']}
      */

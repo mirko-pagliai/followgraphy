@@ -191,7 +191,7 @@ interface PeriodCount {
 
 // --- Interface ------------------------------------------------------------
 
-type View = 'overview' | 'trends' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots';
+type View = 'overview' | 'trends' | SituationList | ChangesList | 'markers' | 'renames' | 'snapshots' | 'guide';
 
 type Filter = 'all' | 'todo' | MarkerStatus;
 
@@ -416,6 +416,10 @@ interface NavigationModule {
     setView(view: View): void;
     toggleMenu(isOpen: boolean): void;
     focusMain(): void;
+    /** Scrolls to the section named in the address, if any. */
+    showSection(): void;
+    /** Draws the view named in the address, after it changed. */
+    openAddress(): void;
     go(view: View): void;
 }
 
@@ -449,6 +453,7 @@ interface PagesModule {
     renderMarkers($main: JQuery): void;
     renderRenames($main: JQuery): void;
     renderSnapshots($main: JQuery): void;
+    renderGuide($main: JQuery): void;
 }
 
 interface ChartsModule {
@@ -477,6 +482,8 @@ interface AppModules {
     storage: StorageModule;
     markers: MarkersModule;
     csv: CsvModule;
+    /** The guide of each language, as HTML. See tools/build-guide.js. */
+    guide: Record<string, string>;
     page: PageModule;
     elements: ElementsModule;
     notices: NoticesModule;

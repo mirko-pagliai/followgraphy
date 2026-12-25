@@ -167,6 +167,16 @@ main:focus {
     max-width: 40rem;
 }
 
+/* The notice at the top of the page must not cover the title of a section. */
+.guide [id] {
+    scroll-margin-top: 4rem;
+}
+
+/* Screenshots of a dense screen, near their real size. */
+.guide img {
+    width: 29rem;
+}
+
 .days {
     width: 5rem;
 }

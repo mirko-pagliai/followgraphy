@@ -22,16 +22,21 @@ Issues, pull requests and comments must be in English.
 
 ## Development
 
-Edit the files and reload `index.html`: there is nothing to build, except for the [translations](#translations). Tests use invented data and need only Node.js 22 or later:
+Edit the files and reload `index.html`: there is nothing to build, except for the [guide](#guide) and the [translations](#translations). The tools need Node.js 22.13 or later in the 22 series, or 24 and later, and are installed with npm:
+
+```
+npm install
+```
+
+This also turns on a [Git hook](#generated-files), unless you already have others. Tests use invented data:
 
 ```
 node --test
 ```
 
-[ESLint](https://eslint.org) finds mistakes and keeps the style consistent, [TypeScript](https://www.typescriptlang.org) checks the types. They are installed with npm, and you need them only if you change the code (Node.js 22.13 or later in the 22 series, or 24 and later):
+[ESLint](https://eslint.org) finds mistakes and keeps the style consistent, [TypeScript](https://www.typescriptlang.org) checks the types. You need them only if you change the code:
 
 ```
-npm ci
 npm run lint
 npm run types
 ```
@@ -40,7 +45,7 @@ npm run types
 
 The code stays plain JavaScript: types are written in [JSDoc comments](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html), and TypeScript only reads them. The ones shared by several files, such as `Snapshot` and `Marker`, are in `types/app.d.ts`, together with the functions each script offers to the others.
 
-The interface tests, in `tests/ui`, use the app as a person would: [Playwright](https://playwright.dev) opens `index.html` from the disk in Chromium, with invented data. Run them when you change the interface. The first time, after `npm ci`, install the browser (on Linux it asks for the administrator password, to add the system libraries):
+The interface tests, in `tests/ui`, use the app as a person would: [Playwright](https://playwright.dev) opens `index.html` from the disk in Chromium, with invented data. Run them when you change the interface. The first time, after `npm install`, install the browser (on Linux it asks for the administrator password, to add the system libraries):
 
 ```
 npx playwright install --with-deps chromium
@@ -66,6 +71,11 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `locales/` | Translations, one JSON file per language |
 | `tools/build-locales.js` | Checks the translations and writes `js/locales.js` |
 | `js/locales.js` | Generated translations, the ones the app loads: do not edit |
+| `docs/guide.*.md` | The guide shown in the app, one file per language |
+| `img/guide/` | Images of the guide |
+| `tools/build-guide.js` | Checks the guide and writes `js/guide.js` |
+| `js/guide.js` | Generated guide, the one the app loads: do not edit |
+| `.githooks/`, `tools/pre-commit.js`, `tools/install-hooks.js` | Git hook that updates the generated files, and its installation |
 | `js/i18n.js` | Choice of the language, plurals, numbers and dates |
 | `js/parser.js` | Reading the zips |
 | `js/html-reader.js` | Reading the lists of HTML exports |
@@ -83,19 +93,36 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `js/ui/marking.js` | Marker buttons, notes and their undo |
 | `js/ui/history.js` | Dialog with the history of an account |
 | `js/ui/list.js` | Lists of accounts: search, filters, order and selection |
-| `js/ui/pages.js` | Welcome, overview, markers, username changes and snapshots |
+| `js/ui/pages.js` | Welcome, overview, markers, username changes, snapshots and guide |
 | `js/ui/charts.js` | Trends page and its charts |
 | `js/ui/layout.js` | Menus and drawing of the whole page |
 | `js/theme.js` | Light or dark theme |
 | `tests/` | Tests of the logic, run by Node.js |
 | `tests/ui/` | Tests of the interface, run by Playwright |
 
+## Generated files
+
+Pages opened from the disk cannot read JSON or Markdown files, so the app loads two scripts made from them: `js/locales.js` and `js/guide.js`.
+
+At every commit, a Git hook updates them and adds them to the commit. It uses only what you are committing, and stops the commit if a translation or the guide has a mistake. `npm install` turns it on, once for each clone.
+
+To see a change in the app before committing it, run `node tools/build-locales.js` or `node tools/build-guide.js` and reload the page. The tests fail if the two scripts are not up to date.
+
+## Guide
+
+The guide is written in Markdown, in `docs/guide.en.md` and `docs/guide.it.md`: the app shows it as a page, and it can be read on GitHub too.
+
+- Images are PNG files in `img/guide/`, with invented or covered data.
+- Links start with `https://`, or with `#` for a section of the guide. HTML is not allowed.
+- It must suit both those who use the app online and those who download it.
+- To add a language, copy `guide.en.md` to a file named after the language code, such as `guide.fr.md`. Languages without a guide show the English one.
+
 ## Translations
 
 Each language is a JSON file in `locales`, in the [i18next](https://www.i18next.com/misc/json-format) format. `en.json` holds the original texts.
 
 1. **To fix a language,** edit its file. **To add one,** copy `en.json` to a file named after the language code, such as `fr.json`, and translate the texts. `language.name` is the name of the language as its speakers write it.
-2. Update the file the app loads. It needs only Node.js, with nothing to install:
+2. Update the file the app loads:
 
    ```
    node tools/build-locales.js
@@ -103,7 +130,7 @@ Each language is a JSON file in `locales`, in the [i18next](https://www.i18next.
 
    If something is missing or wrong, it tells you what and changes nothing.
 3. Reload `index.html`, pick the language from the menu and look at the result. A new language appears there by itself.
-4. Commit both the JSON file and `js/locales.js`.
+4. Commit the JSON file: the [Git hook](#generated-files) adds `js/locales.js`.
 
 Translate only the texts, not their names on the left, and keep the parts in double braces, such as `{{count}}`, as they are.
 

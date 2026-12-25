@@ -7,7 +7,7 @@
     const { AUTO, PAGE_SIZE, state, compute } = App.page;
     const { el } = App.elements;
     const { reportFailure } = App.notices;
-    const { viewInAddress, setView, toggleMenu, go } = App.navigation;
+    const { viewInAddress, setView, toggleMenu, showSection, openAddress, go } = App.navigation;
     const { importFiles } = App.files;
     const { useLanguage, renderTheme, renderLanguage, render } = App.layout;
 
@@ -108,12 +108,15 @@
         compute();
         setView(viewInAddress());
         render();
+        showSection();
 
         // Back, Forward, or an address changed by hand. After `go` there is nothing to do.
         window.addEventListener('hashchange', () => {
             if (viewInAddress() !== state.view) {
                 $('dialog').remove();
-                go(viewInAddress());
+                openAddress();
+            } else {
+                showSection();
             }
         });
     }

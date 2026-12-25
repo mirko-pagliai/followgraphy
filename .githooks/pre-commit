@@ -1,0 +1,15 @@
+#!/bin/sh
+# Updates the generated files in the commit: see tools/pre-commit.js.
+
+# Editors may start Git without the PATH of the terminal, where nvm puts Node.js.
+if ! command -v node >/dev/null 2>&1; then
+    latest=$(ls -d "${NVM_DIR:-$HOME/.nvm}"/versions/node/*/bin 2>/dev/null | sort -V | tail -n 1)
+    [ -z "$latest" ] || PATH="$latest:$PATH"
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+    echo 'Commit stopped: Node.js, needed to update the generated files, was not found.' >&2
+    exit 1
+fi
+
+exec node tools/pre-commit.js

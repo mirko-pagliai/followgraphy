@@ -38,6 +38,7 @@
         markers: 'bookmark',
         renames: 'pencil-square',
         snapshots: 'camera',
+        guide: 'book',
         whitelist: 'shield-check',
         unfollow: 'box-arrow-right',
         later: 'clock',

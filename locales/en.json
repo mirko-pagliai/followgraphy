@@ -28,7 +28,8 @@
     },
     "footer": {
         "license": "MIT license",
-        "disclaimer": "Not affiliated with Instagram or Meta"
+        "disclaimer": "Not affiliated with Instagram or Meta",
+        "releases": "What changed in each version"
     },
     "section": {
         "situation": "Now",
@@ -37,11 +38,14 @@
     },
     "welcome": {
         "title": "Load your first snapshot",
-        "step1": "On Instagram open Accounts Center, then \"Your information and permissions\" and \"Export your information\".",
-        "step2": "Select only \"Followers and following\", JSON format (HTML works too) and the widest date range (\"All time\").",
-        "step3": "Put the zip, as it is, in the \"snapshots\" folder of the app.",
-        "step4": "Press \"Load folder\" and select that folder.",
+        "step1": "Export your followers from Instagram: the guide shows how, step by step.",
+        "step2": "Put the zip, as it is, in a folder. The downloaded app already has one for this, \"snapshots\".",
+        "step3": "Press \"Load folder\" and select that folder.",
+        "guide": "Open the guide",
         "privacy": "You can also drop the zips here. The browser may talk about \"uploading\": files are only read, and stay on your computer."
+    },
+    "guide": {
+        "title": "Guide"
     },
     "overview": {
         "title": "Overview",

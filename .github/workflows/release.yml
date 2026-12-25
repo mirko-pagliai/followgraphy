@@ -29,6 +29,8 @@ jobs:
           node-version: lts/*
       - name: Check that the tag matches the VERSION file
         run: test "$TAG" = "v$(cat VERSION)"
+      - run: npm ci --ignore-scripts
+      # They also stop the release when the guide or the translations are not up to date.
       - run: node --test
       - name: Collect the files of the app
         run: |

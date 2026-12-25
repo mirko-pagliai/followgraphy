@@ -8,11 +8,12 @@
 
     /**
      * The view named in the address (`index.html#markers`), or the overview.
+     * What follows a slash is a section of the page, as in `#guide/limits`.
      *
      * @type {NavigationModule['viewInAddress']}
      */
     function viewInAddress() {
-        const name = window.location.hash.slice(1);
+        const name = window.location.hash.slice(1).split('/')[0];
 
         return VIEWS.find((view) => view === name) || 'overview';
     }
@@ -42,21 +43,36 @@
         $('#main')[0].focus({ preventScroll: true });
     }
 
-    /**
-     * Opens a view and adds it to the browser history.
-     *
-     * @type {NavigationModule['go']}
-     */
-    function go(view) {
-        if (viewInAddress() !== view) {
-            window.location.hash = view;
-        }
+    /** @type {NavigationModule['showSection']} */
+    function showSection() {
+        const section = $('#main [id]').get().find((element) => '#' + encodeURI(element.id) === window.location.hash);
 
-        setView(view);
+        if (section) {
+            section.scrollIntoView();
+        }
+    }
+
+    /** @type {NavigationModule['openAddress']} */
+    function openAddress() {
+        setView(viewInAddress());
         toggleMenu(false);
         App.layout.render();
         window.scrollTo(0, 0);
         focusMain();
+        showSection();
+    }
+
+    /**
+     * Opens a view, from its top, and adds it to the browser history.
+     *
+     * @type {NavigationModule['go']}
+     */
+    function go(view) {
+        if (viewInAddress() !== view || window.location.hash.includes('/')) {
+            window.location.hash = view;
+        }
+
+        openAddress();
     }
 
     App.navigation = {
@@ -64,6 +80,8 @@
         setView: setView,
         toggleMenu: toggleMenu,
         focusMain: focusMain,
+        showSection: showSection,
+        openAddress: openAddress,
         go: go
     };
 }(globalThis.App, jQuery));

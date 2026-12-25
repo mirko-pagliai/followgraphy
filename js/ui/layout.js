@@ -11,7 +11,7 @@
     const { go } = App.navigation;
     const { renderList } = App.list;
     const { renderTrends } = App.charts;
-    const { renderWelcome, renderOverview, renderMarkers, renderRenames, renderSnapshots } = App.pages;
+    const { renderWelcome, renderOverview, renderMarkers, renderRenames, renderSnapshots, renderGuide } = App.pages;
 
     /** Account and snapshots to look at, above the lists they change. */
     function renderSelectors() {
@@ -98,6 +98,8 @@
         addItem($manage, 'markers', t('markers.title'), App.markers.active(state.account).length);
         addItem($manage, 'renames', t('renames.title'), data.renames.length);
         addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
+
+        addItem(addGroup('').addClass('mt-3'), 'guide', t('guide.title'));
     }
 
     /**
@@ -133,6 +135,7 @@
         document.documentElement.lang = App.i18n.language();
         $('#language').val(state.language).find('[value="' + AUTO + '"]').text(t('language.auto'));
         $('#home').attr('title', t('overview.title'));
+        $('#app-version').attr('title', t('footer.releases'));
         renderTheme();
         $('[data-i18n]').each((/** @type {number} */ index, /** @type {HTMLElement} */ element) => {
             element.textContent = t(element.dataset.i18n || '');
@@ -152,12 +155,12 @@
         /** @type {Partial<Record<View, Row[]>>} */
         const lists = state.data ? state.data.lists : {};
 
-        if (!state.data || (LIST_VIEWS.includes(state.view) && !lists[state.view])) {
+        if ((!state.data && state.view !== 'guide') || (LIST_VIEWS.includes(state.view) && !lists[state.view])) {
             state.view = 'overview';
         }
 
         // Corrects an address that names something else, without a new history entry.
-        if (window.location.hash && window.location.hash !== '#' + state.view) {
+        if (window.location.hash && window.location.hash.split('/')[0] !== '#' + state.view) {
             window.location.replace('#' + state.view);
         }
 
@@ -167,7 +170,9 @@
             $main.append(el('p', 'alert alert-warning', t('notice.notPersistent')));
         }
 
-        if (!state.data) {
+        if (state.view === 'guide') {
+            renderGuide($main);
+        } else if (!state.data) {
             renderWelcome($main);
         } else if (state.view === 'overview') {
             renderOverview($main);

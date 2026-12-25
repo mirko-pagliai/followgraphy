@@ -18,12 +18,15 @@
     function renderWelcome($main) {
         const $steps = el('ol', 'mb-4');
 
-        ['welcome.step1', 'welcome.step2', 'welcome.step3', 'welcome.step4'].forEach((key) => el('li', 'mb-2', t(key)).appendTo($steps));
+        ['welcome.step1', 'welcome.step2', 'welcome.step3'].forEach((key) => el('li', 'mb-2', t(key)).appendTo($steps));
 
         $main.append(el('section', 'welcome mx-auto my-4').append(
             el('h2', 'h3 mb-3', t('welcome.title')),
             $steps,
-            button(t('action.loadFolder'), 'btn btn-primary', 'folder2-open').on('click', () => $('#folder-input').trigger('click')),
+            el('div', 'd-flex flex-wrap gap-2').append(
+                button(t('welcome.guide'), 'btn btn-primary', ICONS.guide).on('click', () => go('guide')),
+                button(t('action.loadFolder'), 'btn btn-outline-secondary', 'folder2-open').on('click', () => $('#folder-input').trigger('click'))
+            ),
             el('p', 'text-body-secondary mt-3', t('welcome.privacy'))
         ));
     }
@@ -233,11 +236,27 @@
         );
     }
 
+    /**
+     * The guide is the only content inserted as HTML: it comes from docs/, not from the user.
+     *
+     * @type {PagesModule['renderGuide']}
+     */
+    function renderGuide($main) {
+        const language = App.i18n.language();
+        const code = language in App.guide ? language : 'en';
+
+        $main.append(el('article', 'guide').append(
+            heading('guide', t('guide.title')),
+            el('div').attr('lang', code).html(App.guide[code])
+        ));
+    }
+
     App.pages = {
         renderWelcome: renderWelcome,
         renderOverview: renderOverview,
         renderMarkers: renderMarkers,
         renderRenames: renderRenames,
-        renderSnapshots: renderSnapshots
+        renderSnapshots: renderSnapshots,
+        renderGuide: renderGuide
     };
 }(globalThis.App, jQuery));

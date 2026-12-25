@@ -46,7 +46,7 @@ test('Back and Forward move between the lists', async ({ app, page }) => {
     await expect(app.main.getByRole('heading', { name: 'Mutuals' })).toBeVisible();
     await page.goForward();
     await expect(app.main.getByRole('heading', { name: 'Markers' })).toBeVisible();
-    await page.getByRole('link', { name: 'FollowGraphy' }).click();
+    await page.getByRole('link', { name: 'FollowGraphy', exact: true }).click();
     await expect(app.main.getByRole('heading', { name: '@demo.account' })).toBeVisible();
 });
 
@@ -75,7 +75,8 @@ test.describe('on a small screen', () => {
             notFollowingBack: 'Not following back',
             markers: 'Markers',
             renames: 'Username changes',
-            snapshots: 'Snapshots'
+            snapshots: 'Snapshots',
+            guide: 'Guide'
         };
 
         for (const [view, heading] of Object.entries(headings)) {

@@ -4,6 +4,7 @@
   "description": "Development tools only: the app itself needs no installation.",
   "license": "MIT",
   "scripts": {
+    "prepare": "node tools/install-hooks.js",
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",
     "types": "tsc",
@@ -17,6 +18,7 @@
     "@types/jquery": "^4.0.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
+    "marked": "^18.4.4",
     "typescript": "^7.1.2"
   }
 }
