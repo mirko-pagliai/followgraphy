@@ -5,10 +5,10 @@
     'use strict';
 
     const t = App.i18n.t;
-    const { state, find, loaded, compute } = App.page;
-    const { dayLabel } = App.elements;
-    const { notify } = App.notices;
-    const { setView } = App.navigation;
+    const { state, accountSnapshots, find, loaded, compute } = App.page;
+    const { dayLabel, el } = App.elements;
+    const { notify, reportFailure, confirmRemoval } = App.notices;
+    const { setView, go } = App.navigation;
 
     const MAX_JSON_BYTES = 20 * 1024 * 1024;
 
@@ -184,17 +184,63 @@
             return;
         }
 
-        await App.storage.remove('snapshots', snapshot.id);
+        await App.storage.remove('snapshots', [snapshot.id]);
         state.snapshots = state.snapshots.filter((item) => item.id !== snapshot.id);
         compute();
         App.layout.render();
         notify(t('snapshots.removed', { date: dayLabel(snapshot) }));
     }
 
+    /**
+     * Removes all the snapshots of the account from the browser. Markers stay.
+     * Undo lasts as long as the notice.
+     *
+     * @param {string} account
+     */
+    async function removeSnapshots(account) {
+        const removed = state.snapshots.filter((item) => item.account === account);
+        const { currentId, baseId } = state;
+
+        await App.storage.remove('snapshots', removed.map((item) => item.id));
+        state.snapshots = state.snapshots.filter((item) => item.account !== account);
+        compute();
+        // Another account, or the welcome page when there is none.
+        go('overview');
+        notify(t('removeAll.done', { account: account }), () => {
+            App.storage.putAll('snapshots', removed).then(() => {
+                // Pressing the button twice must not add them twice.
+                state.snapshots.push(...removed.filter((item) => !find(item.id)));
+                Object.assign(state, { account: account, currentId: currentId, baseId: baseId });
+                compute();
+                go('snapshots');
+                notify(t('removeAll.undone', { account: account }));
+            }).catch(reportFailure);
+        });
+    }
+
+    /** @type {FilesModule['confirmRemoveSnapshots']} */
+    function confirmRemoveSnapshots() {
+        const account = state.account;
+
+        confirmRemoval({
+            title: t('removeAll.title'),
+            content: [
+                el('p', 'text-break', t('removeAll.text', { count: accountSnapshots().length, account: account })),
+                el('p', '', t('removeAll.files')),
+                el('p', '', t('removeAll.markers')),
+                el('p', '', t('removeAll.undo'))
+            ],
+            cancel: t('removeAll.cancel'),
+            confirm: t('removeAll.confirm'),
+            action: () => removeSnapshots(account)
+        });
+    }
+
     App.files = {
         importFiles: importFiles,
         exportMarkers: exportMarkers,
         exportList: exportList,
-        removeSnapshot: removeSnapshot
+        removeSnapshot: removeSnapshot,
+        confirmRemoveSnapshots: confirmRemoveSnapshots
     };
 }(globalThis.App));

@@ -3,6 +3,7 @@
 ## 1.0.0-beta2
 
 - The README explains how to use the app online, or download a copy that also works offline.
+- All the snapshots of an account can be removed at once, with an undo. Markers and the zips on your device stay.
 
 ## 1.0.0-beta1
 

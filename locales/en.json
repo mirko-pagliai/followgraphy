@@ -326,13 +326,26 @@
     },
     "snapshots": {
         "title": "Snapshots",
-        "help": "Always keep the original zips in the \"snapshots\" folder: if the browser clears its data, just load the folder again.",
+        "help": "Keep the zips you downloaded from Instagram: if the browser clears its data, just add them again.",
         "date": "Date",
         "format": "Format",
         "file": "File",
         "remove": "Remove the snapshot of {{date}}",
         "removed": "Snapshot of {{date}} removed.",
-        "confirmRemove": "Remove the snapshot of {{date}} from the app?\n\nThe zip stays in the folder: if you load it again, the snapshot comes back."
+        "confirmRemove": "Remove the snapshot of {{date}} from the app?\n\nThe zip on your device is not touched: if you add it again, the snapshot comes back."
+    },
+    "removeAll": {
+        "button": "Remove all",
+        "title": "All snapshots will be removed from the app",
+        "text_one": "You are about to remove {{count}} snapshot of @{{account}} from the data saved in this browser.",
+        "text_other": "You are about to remove {{count}} snapshots of @{{account}} from the data saved in this browser.",
+        "files": "The zips on your device are not touched: if you add them again, the snapshots come back.",
+        "markers": "Markers and notes stay saved: you will find them again when you add a snapshot of this account.",
+        "undo": "You can undo right after, from the message that appears.",
+        "cancel": "Keep them",
+        "confirm": "Remove all snapshots",
+        "done": "All snapshots of @{{account}} have been removed.",
+        "undone": "The snapshots of @{{account}} are back."
     },
     "import": {
         "added_one": "{{count}} new snapshot loaded.",

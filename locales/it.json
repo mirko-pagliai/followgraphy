@@ -326,13 +326,26 @@
     },
     "snapshots": {
         "title": "Snapshot",
-        "help": "Conserva sempre gli zip originali nella cartella \"snapshots\": se il browser cancella i suoi dati, basta ricaricarla.",
+        "help": "Conserva gli zip scaricati da Instagram: se il browser cancella i suoi dati, basta aggiungerli di nuovo.",
         "date": "Data",
         "format": "Formato",
         "file": "File",
         "remove": "Rimuovi lo snapshot del {{date}}",
         "removed": "Snapshot del {{date}} rimosso.",
-        "confirmRemove": "Rimuovere dall'app lo snapshot del {{date}}?\n\nLo zip resta nella cartella: se la ricarichi, lo snapshot torna."
+        "confirmRemove": "Rimuovere dall'app lo snapshot del {{date}}?\n\nLo zip sul tuo dispositivo non viene toccato: se lo aggiungi di nuovo, lo snapshot torna."
+    },
+    "removeAll": {
+        "button": "Rimuovi tutti",
+        "title": "Tutti gli snapshot verranno rimossi dall'app",
+        "text_one": "Stai per rimuovere {{count}} snapshot di @{{account}} dai dati salvati in questo browser.",
+        "text_other": "Stai per rimuovere {{count}} snapshot di @{{account}} dai dati salvati in questo browser.",
+        "files": "Gli zip sul tuo dispositivo non vengono toccati: se li aggiungi di nuovo, gli snapshot tornano.",
+        "markers": "I marcatori e le note restano salvati: li ritrovi quando aggiungi di nuovo uno snapshot di questo account.",
+        "undo": "Puoi annullare subito dopo, dal messaggio che compare.",
+        "cancel": "Non rimuovere",
+        "confirm": "Rimuovi tutti gli snapshot",
+        "done": "Tutti gli snapshot di @{{account}} sono stati rimossi.",
+        "undone": "Gli snapshot di @{{account}} sono stati ripristinati."
     },
     "import": {
         "added_one": "{{count}} nuovo snapshot caricato.",

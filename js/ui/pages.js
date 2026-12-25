@@ -12,7 +12,7 @@
     const { go } = App.navigation;
     const { CHECK_TONES, confirmClearMarkers } = App.marking;
     const { renderList } = App.list;
-    const { exportMarkers, removeSnapshot } = App.files;
+    const { exportMarkers, removeSnapshot, confirmRemoveSnapshots } = App.files;
 
     /**
      * A message whose placeholders are replaced by elements, such as a link inside a sentence.
@@ -242,6 +242,7 @@
 
         $main.append(
             heading('snapshots', t('snapshots.title'), t('snapshots.help')),
+            el('div', 'mb-3').append(button(t('removeAll.button'), 'btn btn-outline-danger', 'trash').on('click', confirmRemoveSnapshots)),
             el('div', 'table-responsive').append(el('table', 'table table-hover align-middle').append(el('thead').append($head), $body))
         );
     }

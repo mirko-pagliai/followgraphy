@@ -325,7 +325,7 @@ interface StorageModule {
     init(): Promise<boolean>;
     loadAll(): Promise<SavedData>;
     putAll<Store extends keyof SavedData>(store: Store, records: SavedData[Store]): Promise<void>;
-    remove(store: keyof SavedData, key: IDBValidKey): Promise<void>;
+    remove(store: keyof SavedData, keys: IDBValidKey[]): Promise<void>;
 }
 
 type MarkerChanges = Partial<Pick<Marker, 'status' | 'note'>>;
@@ -406,7 +406,16 @@ interface ElementsModule {
     profileLink(username: string, className: string, ...content: (JQuery | Text | string)[]): JQuery;
 }
 
+interface RemovalQuestion {
+    title: string;
+    content: JQuery[];
+    cancel: string;
+    confirm: string;
+    action: () => Promise<void>;
+}
+
 interface NoticesModule {
+    confirmRemoval(question: RemovalQuestion): void;
     notify(lines: string | string[], undo?: () => void): void;
     reportFailure(error: unknown): void;
 }
@@ -445,6 +454,7 @@ interface FilesModule {
     exportMarkers(): Promise<void>;
     exportList(rows: Row[]): void;
     removeSnapshot(snapshot: Snapshot): Promise<void>;
+    confirmRemoveSnapshots(): void;
 }
 
 interface PagesModule {

@@ -116,6 +116,53 @@ test('changes snapshot, comparison and account', async ({ app, page }) => {
     await expect(app.names).toHaveText(['@zeno.demo']);
 });
 
+test('removes all the snapshots of the account after a confirmation, with undo', async ({ app, page }) => {
+    await app.add(await data.otherAccount());
+    await app.addSnapshots();
+    await app.show('Not following back');
+    await app.marker('dora.demo', 'Whitelist').click();
+    await app.show('Snapshots');
+
+    const removeAll = app.main.getByRole('button', { name: 'Remove all', exact: true });
+
+    await removeAll.click();
+    await expect(app.dialog).toContainText('2 snapshots of @demo.account');
+    // The focused button is the harmless one.
+    await page.keyboard.press('Enter');
+    await expect(app.dialog).toHaveCount(0);
+    await expect(app.main.locator('tbody tr')).toHaveCount(2);
+
+    await removeAll.click();
+    await app.dialog.getByRole('button', { name: 'Remove all snapshots' }).click();
+    await expect(app.notice).toContainText('All snapshots of @demo.account have been removed.');
+    // The other account is not touched.
+    await expect(app.main.getByRole('heading', { name: '@other.account' })).toBeVisible();
+
+    await app.undo();
+    await expect(app.notice).toContainText('The snapshots of @demo.account are back.');
+    await expect(app.main.locator('tbody tr')).toHaveText([/20\/09\/2026/, /05\/09\/2026/]);
+    await app.reload();
+    await expect(app.main.locator('tbody tr')).toHaveCount(2);
+    await expect(app.menuItem('Markers')).toHaveText(/1$/);
+});
+
+test('without snapshots goes back to the welcome page and keeps the markers', async ({ app }) => {
+    await app.addSnapshots();
+    await app.show('Not following back');
+    await app.marker('dora.demo', 'Whitelist').click();
+    await app.show('Snapshots');
+    await app.main.getByRole('button', { name: 'Remove all', exact: true }).click();
+    await app.dialog.getByRole('button', { name: 'Remove all snapshots' }).click();
+    await expect(app.notice).toContainText('have been removed.');
+    await expect(app.menuItem('Snapshots')).toHaveCount(0);
+    await app.reload();
+    await expect(app.main.locator('.account, table')).toHaveCount(0);
+
+    await app.addSnapshots();
+    await app.show('Markers');
+    await expect(app.names).toHaveText(['@dora.demo']);
+});
+
 test('removes a snapshot only after a confirmation', async ({ app, page }) => {
     await app.addSnapshots();
     await app.show('Snapshots');
