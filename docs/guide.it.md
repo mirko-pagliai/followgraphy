@@ -12,9 +12,19 @@ Da computer, nel browser:
    ![Esporta le tue informazioni, con il pulsante Crea esportazione (in inglese)](../img/guide/create-export.png)
 
 3. seleziona il profilo interessato, se ne hai e ne appare più di uno, quindi **Esporta sul dispositivo**;
-4. scegli **Personalizza informazioni**, quindi deseleziona tutte le opzioni tranne **Follower e persone/Pagine seguite**, l'unica obbligatoria, e premi **Salva**. Altre voci, facoltative, aggiungono like, commenti e dati sul pubblico: vedi [cosa esportare](#cosa-esportare);
+4. scegli **Personalizza informazioni**, deseleziona tutte le opzioni, poi seleziona quelle che ti servono tra queste e premi **Salva**:
 
-   ![Follower e persone/Pagine seguite selezionato (in inglese)](../img/guide/followers-and-following.png)
+   - **Follower e persone/Pagine seguite**, l'unica **obbligatoria**: tutti gli elenchi, i confronti e i grafici. Contiene già anche le richieste in attesa, gli amici più stretti e i preferiti;
+   - **Mi piace**, facoltativa: quanti like hai lasciato ai post e ai commenti di ogni account;
+   - **Commenti**, facoltativa: quanti commenti hai lasciato a ogni account;
+   - **Interazioni con le storie**, facoltativa: quanti like hai lasciato alle storie di ogni account;
+   - **Insight precedenti di Instagram**, facoltativa e solo per gli account professionali: la pagina **Pubblico**, con età, genere, città e Paesi dei tuoi follower, e quanti hanno iniziato e smesso di seguirti in circa 90 giorni.
+
+   La pagina è lunga: **Commenti**, **Mi piace** e **Interazioni con le storie** sono nella prima sezione, le altre due voci più in basso;
+
+   ![Commenti, Mi piace e Interazioni con le storie selezionati (in inglese)](../img/guide/activity.png)
+
+   ![Follower e persone/Pagine seguite e Insight precedenti di Instagram selezionati (in inglese)](../img/guide/connections-and-insights.png)
 
 5. scegli **Intervallo di date** e seleziona **Sempre** (o comunque l'intervallo di date più ampio disponibile);
 6. scegli **Formato** e seleziona **JSON**;
@@ -24,6 +34,8 @@ Da computer, nel browser:
 
 8. scarica l'archivio in formato zip sul tuo dispositivo, senza decomprimerlo;
 9. premi **Apri file** e seleziona lo zip.
+
+Se una voce facoltativa manca, l'app funziona lo stesso: semplicemente non vedi quella parte. Like e commenti compaiono negli elenchi, che puoi ordinare per **Più interazioni**, e riguardano solo l'intervallo di date dell'esportazione.
 
 Hai quattro giorni di tempo per scaricare l'archivio. Il browser può parlare di "caricamento": i file vengono solo letti e restano sul tuo dispositivo.
 
@@ -46,16 +58,6 @@ Con uno snapshot vedi chi non ricambia. **Ne servono almeno due per vedere chi t
 L'app confronta l'ultimo snapshot con quello precedente. Per sceglierne altri usa **Snapshot** e **Confronta con**, sopra gli elenchi. Su uno schermo piccolo apri prima **Elenchi e snapshot**.
 
 Clicca uno username per vedere la sua storia in tutti i tuoi snapshot.
-
-## Cosa esportare
-
-Una sola voce è obbligatoria, le altre aggiungono qualcosa. Se una voce facoltativa manca, l'app funziona lo stesso: semplicemente non vedi quella parte.
-
-- **Follower e persone/Pagine seguite** (obbligatoria): tutti gli elenchi, il confronto tra snapshot e i grafici. Contiene già anche le richieste in attesa, gli amici più stretti e i preferiti.
-- **Mi piace**, **Commenti** e **Interazioni con le storie** (facoltative): quanti like e commenti hai lasciato a ogni account. Li vedi negli elenchi, che puoi ordinare per **Più interazioni**, così sai quanto ti interessa quello che un account pubblica prima di smettere di seguirlo. I numeri riguardano solo l'intervallo di date dell'esportazione.
-- **Insight precedenti di Instagram** (facoltativa, solo per gli account professionali): età, genere, città e Paesi dei tuoi follower, e quanti hanno iniziato e smesso di seguirti in circa 90 giorni. Nel menu compare la pagina **Pubblico**.
-
-Per aggiungere una voce facoltativa, selezionala insieme a quella obbligatoria quando scegli **Personalizza informazioni**.
 
 ## Dove sono i dati
 

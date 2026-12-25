@@ -12,9 +12,19 @@ From a computer, in the browser:
    ![Export your information, with the Create export button](../img/guide/create-export.png)
 
 3. Select the profile you want, if more than one appears, then **Export to device**.
-4. Choose **Customize information**, deselect everything except **Followers and following**, the only required one, and press **Save**. Other entries are optional and add likes, comments and data about your audience: see [what to export](#what-to-export).
+4. Choose **Customize information**, deselect everything, then select the ones you need among these and press **Save**:
 
-   ![Followers and following selected, under Connections](../img/guide/followers-and-following.png)
+   - **Followers and following**, the only **required** one: all the lists, the comparisons and the charts. It already includes pending requests, close friends and favorites.
+   - **Likes**, optional: how many likes you left to the posts and comments of each account.
+   - **Comments**, optional: how many comments you left to each account.
+   - **Story interactions**, optional: how many likes you left to the stories of each account.
+   - **Past Instagram insights**, optional and only for professional accounts: the **Audience** page, with age, gender, cities and countries of your followers, and how many started and stopped following you in about 90 days.
+
+   The page is long: **Comments**, **Likes** and **Story interactions** are under "Your Instagram activity", **Followers and following** under "Connections" and **Past Instagram insights** under "Logged information".
+
+   ![Comments, Likes and Story interactions selected, under Your Instagram activity](../img/guide/activity.png)
+
+   ![Followers and following selected, under Connections, and Past Instagram insights, under Logged information](../img/guide/connections-and-insights.png)
 
 5. Choose **Date range** and select **All time** (or the widest range available).
 6. Choose **Format** and select **JSON**.
@@ -24,6 +34,8 @@ From a computer, in the browser:
 
 8. Download the zip archive to your device, without unzipping it.
 9. Press **Open files** and select the zip.
+
+If an optional entry is missing, the app works all the same: you simply do not see that part. Likes and comments appear in the lists, which you can sort by **Most interactions**, and only cover the date range of the export.
 
 You have four days to download the archive. The browser may talk about "uploading": the files are only read, and stay on your device.
 
@@ -46,16 +58,6 @@ With one snapshot you see who does not follow you back. **You need at least two 
 The app compares the latest snapshot with the one before it. To choose others, use **Snapshot** and **Compare with**, above the lists. On a small screen, open **Lists and snapshots** first.
 
 Click a username to see its history through all your snapshots.
-
-## What to export
-
-Only one entry is required, the others add something. If an optional entry is missing, the app works all the same: you simply do not see that part.
-
-- **Followers and following** (required): all the lists, the comparison between snapshots and the charts. It already includes pending requests, close friends and favorites.
-- **Likes**, **Comments** and **Story interactions** (optional): how many likes and comments you left to each account. You see them in the lists, which you can sort by **Most interactions**, so you know how much you like what an account posts before you unfollow it. The numbers only cover the date range of the export.
-- **Past Instagram insights** (optional, only for professional accounts): age, gender, cities and countries of your followers, and how many started and stopped following you in about 90 days. The **Audience** page appears in the menu.
-
-To add an optional entry, select it together with the required one when you choose **Customize information**.
 
 ## Where your data is
 

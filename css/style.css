@@ -145,6 +145,11 @@ main:focus {
     max-width: 40rem;
 }
 
+/* Bootstrap gives inner lists no space below, where an image may follow. */
+.guide li > ul {
+    margin-bottom: 1rem;
+}
+
 /* The notice at the top of the page must not cover the title of a section. */
 .guide [id] {
     scroll-margin-top: 4rem;
