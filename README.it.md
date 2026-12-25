@@ -8,7 +8,7 @@ Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip
 
 È gratuita e open source: chiunque può usarla, studiarla, modificarla e condividerla, secondo la [licenza MIT](LICENSE).
 
-**FollowGraphy non è affiliata a Instagram o Meta.**
+***FollowGraphy* non è affiliata a Instagram o Meta.**
 
 ![Riepilogo con dati inventati](docs/screenshot-it.png)
 
@@ -30,7 +30,7 @@ Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip
 
 ## Per iniziare
 
-**Apri [FollowGraphy](https://mirko-pagliai.github.io/followgraphy/)** e segui i passi sulla pagina. La **guida**, che trovi lì, mostra come esportare i follower da Instagram.
+**Apri [*FollowGraphy*](https://mirko-pagliai.github.io/followgraphy/)** e segui i passi sulla pagina. La [guida](docs/guide.it.md), che trovi anche lì, mostra come esportare i follower da Instagram.
 
 Se preferisci una copia sul tuo computer, che funziona anche offline:
 
@@ -40,11 +40,9 @@ Se preferisci una copia sul tuo computer, che funziona anche offline:
 
 Il sito e la copia scaricata tengono dati separati: quello che carichi in uno non compare nell'altra.
 
-Puoi leggere la [guida](docs/guide.it.md) anche qui. Spiega pure [dove sono i dati](docs/guide.it.md#dove-sono-i-dati) e quali sono i [limiti](docs/guide.it.md#limiti).
-
 ## Privacy
 
-FollowGraphy lavora solo sul tuo dispositivo: non invia nulla, non raccoglie statistiche, non ti traccia e non chiede mai la password di Instagram. La [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` fa sì che il browser blocchi le connessioni a qualsiasi server.
+*FollowGraphy* lavora solo sul tuo dispositivo: non invia nulla, non raccoglie statistiche, non ti traccia e non chiede mai la password di Instagram. La [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) in `index.html` fa sì che il browser blocchi le connessioni a qualsiasi server.
 
 La guida spiega anche [da cosa non può proteggerti](docs/guide.it.md#privacy).
 
@@ -56,6 +54,6 @@ Vuoi contribuire con codice o traduzioni? Leggi [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## Licenza
 
-FollowGraphy è software gratuito e open source, distribuito con [licenza MIT](LICENSE). Puoi usarla, modificarla e ridistribuirla, anche a fini commerciali, purché conservi la nota di copyright e la licenza. È fornita senza garanzie.
+*FollowGraphy* è software gratuito e open source, distribuito con [licenza MIT](LICENSE). Puoi usarla, modificarla e ridistribuirla, anche a fini commerciali, purché conservi la nota di copyright e la licenza. È fornita senza garanzie.
 
 La cartella `lib` contiene librerie di terze parti, anch'esse open source: Bootstrap, Bootstrap Icons, jQuery (slim) e JSZip, ciascuna con la propria licenza.

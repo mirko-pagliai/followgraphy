@@ -144,6 +144,10 @@ The tests also check that `js/locales.js` is up to date and that every text used
 
 ## Releases
 
+For transparency and insight into our release cycle and to maintain backward compatibility, *FollowGraphy* will be maintained under the [Semantic Versioning guidelines](https://semver.org).
+
+Here, backward compatibility means that a new version keeps working with the data saved in the browser and with the markers files exported by the earlier ones. A change that breaks this needs a new major version.
+
 Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
 
 Right after a release, prepare the next version on `develop`:
