@@ -12,3 +12,4 @@ followgraphy-*.csv
 
 # Patches to apply: never commit them
 *.patch
+*:Zone.Identifier
