@@ -210,7 +210,9 @@
     },
     "badge": {
         "deleted": "account eliminato",
-        "maybeVanished": "forse account sparito"
+        "maybeVanished": "forse account sparito",
+        "closeFriends": "amici più stretti",
+        "favorites": "preferiti"
     },
     "note": {
         "label": "Nota per @{{username}}",
@@ -258,6 +260,8 @@
         "selected_other": "{{count}} account selezionati",
         "outside_one": "({{count}} non visibile ora nell'elenco)",
         "outside_other": "({{count}} non visibili ora nell'elenco)",
+        "close_one": "({{count}} tra amici più stretti o preferiti)",
+        "close_other": "({{count}} tra amici più stretti o preferiti)",
         "actions": "Marcatori per gli account selezionati",
         "unmark": "Togli marcatore",
         "deselect": "Deseleziona",

@@ -16,7 +16,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 ## Features
 
-- **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests. You can search, sort and filter each list by marker and, in "Not following back", hide the accounts you followed only recently.
+- **Lists:** who does not follow you back, who you do not follow back, mutuals, pending requests. You can search, sort and filter each list by marker and, in "Not following back", hide the accounts you followed only recently. A label shows who is among your close friends or favorites on Instagram.
 - **Comparison between two snapshots:** who unfollowed you, new followers, who followed you again, who you no longer follow.
 - **Account history:** click a username to see when that account followed you, stopped and came back, using all your snapshots. When the exact day is not known, you see the two snapshots it happened between.
 - **Trends:** two charts. How many days accounts take to follow you back, to know how long to wait before deciding that someone does not, and new followers by week or month.

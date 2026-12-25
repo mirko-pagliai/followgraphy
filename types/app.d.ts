@@ -14,15 +14,20 @@ type ExportFormat = 'json' | 'html';
 /** Username -> date of the follow or of the request, in seconds. 0 when the export has no date. */
 type AccountMap = Map<string, number>;
 
-/** The lists of an export. The last two are missing when the export does not have them. */
+/** The lists of an export. The optional ones are missing when the export does not have them. */
 interface SnapshotLists {
     followers: AccountMap;
     following: AccountMap;
     recentlyUnfollowed?: AccountMap;
     pendingRequests?: AccountMap;
+    closeFriends?: AccountMap;
+    favorites?: AccountMap;
 }
 
 type ListName = keyof SnapshotLists;
+
+/** Lists where the user put the accounts they care about, on Instagram. */
+type CloseList = 'closeFriends' | 'favorites';
 
 /** An export, whatever its format: JSON and HTML give the same shape. Saved in the browser as it is. */
 interface Snapshot {
@@ -386,6 +391,8 @@ interface PageModule {
     loaded(): PageData;
     compute(): void;
     checkOf(username: string, marker: Marker): UnfollowCheck;
+    /** Which of these lists the account is in, in the latest snapshot. */
+    closeListsOf(username: string): CloseList[];
     isOldEnough(row: Row): boolean;
     matchesFilter(username: string, filter: Filter): boolean;
     sortRows(rows: Row[]): Row[];
@@ -393,7 +400,7 @@ interface PageModule {
 
 interface ElementsModule {
     ROW_CLASS: string;
-    ICONS: Record<View | Filter | FollowList, string>;
+    ICONS: Record<View | Filter | FollowList | CloseList, string>;
     formatOf(snapshot: Snapshot): ExportFormat;
     dayLabel(snapshot: Snapshot): string;
     el<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, className?: string, text?: string): JQuery<HTMLElementTagNameMap[Tag]>;
@@ -403,6 +410,7 @@ interface ElementsModule {
     button(text: string, className?: string, iconName?: string): JQuery<HTMLButtonElement>;
     toggleClass(name: string, active: boolean): string;
     badge(text: string, tone: Tone, iconName?: string): JQuery;
+    closeBadges(username: string): JQuery[];
     heading(view: View | null, title: string, help?: string): JQuery;
     isDeleted(username: string): boolean;
     profileLink(username: string, className: string, ...content: (JQuery | Text | string)[]): JQuery;

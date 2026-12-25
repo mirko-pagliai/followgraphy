@@ -66,7 +66,7 @@ Per ricominciare da capo, apri **Marcatori** e premi **Rimuovi tutti**: i marcat
 ## Privacy
 
 - **I tuoi dati non vengono inviati da nessuna parte.** L'app legge gli zip sul tuo dispositivo. Non richiede un account, non raccoglie statistiche e non ti traccia, e il browser blocca le sue connessioni a qualsiasi server.
-- **Non accede a Instagram** e non chiede mai la password. Dallo zip legge solo gli elenchi dei follower, dei seguiti, degli account che hai smesso di seguire di recente e delle richieste in attesa.
+- **Non accede a Instagram** e non chiede mai la password. Dallo zip legge solo gli elenchi dei follower, dei seguiti, degli account che hai smesso di seguire di recente, delle richieste in attesa, degli amici più stretti e dei preferiti.
 - **Se la usi online,** la pagina arriva da GitHub, che riceve il tuo indirizzo IP come qualsiasi sito. I tuoi zip non vengono inviati lì.
 - **I link si aprono solo se li clicchi.** Da lì in poi sei su un altro sito, come Instagram o GitHub.
 

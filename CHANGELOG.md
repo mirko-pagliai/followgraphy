@@ -2,6 +2,7 @@
 
 ## 1.0.0-beta2
 
+- A label shows which accounts are among your close friends or favorites on Instagram, so that you do not unfollow them by mistake. For the snapshots you already have, open the same zips again.
 - The README explains how to use the app online, or download a copy that also works offline.
 - All the snapshots of an account can be removed at once, with an undo. Markers and the zips on your device stay.
 - After exporting the markers, the message says to keep the file with your zips, without naming a folder that only the downloaded copy has.

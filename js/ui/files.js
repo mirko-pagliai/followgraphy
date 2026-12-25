@@ -63,6 +63,20 @@
     }
 
     /**
+     * Snapshots saved by older versions lack the lists that were not read then:
+     * opening the same zip again adds them.
+     *
+     * @param {Snapshot} known
+     * @param {Snapshot} snapshot
+     */
+    async function addMissingLists(known, snapshot) {
+        if (Object.keys(snapshot.lists).some((name) => !(name in known.lists))) {
+            known.lists = { ...snapshot.lists, ...known.lists };
+            await App.storage.putAll('snapshots', [known]);
+        }
+    }
+
+    /**
      * Reads zips and markers files. From a folder, files that clearly belong to
      * something else are skipped; files picked one by one are always tried.
      *
@@ -86,7 +100,10 @@
                 if (isZip) {
                     const snapshot = await App.parser.parseZip(file);
 
-                    if (find(snapshot.id)) {
+                    const known = find(snapshot.id);
+
+                    if (known) {
+                        await addMissingLists(known, snapshot);
                         result.known += 1;
                     } else {
                         await App.storage.putAll('snapshots', [snapshot]);

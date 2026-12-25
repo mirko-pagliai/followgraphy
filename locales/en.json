@@ -210,7 +210,9 @@
     },
     "badge": {
         "deleted": "deleted account",
-        "maybeVanished": "account may be gone"
+        "maybeVanished": "account may be gone",
+        "closeFriends": "close friend",
+        "favorites": "favorite"
     },
     "note": {
         "label": "Note for @{{username}}",
@@ -258,6 +260,8 @@
         "selected_other": "{{count}} accounts selected",
         "outside_one": "({{count}} not visible in the list now)",
         "outside_other": "({{count}} not visible in the list now)",
+        "close_one": "({{count}} is a close friend or favorite)",
+        "close_other": "({{count}} are close friends or favorites)",
         "actions": "Markers for the selected accounts",
         "unmark": "Remove marker",
         "deselect": "Deselect",

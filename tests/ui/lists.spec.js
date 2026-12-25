@@ -110,3 +110,24 @@ test('exports to CSV the accounts that match the search', async ({ app, page }) 
     await expect(app.notice).toContainText('2 accounts exported to followgraphy-not-following-back-2026-09-20.csv.');
     await expect(app.notice.locator('em')).toHaveText('followgraphy-not-following-back-2026-09-20.csv');
 });
+
+test('tells close friends and favorites, also after reading again a saved zip', async ({ app, page }) => {
+    await app.addSnapshots();
+    await app.show('Not following back');
+    await expect(app.row('dora.demo')).not.toContainText('close friend');
+
+    // The same export, saved when these lists were not read.
+    await app.add(await data.withCloseLists());
+    await expect(app.notice).toContainText('already');
+    await expect(app.row('dora.demo')).toContainText('close friend');
+    await expect(app.row('dora.demo')).toContainText('favorite');
+    await expect(app.row('elio.demo')).toContainText('favorite');
+    await expect(app.row('fabio.demo')).not.toContainText('favorite');
+
+    await app.reload();
+    await app.select('dora.demo', 'elio.demo', 'fabio.demo');
+    await expect(app.main.locator('.selection')).toContainText('3 accounts selected (2 are close friends or favorites)');
+
+    await page.getByRole('button', { name: '@dora.demo', exact: true }).click();
+    await expect(app.dialog).toContainText('close friend');
+});

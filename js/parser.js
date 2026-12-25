@@ -20,7 +20,10 @@
         followers: /(?:^|\/)followers_\d+$/,
         following: /(?:^|\/)following(?:_\d+)?$/,
         recentlyUnfollowed: /(?:^|\/)recently_unfollowed_(?:profiles|accounts)$/,
-        pendingRequests: /(?:^|\/)pending_follow_requests$/
+        pendingRequests: /(?:^|\/)pending_follow_requests$/,
+        closeFriends: /(?:^|\/)close_friends$/,
+        // The apostrophe of "you've" may be written in more than one way.
+        favorites: /(?:^|\/)profiles_you[^/]{0,6}ve_favorited$/
     };
 
     /** Expected problem with a file. `code` is the key of the translated message. */

@@ -46,7 +46,9 @@
         all: 'collection',
         todo: 'bookmark-dash',
         followers: 'people',
-        following: 'eye'
+        following: 'eye',
+        closeFriends: 'heart',
+        favorites: 'star'
     };
 
     // Snapshots saved by the first versions have no format: they were all JSON.
@@ -123,6 +125,15 @@
     }
 
     /**
+     * Tells the accounts the user cares about, to avoid unfollowing them by mistake.
+     *
+     * @type {ElementsModule['closeBadges']}
+     */
+    function closeBadges(username) {
+        return App.page.closeListsOf(username).map((name) => badge(App.i18n.t('badge.' + name), 'ok', ICONS[name]));
+    }
+
+    /**
      * Title of a page, with the same icon it has in the menu. No icon without a view.
      *
      * @type {ElementsModule['heading']}
@@ -169,6 +180,7 @@
         button: button,
         toggleClass: toggleClass,
         badge: badge,
+        closeBadges: closeBadges,
         heading: heading,
         isDeleted: isDeleted,
         profileLink: profileLink

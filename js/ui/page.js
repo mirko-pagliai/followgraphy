@@ -14,6 +14,9 @@
     /** @type {Filter[]} */
     const FILTERS = ['all', 'todo', ...STATUSES];
 
+    /** @type {CloseList[]} */
+    const CLOSE_LISTS = ['closeFriends', 'favorites'];
+
     // Lists by section. Titles and descriptions are in the language files.
     /** @type {{ situation: SituationList[], changes: ChangesList[] }} */
     const SECTIONS = {
@@ -149,6 +152,17 @@
         return App.analysis.checkUnfollow(username, marker, loaded().latest, loaded().renamedFrom);
     }
 
+    /**
+     * The latest snapshot, as for the markers: these are the accounts not to lose now.
+     *
+     * @type {PageModule['closeListsOf']}
+     */
+    function closeListsOf(username) {
+        const { lists } = loaded().latest;
+
+        return CLOSE_LISTS.filter((name) => lists[name]?.has(username));
+    }
+
     /** @type {PageModule['isOldEnough']} */
     function isOldEnough(row) {
         return state.view !== 'notFollowingBack' || !row.timestamp
@@ -192,6 +206,7 @@
         loaded: loaded,
         compute: compute,
         checkOf: checkOf,
+        closeListsOf: closeListsOf,
         isOldEnough: isOldEnough,
         matchesFilter: matchesFilter,
         sortRows: sortRows

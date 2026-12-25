@@ -66,7 +66,7 @@ To start over, open **Markers** and press **Remove all**: markers and notes of t
 ## Privacy
 
 - **Your data is not sent anywhere.** The app reads the zips on your device. It has no account to create, no statistics and no tracking, and the browser blocks its connections to any server.
-- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed and pending requests lists.
+- **It never signs in to Instagram** and never asks for your password. In the zip it reads only the followers, following, recently unfollowed, pending requests, close friends and favorites lists.
 - **If you use it online,** the page comes from GitHub, which receives your IP address as any website does. Your zips are not sent there.
 - **Links open only when you click them.** From then on you are on another website, such as Instagram or GitHub.
 
