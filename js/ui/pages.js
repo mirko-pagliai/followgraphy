@@ -148,7 +148,7 @@
             button(
                 t('action.exportMarkers') + (unsaved ? ' (' + number(unsaved) + ')' : ''),
                 'btn ' + (unsaved ? 'btn-primary' : 'btn-outline-secondary'),
-                'download'
+                'filetype-json'
             ).attr('title', unsaved ? t('markers.unsaved', { count: unsaved }) : t('markers.saved'))
                 .on('click', () => exportMarkers().catch(reportFailure))
         );

@@ -60,10 +60,10 @@
          * @param {number} [count]
          */
         const addItem = ($list, view, title, count) => {
-            const $button = button(title, 'nav-link' + (state.view === view ? ' active' : ''), ICONS[view]);
+            const $button = button(title, 'nav-link d-flex align-items-center gap-2 w-100 text-start' + (state.view === view ? ' active' : ''), ICONS[view]);
 
             if (count !== undefined) {
-                $button.append(el('span', 'count', number(count)));
+                $button.append(el('span', 'count ms-auto opacity-75', number(count)));
             }
 
             if (state.view === view) {

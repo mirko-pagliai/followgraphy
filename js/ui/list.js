@@ -257,9 +257,12 @@
                 state.search = this.value;
                 refresh();
             });
-        const $sort = el('select', 'form-select select-auto').attr('aria-label', t('list.sort'));
+        const $sort = el('select', 'form-select w-auto').attr('aria-label', t('list.sort'));
         const $tools = el('div', 'd-flex flex-wrap align-items-center gap-2 mb-3').append(
-            el('div', 'search position-relative flex-grow-1').append(icon('search'), $search),
+            el('div', 'search position-relative flex-grow-1').append(
+                icon('search').addClass('position-absolute top-50 translate-middle-y text-body-secondary pe-none'),
+                $search
+            ),
             $sort
         );
 

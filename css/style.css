@@ -17,6 +17,8 @@ main:focus {
 .btn-outline-secondary {
     --bs-btn-color: var(--bs-body-color);
     --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-hover-bg: var(--bs-secondary-bg);
 }
 
 /*
@@ -72,11 +74,6 @@ main:focus {
     --bs-btn-hover-color: #0dcaf0;
 }
 
-.btn-outline-secondary {
-    --bs-btn-hover-color: var(--bs-body-color);
-    --bs-btn-hover-bg: var(--bs-secondary-bg);
-}
-
 /* The border is always there, transparent when inactive: nothing moves. */
 .marker {
     --bs-btn-padding-x: 0.5rem;
@@ -100,11 +97,6 @@ main:focus {
     --bs-btn-focus-shadow-rgb: 13, 110, 253;
 }
 
-/* A select next to its label, instead of filling the row. */
-.select-auto {
-    width: auto;
-}
-
 .confirm,
 .history {
     width: min(36rem, calc(100% - 2rem));
@@ -117,17 +109,11 @@ main:focus {
 
 .notice-text {
     max-height: 30vh;
-    overflow: auto;
 }
 
-/* The icon is inside the field, and lets the clicks through. */
+/* The icon is inside the field. */
 .search .bi {
-    position: absolute;
-    top: 50%;
     left: 0.75rem;
-    transform: translateY(-50%);
-    color: var(--bs-secondary-color);
-    pointer-events: none;
 }
 
 .search .form-control {
@@ -140,17 +126,11 @@ main:focus {
     min-width: 0;
 }
 
-.sidebar .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.375rem 0.75rem;
-    text-align: left;
-}
-
-.sidebar .nav-link:not(.active) {
-    color: inherit;
+.sidebar .nav {
+    --bs-nav-link-padding-x: 0.75rem;
+    --bs-nav-link-padding-y: 0.375rem;
+    --bs-nav-link-color: var(--bs-body-color);
+    --bs-nav-link-hover-color: var(--bs-body-color);
 }
 
 .sidebar .nav-link:not(.active):hover {
@@ -158,9 +138,7 @@ main:focus {
 }
 
 .count {
-    margin-left: auto;
     font-variant-numeric: tabular-nums;
-    opacity: 0.75;
 }
 
 .welcome {
@@ -209,7 +187,6 @@ main:focus {
 }
 
 .chart-key {
-    display: inline-block;
     width: 0.875rem;
     height: 0.875rem;
     border-radius: 0.125rem;
@@ -218,60 +195,40 @@ main:focus {
 
 /* The number follows the bar, in a space that is always left free. */
 .chart-row .chart-bar {
-    flex: none;
     width: calc((100% - 3rem) * var(--chart-size));
     height: 1.25rem;
-    border-radius: 0 0.25rem 0.25rem 0;
 }
 
 .chart {
-    display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.5rem;
     margin-top: 1.25rem;
 }
 
 .chart-axis {
-    display: grid;
-    text-align: right;
     font-variant-numeric: tabular-nums;
 }
 
 /* All in the same cell, so that the widest number decides the width. */
 .chart-axis span {
     grid-area: 1 / 1;
-    align-self: end;
-    line-height: 1;
     transform: translateY(calc(50% - 14rem * var(--chart-size)));
 }
 
 .chart-plot {
-    position: relative;
-    display: flex;
     height: 14rem;
 }
 
 .chart-line {
-    position: absolute;
-    right: 0;
     bottom: calc(100% * var(--chart-size));
-    left: 0;
-    border-bottom: 1px solid var(--bs-border-color);
-    pointer-events: none;
 }
 
 /* As high as the chart, so that short columns are easy to point too. */
 .chart-column {
-    position: relative;
-    display: flex;
     flex: 1 1 0;
-    align-items: flex-end;
-    justify-content: center;
     min-width: 0;
     max-width: 5rem;
     padding: 0 1px;
     background: none;
-    border: 0;
 }
 
 .chart-column.active {
@@ -284,25 +241,19 @@ main:focus {
 }
 
 .chart-column .chart-bar {
-    width: 100%;
     max-width: 1.5rem;
     height: calc(100% * var(--chart-size));
-    border-radius: 0.25rem 0.25rem 0 0;
 }
 
 .chart-labels {
-    display: flex;
     grid-column: 2;
 }
 
 /* Each label is centered under its column, wider than it if needed. */
 .chart-labels > span {
-    display: flex;
     flex: 1 1 0;
-    justify-content: center;
     min-width: 0;
     max-width: 5rem;
-    white-space: nowrap;
 }
 
 @media (min-width: 992px) {
