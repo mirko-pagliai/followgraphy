@@ -6,6 +6,8 @@ See how your Instagram followers change over time, using the zip files you get f
 
 *FollowGraphy* runs entirely in your browser: it does not send your data anywhere and keeps it on your device. It needs no installation, sign-up or new account, and it does not use the credentials of your Instagram account (see [Privacy](#privacy)).
 
+*FollowGraphy* was born because many similar websites and apps offer only the basic features for free and charge for the others, may ask you to send them your data, and work on one or two snapshots at a time. Here all the features are free, your data does not leave your device, and you can keep as many snapshots as you want and compare them with each other.
+
 It is free and open source: anyone can use, study, change and share it, under the [MIT license](LICENSE).
 
 ***FollowGraphy* is not affiliated with Instagram or Meta.**
