@@ -6,6 +6,8 @@
 - In the lists, search, order and filters are in a gray box, apart from the accounts.
 - On phones the header has more space, and its rows are as wide as the page.
 - "You no longer follow" also tells the day you stopped following each account, when the export has it.
+- Messages have a color and an icon that tell whether something is done, needs attention or failed. Before, they all looked the same.
+- Removing a single snapshot asks for confirmation in a window of the app, no longer in the one of the browser.
 
 ## 1.0.0-beta2
 

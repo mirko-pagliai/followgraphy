@@ -367,7 +367,10 @@
         "file": "File",
         "remove": "Remove the snapshot of {{date}}",
         "removed": "Snapshot of {{date}} removed.",
-        "confirmRemove": "Remove the snapshot of {{date}} from the app?\n\nThe zip on your device is not touched: if you open it again, the snapshot comes back."
+        "confirmTitle": "Remove the snapshot of {{date}} from the app?",
+        "confirmText": "The zip on your device is not touched: if you open it again, the snapshot comes back.",
+        "cancel": "Keep it",
+        "confirm": "Remove snapshot"
     },
     "removeAll": {
         "button": "Remove all",

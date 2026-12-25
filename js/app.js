@@ -6,7 +6,7 @@
 
     const { AUTO, PAGE_SIZE, state, compute } = App.page;
     const { el } = App.elements;
-    const { reportFailure } = App.notices;
+    const { clearNotice, reportFailure } = App.notices;
     const { viewInAddress, setView, toggleMenu, showSection, openAddress, go } = App.navigation;
     const { importFiles } = App.files;
     const { useLanguage, renderTheme, renderLanguage, render } = App.layout;
@@ -67,7 +67,7 @@
         onChoice('#language', (value) => {
             useLanguage(value);
             App.storage.putAll('settings', [{ name: 'language', value: value }]).catch(reportFailure);
-            $('#notice').prop('hidden', true);
+            clearNotice();
             render();
         });
         onChoice('#account', (value) => select({ account: value, currentId: null, baseId: null }));
