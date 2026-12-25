@@ -15,7 +15,8 @@ Issues, pull requests and comments must be in English.
 ## Pull requests
 
 - For anything larger than a small fix, open an issue first.
-- One topic per pull request, based on `main`.
+- One topic per pull request, from `develop` and into `develop`: `main` only receives what is ready for a release.
+- Changes that could affect the whole app get their own branch from `develop`, named `develop-` and a short description, such as `develop-charts`.
 - Run the tests, ESLint and the type check when you change the code, and add or update tests when it makes sense.
 - Use only invented data in code, tests and screenshots.
 - The app must keep working offline, opened with a double click: no web server, no CDN and no network requests.
@@ -59,7 +60,7 @@ npm run test:ui
 
 `npm run test:ui -- --headed` shows the browser while they run. After a new version of Playwright, install the browser again.
 
-GitHub runs all the tests, ESLint and the type check on pull requests, on `main` and on the branches whose name starts with `main-`, when the files they read change.
+GitHub runs all the tests, ESLint and the type check on pull requests, on `main`, on `develop` and on the branches whose name starts with `develop-`, when the files they read change.
 
 | Path | Content |
 |---|---|
@@ -145,10 +146,13 @@ The tests also check that `js/locales.js` is up to date and that every text used
 
 Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
 
-1. Write the new version in `VERSION`, and nowhere else.
+When `develop` is ready:
+
+1. On `develop`, write the new version in `VERSION`, and nowhere else.
 2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta1`. The tests fail if the latest entry is not about the version in `VERSION`.
 3. Commit and push: the [Git hook](#generated-files) updates the version shown in the app.
-4. Publish the release, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta1`. Leave the description empty: the workflow replaces it.
+4. Open a pull request from `develop` to `main`. When the tests pass, merge it with a merge commit, not with a squash or a rebase, and keep `develop`: the two branches go on sharing the same history.
+5. Publish the release from `main`, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta1`. Leave the description empty: the workflow replaces it.
 
 If the tag is wrong, or the changelog has no entry for the version, the workflow stops before changing the release and the site.
 
