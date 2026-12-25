@@ -22,7 +22,7 @@ Depuis un ordinateur, dans le navigateur :
    - **Interactions avec les stories** (Story interactions), facultatif : combien de j’aime vous avez laissés sur les stories de chaque compte.
    - **Anciennes statistiques Instagram** (Past Instagram insights), facultatif et réservé aux comptes professionnels : la page **Audience**, avec l’âge, le genre, les villes et les pays de vos followers, et combien ont commencé et cessé de vous suivre en 90 jours environ.
 
-   La page est longue : **Commentaires**, **J’aime** et **Interactions avec les stories** se trouvent dans « Votre activité Instagram » (Your Instagram activity), **Followers et suivi(e)s** dans « Contacts » (Connections) et **Anciennes statistiques Instagram** dans « Informations enregistrées » (Logged information).
+   La page est longue : **Commentaires**, **J’aime** et **Interactions avec les stories** se trouvent dans « Votre activité Instagram » (Your Instagram activity), **Followers et suivi(e)s** dans « Contacts » (Connections) et **Anciennes statistiques Instagram** dans « Informations enregistrées » (Logged information). Si vous sélectionnez aussi d’autres données, ou toutes, ce n’est pas un problème : l’app les ignore, tant que le zip ne dépasse pas 500 Mo. Mais avec les seuls éléments dont vous avez besoin, l’exportation est plus légère et prête plus vite.
 
    ![Commentaires, J’aime et Interactions avec les stories sélectionnés, dans Votre activité Instagram (Instagram en anglais)](../img/guide/activity.png)
 
@@ -43,7 +43,7 @@ Vous avez quatre jours pour télécharger l’archive. Le navigateur parlera peu
 
 **L’app ne lit que les exportations au format JSON.** Si vous avez choisi HTML, refaites l’exportation.
 
-Si vous ne changez pas la période, Instagram n’exporte que la dernière année. Une exportation avec toutes vos données fonctionne aussi, jusqu’à 500 Mo : le reste est ignoré.
+Si vous ne changez pas la période, Instagram n’exporte que la dernière année.
 
 ## Ouvrir d’autres instantanés
 

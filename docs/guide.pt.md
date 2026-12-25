@@ -22,7 +22,7 @@ Em um computador, no navegador:
    - **Interações com stories** (Story interactions), opcional: quantas curtidas você deu nos stories de cada conta.
    - **Insights anteriores do Instagram** (Past Instagram insights), opcional e só para contas profissionais: a página **Público**, com idade, gênero, cidades e países dos seus seguidores, e quantos começaram e deixaram de seguir você em cerca de 90 dias.
 
-   A página é longa: **Comentários**, **Curtidas** e **Interações com stories** ficam em "Sua atividade no Instagram" (Your Instagram activity), **Seguidores e seguindo** em "Conexões" (Connections) e **Insights anteriores do Instagram** em "Informações registradas" (Logged information).
+   A página é longa: **Comentários**, **Curtidas** e **Interações com stories** ficam em "Sua atividade no Instagram" (Your Instagram activity), **Seguidores e seguindo** em "Conexões" (Connections) e **Insights anteriores do Instagram** em "Informações registradas" (Logged information). Se você selecionar também outros dados, ou todos, não tem problema: o app os ignora, desde que o zip não passe de 500 MB. Mas, só com os itens de que você precisa, a exportação fica menor e pronta mais cedo.
 
    ![Comentários, Curtidas e Interações com stories selecionados, em Sua atividade no Instagram (Instagram em inglês)](../img/guide/activity.png)
 
@@ -43,7 +43,7 @@ Você tem quatro dias para baixar o arquivo. O navegador pode falar em "upload" 
 
 **O app só lê exportações em formato JSON.** Se você escolheu HTML, exporte de novo.
 
-Se você não mudar o intervalo de datas, o Instagram exporta só o último ano. Uma exportação com todos os seus dados também funciona, até 500 MB: o resto é ignorado.
+Se você não mudar o intervalo de datas, o Instagram exporta só o último ano.
 
 ## Abrir mais snapshots
 

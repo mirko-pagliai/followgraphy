@@ -22,7 +22,7 @@ Am Computer, im Browser:
    - **Story-Interaktionen** (Story interactions), optional: wie viele Likes du den Storys jedes Kontos gegeben hast.
    - **Frühere Instagram-Insights** (Past Instagram insights), optional und nur für professionelle Konten: die Seite **Zielgruppe** mit Alter, Geschlecht, Städten und Ländern deiner Follower und der Angabe, wie viele dir in etwa 90 Tagen neu oder nicht mehr folgen.
 
-   Die Seite ist lang: **Kommentare**, **„Gefällt mir“-Angaben** und **Story-Interaktionen** stehen unter „Deine Instagram-Aktivität“ (Your Instagram activity), **Follower und Gefolgt** unter „Verbindungen“ (Connections) und **Frühere Instagram-Insights** unter „Protokollierte Informationen“ (Logged information).
+   Die Seite ist lang: **Kommentare**, **„Gefällt mir“-Angaben** und **Story-Interaktionen** stehen unter „Deine Instagram-Aktivität“ (Your Instagram activity), **Follower und Gefolgt** unter „Verbindungen“ (Connections) und **Frühere Instagram-Insights** unter „Protokollierte Informationen“ (Logged information). Wenn du auch andere oder alle Daten auswählst, ist das kein Problem: Die App ignoriert sie, solange die Zip-Datei nicht größer als 500 MB ist. Nur mit den Daten, die du brauchst, ist der Export aber kleiner und schneller fertig.
 
    ![Kommentare, „Gefällt mir“-Angaben und Story-Interaktionen ausgewählt, unter Deine Instagram-Aktivität (Instagram auf Englisch)](../img/guide/activity.png)
 
@@ -43,7 +43,7 @@ Du hast vier Tage Zeit, um das Archiv herunterzuladen. Der Browser spricht viell
 
 **Die App liest nur Exporte im JSON-Format.** Wenn du HTML gewählt hast, exportiere noch einmal.
 
-Wenn du den Zeitraum nicht änderst, exportiert Instagram nur das letzte Jahr. Auch ein Export mit allen deinen Daten funktioniert, bis 500 MB: Der Rest wird ignoriert.
+Wenn du den Zeitraum nicht änderst, exportiert Instagram nur das letzte Jahr.
 
 ## Weitere Snapshots öffnen
 

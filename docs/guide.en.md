@@ -20,7 +20,7 @@ From a computer, in the browser:
    - **Story interactions**, optional: how many likes you left to the stories of each account.
    - **Past Instagram insights**, optional and only for professional accounts: the **Audience** page, with age, gender, cities and countries of your followers, and how many started and stopped following you in about 90 days.
 
-   The page is long: **Comments**, **Likes** and **Story interactions** are under "Your Instagram activity", **Followers and following** under "Connections" and **Past Instagram insights** under "Logged information".
+   The page is long: **Comments**, **Likes** and **Story interactions** are under "Your Instagram activity", **Followers and following** under "Connections" and **Past Instagram insights** under "Logged information". If you also select other data, or everything, it is not a problem: the app ignores it, as long as the zip is not over 500 MB. With only the entries you need, though, the export is smaller and ready sooner.
 
    ![Comments, Likes and Story interactions selected, under Your Instagram activity](../img/guide/activity.png)
 
@@ -41,7 +41,7 @@ You have four days to download the archive. The browser may talk about "uploadin
 
 **The app only reads exports in JSON format.** If you chose HTML, export again.
 
-If you do not change the date range, Instagram exports only the last year. An export with all your data also works, up to 500 MB: the rest is ignored.
+If you do not change the date range, Instagram exports only the last year.
 
 ## Open more snapshots
 

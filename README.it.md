@@ -41,6 +41,8 @@ L'unica voce obbligatoria dell'esportazione è **Follower e persone/Pagine segui
 - **Mi piace**, **Commenti** e **Interazioni con le storie** aggiungono i tuoi like e commenti a ogni account.
 - **Insight precedenti di Instagram** aggiunge la pagina **Pubblico**, per gli account professionali.
 
+Se l'export contiene anche altri dati non è un problema: *FollowGraphy* li ignora.
+
 Se preferisci una copia sul tuo computer, che funziona anche offline:
 
 1. Apri le [release](https://github.com/mirko-pagliai/followgraphy/releases) e, sotto "Assets" della più recente, scarica lo zip il cui nome comincia con `followgraphy-`. Scarica lo zip della release, non il codice sorgente: a quello mancano le librerie, che vanno installate con `npm install` (vedi [CONTRIBUTING.md](CONTRIBUTING.md)).

@@ -43,6 +43,7 @@
         "required": "Obbligatoria: {{followers}}.",
         "optional": "Facoltative: {{likes}}, {{comments}}, {{stories}} e, per gli account professionali, {{insights}}.",
         "how": "La {{guide}} spiega come fare e a cosa serve ogni voce.",
+        "extra": "Se l'export contiene anche altri dati non è un problema: l'app li ignora.",
         "followers": "Follower e persone/Pagine seguite",
         "likes": "Mi piace",
         "comments": "Commenti",

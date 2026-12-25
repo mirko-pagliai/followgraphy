@@ -20,7 +20,7 @@ Da computer, nel browser:
    - **Interazioni con le storie**, facoltativa: quanti like hai lasciato alle storie di ogni account;
    - **Insight precedenti di Instagram**, facoltativa e solo per gli account professionali: la pagina **Pubblico**, con età, genere, città e Paesi dei tuoi follower, e quanti hanno iniziato e smesso di seguirti in circa 90 giorni.
 
-   La pagina è lunga: **Commenti**, **Mi piace** e **Interazioni con le storie** sono in "La tua attività su Instagram", **Follower e persone/Pagine seguite** in "Contatti" e **Insight precedenti di Instagram** in "Informazioni registrate";
+   La pagina è lunga: **Commenti**, **Mi piace** e **Interazioni con le storie** sono in "La tua attività su Instagram", **Follower e persone/Pagine seguite** in "Contatti" e **Insight precedenti di Instagram** in "Informazioni registrate". Se selezioni anche altri dati, o tutti, non è un problema: l'app li ignora, purché lo zip non superi i 500 MB. Con le sole voci che ti servono, però, l'export è più piccolo e pronto prima;
 
    ![Commenti, Mi piace e Interazioni con le storie selezionati, in La tua attività su Instagram](../img/guide/activity-it.png)
 
@@ -41,7 +41,7 @@ Hai quattro giorni di tempo per scaricare l'archivio. Il browser può parlare di
 
 **L'app legge solo gli export in formato JSON.** Se hai scelto HTML, ripeti l'esportazione.
 
-Se non cambi l'intervallo di date, Instagram esporta solo l'ultimo anno. Funziona anche un export con tutti i tuoi dati, fino a 500 MB: il resto viene ignorato.
+Se non cambi l'intervallo di date, Instagram esporta solo l'ultimo anno.
 
 ## Aprire altri snapshot
 

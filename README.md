@@ -41,6 +41,8 @@ The only required entry of the export is **Followers and following**. The others
 - **Likes**, **Comments** and **Story interactions** add your likes and comments to each account.
 - **Past Instagram insights** adds the **Audience** page, for professional accounts.
 
+If the export also contains other data, it is not a problem: *FollowGraphy* ignores it.
+
 If you prefer a copy on your computer, which also works offline:
 
 1. Open the [releases](https://github.com/mirko-pagliai/followgraphy/releases) and, under "Assets" of the latest one, download the zip whose name starts with `followgraphy-`. Take the zip of the release, not the source code: that one lacks the libraries, which have to be installed with `npm install` (see [CONTRIBUTING.md](CONTRIBUTING.md)).

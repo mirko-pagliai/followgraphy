@@ -22,7 +22,7 @@ Desde una computadora, en el navegador:
    - **Interacciones con historias** (Story interactions), opcional: cuántos me gusta has dado a las historias de cada cuenta.
    - **Estadísticas anteriores de Instagram** (Past Instagram insights), opcional y solo para cuentas profesionales: la página **Público**, con edad, género, ciudades y países de tus seguidores, y cuántos empezaron y dejaron de seguirte en unos 90 días.
 
-   La página es larga: **Comentarios**, **Me gusta** e **Interacciones con historias** están en "Tu actividad en Instagram" (Your Instagram activity), **Seguidores y seguidos** en "Conexiones" (Connections) y **Estadísticas anteriores de Instagram** en "Información registrada" (Logged information).
+   La página es larga: **Comentarios**, **Me gusta** e **Interacciones con historias** están en "Tu actividad en Instagram" (Your Instagram activity), **Seguidores y seguidos** en "Conexiones" (Connections) y **Estadísticas anteriores de Instagram** en "Información registrada" (Logged information). Si seleccionas también otros datos, o todos, no pasa nada: la app los ignora, siempre que el zip no supere los 500 MB. Pero, solo con los datos que necesitas, la exportación ocupa menos y está lista antes.
 
    ![Comentarios, Me gusta e Interacciones con historias seleccionados, en Tu actividad en Instagram (Instagram en inglés)](../img/guide/activity.png)
 
@@ -43,7 +43,7 @@ Tienes cuatro días para descargar el archivo. Es posible que el navegador hable
 
 **La app solo lee exportaciones en formato JSON.** Si elegiste HTML, repite la exportación.
 
-Si no cambias el intervalo de fechas, Instagram exporta solo el último año. También funciona una exportación con todos tus datos, de hasta 500 MB: el resto se ignora.
+Si no cambias el intervalo de fechas, Instagram exporta solo el último año.
 
 ## Abrir más instantáneas
 

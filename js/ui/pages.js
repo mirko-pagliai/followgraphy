@@ -20,19 +20,24 @@
         const $guide = el('a', '', t('welcome.guide')).attr({ href: '#guide', target: '_blank', rel: 'noopener' });
         // Names of the entries, as Instagram writes them.
         const entry = (/** @type {string} */ name) => el('strong', '', t('welcome.' + name));
+        /**
+         * @param {string} iconName
+         * @param {JQuery} $text
+         */
+        const item = (iconName, $text) => el('li', 'd-flex gap-2').append(icon(iconName), $text);
         const $steps = el('ol', 'mb-4').append(
             el('li', 'mb-2').append(
                 t('welcome.step1'),
-                el('ul', 'my-1').append(
-                    el('li').append(withElements('welcome.required', { followers: entry('followers') })),
-                    el('li').append(withElements('welcome.optional', {
+                el('ul', 'list-unstyled my-1').append(
+                    item('check-circle-fill text-success', withElements('welcome.required', { followers: entry('followers') })),
+                    item('plus-circle text-body-secondary', withElements('welcome.optional', {
                         likes: entry('likes'),
                         comments: entry('comments'),
                         stories: entry('stories'),
                         insights: entry('insights')
                     }))
                 ),
-                withElements('welcome.how', { guide: $guide })
+                el('p', 'mb-0').append(withElements('welcome.how', { guide: $guide }), ' ', t('welcome.extra'))
             ),
             el('li', 'mb-2', t('welcome.step2')),
             el('li', 'mb-2').append(withElements('welcome.step3', { button: el('strong', '', t('action.openFiles')) }))
