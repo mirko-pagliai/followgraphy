@@ -27,7 +27,9 @@ From a computer, in the browser:
 
 You have four days to download the archive. The browser may talk about "uploading": the files are only read, and stay on your device.
 
-If you do not change the date range, Instagram exports only the last year. HTML works too instead of JSON, with some [limits](#limits). An export with all your data also works, up to 500 MB: the rest is ignored.
+**The app only reads exports in JSON format.** If you chose HTML, export again.
+
+If you do not change the date range, Instagram exports only the last year. An export with all your data also works, up to 500 MB: the rest is ignored.
 
 ## Open more snapshots
 
@@ -93,8 +95,6 @@ The zips, the markers file and the exported lists also contain other people's us
 - Deactivated accounts can appear among those who unfollowed you: the export does not tell them apart.
 - The charts use one snapshot, and an export holds only the accounts that are still there: those who followed you and then stopped are not counted.
 - Username changes are inferred from the follow date, so they need your confirmation.
-- In HTML exports the follow dates have no seconds, so username changes are a little harder to recognize: JSON is the better choice. Snapshots in the two formats can be compared with each other.
-- HTML exports are read when Instagram is in English, Italian, Spanish, French, German, Portuguese or Dutch.
 - The app works in recent versions of Chrome, Brave and Firefox on a computer.
 
 ## Report a problem

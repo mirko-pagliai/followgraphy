@@ -34,7 +34,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 
 ## Getting started
 
-**Open [*FollowGraphy*](https://mirko-pagliai.github.io/followgraphy/)** and follow the steps on the page. The [guide](docs/guide.en.md), also linked there, shows how to export your data from Instagram.
+**Open [*FollowGraphy*](https://mirko-pagliai.github.io/followgraphy/)** and follow the steps on the page. The [guide](docs/guide.en.md), also linked there, shows how to export your data from Instagram. **Choose the JSON format:** it is the only one the app reads.
 
 The only required entry of the export is **Followers and following**. The others are [optional](docs/guide.en.md#what-to-export): without them, you simply do not see the parts that depend on them.
 

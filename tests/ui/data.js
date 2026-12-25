@@ -1,6 +1,6 @@
 'use strict';
 
-const { exportFile, AUDIENCE, audienceJson, likedPost, comment, follower, followed, labelled, htmlPage, htmlFollower, htmlFollowed } = require('../helpers.js');
+const { exportFile, AUDIENCE, audienceJson, likedPost, comment, follower, followed, labelled } = require('../helpers.js');
 
 const seconds = (date) => Date.parse(date + 'T10:00:00Z') / 1000;
 
@@ -46,6 +46,12 @@ const LATER = {
 
 const later = () => jsonExport('demo.account', '2026-09-20', LATER);
 
+/** After the other two: only anna.demo and dora.demo are still followed. */
+const latest = () => jsonExport('demo.account', '2026-10-01', {
+    followers: { 'anna.demo': '2026-04-01' },
+    following: { 'anna.demo': '2026-03-01', 'dora.demo': '2026-03-03' }
+});
+
 const otherAccount = () => jsonExport('other.account', '2026-08-01', {
     followers: { 'anna.demo': '2026-04-01' },
     following: { 'zeno.demo': '2026-04-01' }
@@ -85,13 +91,11 @@ const withInteractions = () => jsonExport('demo.account', '2026-09-20', {
 
 const withAudience = () => jsonExport('demo.account', '2026-09-20', { ...LATER, audience: AUDIENCE });
 
+/** The other format of Instagram, which the app does not read. */
 async function htmlExport() {
-    const file = await exportFile('instagram-demo.account-2026-10-01-demo.zip', {
-        'followers_1.html': htmlPage([htmlFollower('anna.demo', 'apr 01, 2026 3:00 am')]),
-        'following.html': htmlPage([htmlFollowed('anna.demo', 'mar 01, 2026 2:00 am'), htmlFollowed('dora.demo', 'mar 03, 2026 2:00 am')])
-    }, new Date('2026-10-01T10:00:00Z'));
+    const file = await exportFile('instagram-demo.account-2026-10-01-html.zip', { 'followers_1.html': '<main></main>' });
 
     return upload(file.name, await file.arrayBuffer());
 }
 
-module.exports = { upload, earlier, later, withCloseLists, withInteractions, withAudience, otherAccount, longList, trends, htmlExport };
+module.exports = { upload, earlier, later, withCloseLists, withInteractions, withAudience, otherAccount, longList, trends, latest, htmlExport };

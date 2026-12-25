@@ -89,7 +89,6 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `.githooks/`, `tools/pre-commit.js`, `tools/install-hooks.js` | Git hook that updates the generated files, and its installation |
 | `js/i18n.js` | Choice of the language, plurals, numbers and dates |
 | `js/parser.js` | Reading the zips |
-| `js/html-reader.js` | Reading the lists of HTML exports |
 | `js/analysis.js` | Lists and comparisons |
 | `js/audience.js` | Reading the insights about the followers |
 | `js/interactions.js` | Counting likes and comments for each account |

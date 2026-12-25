@@ -27,7 +27,9 @@ Da computer, nel browser:
 
 Hai quattro giorni di tempo per scaricare l'archivio. Il browser può parlare di "caricamento": i file vengono solo letti e restano sul tuo dispositivo.
 
-Se non cambi l'intervallo di date, Instagram esporta solo l'ultimo anno. Al posto di JSON va bene anche HTML, con qualche [limite](#limiti). Funziona anche un export con tutti i tuoi dati, fino a 500 MB: il resto viene ignorato.
+**L'app legge solo gli export in formato JSON.** Se hai scelto HTML, ripeti l'esportazione.
+
+Se non cambi l'intervallo di date, Instagram esporta solo l'ultimo anno. Funziona anche un export con tutti i tuoi dati, fino a 500 MB: il resto viene ignorato.
 
 ## Aprire altri snapshot
 
@@ -93,8 +95,6 @@ Gli zip, il file dei marcatori e gli elenchi esportati contengono anche gli user
 - Chi ha disattivato l'account può comparire tra chi ti ha defollowato: l'export non permette di distinguerli.
 - I grafici usano un solo snapshot, e un export contiene solo gli account ancora presenti: chi ti ha seguito e poi ha smesso non è contato.
 - I cambi di nome sono dedotti dalla data del follow, quindi vanno confermati.
-- Negli export in HTML le date dei follow sono senza secondi, quindi i cambi di nome sono un po' più difficili da riconoscere: JSON è la scelta migliore. Gli snapshot nei due formati si possono confrontare tra loro.
-- Gli export in HTML si leggono se Instagram è in inglese, italiano, spagnolo, francese, tedesco, portoghese o olandese.
 - L'app funziona nelle versioni recenti di Chrome, Brave e Firefox su computer.
 
 ## Segnalare un problema

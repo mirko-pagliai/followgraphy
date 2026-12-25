@@ -51,7 +51,7 @@ test('the check on "To unfollow" follows the next snapshot', async ({ app }) => 
     await app.select('dora.demo', 'elio.demo');
     await app.selection.getByRole('button', { name: 'To unfollow' }).click();
     // Here dora.demo is still followed, elio.demo is not.
-    await app.add(await data.htmlExport());
+    await app.add(await data.latest());
     await app.show('Markers');
 
     await expect(app.row('dora.demo')).toContainText('you still follow it');
@@ -102,7 +102,7 @@ test('shows the history of an account, and marks it from there', async ({ app, p
 });
 
 test('a confirmed username change moves the marker', async ({ app, page }) => {
-    await page.getByLabel('Snapshot', { exact: true }).selectOption('05/09/2026 (json)');
+    await page.getByLabel('Snapshot', { exact: true }).selectOption('05/09/2026');
     await app.show('You don\'t follow back');
     await app.marker('old.name', 'Whitelist').click();
     await app.show('Username changes');

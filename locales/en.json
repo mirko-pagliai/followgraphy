@@ -38,7 +38,7 @@
     },
     "welcome": {
         "title": "Open your first snapshot",
-        "step1": "Export your followers from Instagram in JSON format (if you do not know how, see the {{guide}}).",
+        "step1": "Export at least your followers from Instagram, in JSON format. The {{guide}} explains how, and which other optional data you can add.",
         "step2": "Download the zip to your device, without unzipping it.",
         "step3": "Press {{button}} and select the zip.",
         "guide": "guide",
@@ -353,7 +353,6 @@
         "title": "Snapshots",
         "help": "Keep the zips you downloaded from Instagram: if the browser clears its data, just open them again.",
         "date": "Date",
-        "format": "Format",
         "file": "File",
         "remove": "Remove the snapshot of {{date}}",
         "removed": "Snapshot of {{date}} removed.",
@@ -392,7 +391,7 @@
         "tooLarge": "{{file}} is too large: export only the entries listed in the guide.",
         "badZip": "{{file}} is not a readable zip: try downloading it again.",
         "badJson": "{{file}} contains a damaged file ({{entry}}).",
-        "htmlDates": "{{file}} is in HTML format, with dates the app cannot read: export again choosing JSON, or with Instagram in English.",
+        "html": "{{file}} is an export in HTML format, which the app does not read: export again and select JSON as the format.",
         "noLists": "{{file}} does not contain the followers and following lists: export again and select \"Followers and following\" too, which is required.",
         "newerMarkers": "{{file}} was created by a newer version of the app.",
         "generic": "{{file}}: could not be read or saved."

@@ -38,7 +38,7 @@
     },
     "welcome": {
         "title": "Apri il tuo primo snapshot",
-        "step1": "Esporta i tuoi follower da Instagram in formato JSON (se non sai come fare, consulta la {{guide}}).",
+        "step1": "Esporta da Instagram almeno i tuoi follower, in formato JSON. La {{guide}} spiega come fare e quali altri dati, facoltativi, puoi aggiungere.",
         "step2": "Scarica lo zip sul tuo dispositivo, senza decomprimerlo.",
         "step3": "Premi {{button}} e seleziona lo zip.",
         "guide": "guida",
@@ -353,7 +353,6 @@
         "title": "Snapshot",
         "help": "Conserva gli zip scaricati da Instagram: se il browser cancella i suoi dati, basta riaprirli.",
         "date": "Data",
-        "format": "Formato",
         "file": "File",
         "remove": "Rimuovi lo snapshot del {{date}}",
         "removed": "Snapshot del {{date}} rimosso.",
@@ -392,7 +391,7 @@
         "tooLarge": "{{file}} è troppo grande: esporta solo le voci indicate nella guida.",
         "badZip": "{{file}} non è uno zip leggibile: prova a scaricarlo di nuovo.",
         "badJson": "{{file}} contiene un file danneggiato ({{entry}}).",
-        "htmlDates": "{{file}} è in formato HTML, con date che l'app non sa leggere: ripeti l'esportazione scegliendo JSON, oppure con Instagram in inglese.",
+        "html": "{{file}} è un export in formato HTML, che l'app non legge: ripeti l'esportazione scegliendo JSON come formato.",
         "noLists": "{{file}} non contiene gli elenchi dei follower e dei seguiti: ripeti l'esportazione selezionando anche \"Follower e persone/Pagine seguite\", che è obbligatoria.",
         "newerMarkers": "{{file}} è stato creato da una versione più recente dell'app.",
         "generic": "{{file}}: lettura o salvataggio non riusciti."

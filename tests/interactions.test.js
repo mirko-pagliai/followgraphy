@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { App, exportFile, follower, followed, htmlPage, htmlFollower, htmlFollowed, likedPost, comment, htmlLikedPost, htmlComment } = require('./helpers.js');
+const { App, exportFile, follower, followed, likedPost, comment } = require('./helpers.js');
 
 const NAME = 'instagram-demo.user-2026-10-01-abc.zip';
 const LIKES = 'your_instagram_activity/likes/liked_posts';
@@ -23,22 +23,6 @@ test('counts likes and comments of the accounts in the lists', async () => {
     }));
 
     assert.deepEqual(snapshot.interactions, expected);
-});
-
-test('counts likes and comments in HTML exports', async () => {
-    const date = 'Sep 09, 2026 5:30 pm';
-    const page = (blocks) => '<main>' + blocks.join('') + '</main>';
-    const snapshot = await App.parser.parseZip(await exportFile(NAME, {
-        'followers_1.html': htmlPage([htmlFollower('alice.demo', date)]),
-        'following.html': htmlPage([htmlFollowed('bob_demo', date)]),
-        // Without a name there is only the username.
-        [LIKES + '.html']: page([htmlLikedPost('bob_demo', ''), htmlLikedPost('alice.demo', 'Alice'), htmlLikedPost('stranger.demo', 'Stranger')]),
-        [LIKED_COMMENTS + '.html']: page([htmlFollower('bob_demo', date).replace(/<div>/, '<div><h2>bob_demo</h2>')]),
-        [STORY_LIKES + '.html']: page([htmlLikedPost('bob_demo', 'Bob')]),
-        [COMMENTS + '.html']: page([htmlComment('bob_demo', 'alice.demo'), htmlComment('bob_demo')])
-    }));
-
-    assert.deepEqual(new Map([...snapshot.interactions].sort()), expected);
 });
 
 test('tells no interactions from no data, and survives damaged files', async () => {

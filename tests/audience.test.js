@@ -2,25 +2,17 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {
-    App, AUDIENCE, exportFile, follower, followed, htmlPage, htmlFollower, htmlFollowed, audienceJson, audienceHtml
-} = require('./helpers.js');
+const { App, AUDIENCE, exportFile, follower, followed, audienceJson } = require('./helpers.js');
 
 const NAME = 'instagram-demo.user-2026-10-01-abc.zip';
 const INSIGHTS = 'logged_information/past_instagram_insights/audience_insights';
 const json = { 'followers_1.json': [follower('alice.demo', 100)], 'following.json': { relationships_following: [followed('bob_demo', 200)] } };
 const read = (values) => App.audience.read(Object.values(values));
 
-test('reads the audience insights, in both formats', async () => {
-    const date = 'Sep 09, 2026 5:30 pm';
-    const fromJson = await App.parser.parseZip(await exportFile(NAME, { ...json, [INSIGHTS + '.json']: audienceJson(AUDIENCE) }));
-    const fromHtml = await App.parser.parseZip(await exportFile(NAME, {
-        'followers_1.html': htmlPage([htmlFollower('alice.demo', date)]),
-        'following.html': htmlPage([htmlFollowed('bob_demo', date)]),
-        [INSIGHTS + '.html']: audienceHtml(AUDIENCE)
-    }));
+test('reads the audience insights', async () => {
+    const { audience } = await App.parser.parseZip(await exportFile(NAME, { ...json, [INSIGHTS + '.json']: audienceJson(AUDIENCE) }));
 
-    assert.deepEqual(fromJson.audience, {
+    assert.deepEqual(audience, {
         period: 'Jul 1 - Sep 28',
         follows: { gained: 1120, lost: 95 },
         genders: { men: 0.485, women: 0.515 },
@@ -28,7 +20,6 @@ test('reads the audience insights, in both formats', async () => {
         cities: [{ name: 'Springfield', share: 0.084 }, { name: 'Washington, D.C.', share: 0.05 }],
         countries: [{ name: 'Italy', share: 0.75 }, { name: 'Côte d\'Ivoire', share: 0.01 }]
     });
-    assert.deepEqual(fromHtml.audience, fromJson.audience);
 });
 
 test('does not depend on the language of Instagram', () => {

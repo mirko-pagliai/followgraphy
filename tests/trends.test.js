@@ -24,15 +24,6 @@ test('counts the days only for accounts that followed back', () => {
     assert.deepEqual(result, { days: [1, 1, 6], theyFirst: 1, unknown: 2, missing: 1 });
 });
 
-test('does not tell who was first within the same minute of an HTML export', () => {
-    const lists = [[['one', 6000], ['two', 6060]], [['one', 6010], ['two', 6010]]];
-    const json = followBacks(snapshot(1e12, ...lists));
-    const html = followBacks({ ...snapshot(1e12, ...lists), format: 'html' });
-
-    assert.deepEqual([json.days.length, json.theyFirst, json.unknown], [1, 1, 0]);
-    assert.deepEqual([html.days.length, html.theyFirst, html.unknown], [1, 0, 1]);
-});
-
 test('groups the days without losing any', () => {
     const groups = groupDays([1, 1, 2, 3, 4, 7, 8, 30, 31, 90, 91, 5000]);
 

@@ -7,7 +7,7 @@
     const t = App.i18n.t;
     const number = App.i18n.number;
     const { AUTO, SECTIONS, LIST_VIEWS, state, accountSnapshots } = App.page;
-    const { ICONS, formatOf, dayLabel, el, icon, button } = App.elements;
+    const { ICONS, dayLabel, el, icon, button } = App.elements;
     const { go } = App.navigation;
     const { renderList } = App.list;
     const { renderTrends } = App.charts;
@@ -24,7 +24,7 @@
             ? ' (' + (list.filter((other) => other.date === item.date).indexOf(item) + 1) + ')'
             : '');
         /** @type {(item: Snapshot) => [string, string]} */
-        const option = (item) => [item.id, label(item) + ' (' + formatOf(item) + ')'];
+        const option = (item) => [item.id, label(item)];
         /**
          * @param {JQuery} $select
          * @param {[string, string][]} items

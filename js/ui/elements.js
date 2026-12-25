@@ -52,8 +52,6 @@
         favorites: 'star'
     };
 
-    // Snapshots saved by the first versions have no format: they were all JSON.
-    const formatOf = (/** @type {Snapshot} */ snapshot) => snapshot.format || 'json';
     const dayLabel = (/** @type {Snapshot} */ snapshot) => App.i18n.date(new Date(snapshot.date + 'T12:00:00'));
 
     /**
@@ -191,7 +189,6 @@
     App.elements = {
         ROW_CLASS: ROW_CLASS,
         ICONS: ICONS,
-        formatOf: formatOf,
         dayLabel: dayLabel,
         el: el,
         withElements: withElements,

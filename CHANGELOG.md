@@ -2,6 +2,7 @@
 
 ## 1.0.0-beta2
 
+- Only JSON exports are read. HTML ones, less precise, are no longer supported: if you open one, a message says to export again choosing JSON. If you have snapshots read from HTML exports, remove them.
 - The lists show how many likes and comments you left to each account, and can be sorted by them, when the export also has them.
 - Audience page, for professional accounts: age, gender, cities and countries of your followers, and how many started and stopped following you. It appears when the export also has "Past Instagram insights".
 - A label shows which accounts are among your close friends or favorites on Instagram, so that you do not unfollow them by mistake. For the snapshots you already have, open the same zips again.

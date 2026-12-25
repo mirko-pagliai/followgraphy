@@ -17,7 +17,7 @@ test('without data it explains how to start', async ({ app, page }) => {
     await expect(app.main).toContainText('Snapshot of 20/09/2026.');
 });
 
-test('loads JSON zips and compares them', async ({ app }) => {
+test('loads zips and compares them', async ({ app }) => {
     await app.addSnapshots();
 
     await expect(app.main).toContainText('Snapshot of 20/09/2026, compared with 05/09/2026.');
@@ -25,17 +25,6 @@ test('loads JSON zips and compares them', async ({ app }) => {
     await expect(total(app, 'Following')).toContainText('6+1');
     await expect(total(app, 'Mutuals')).toContainText('1−1');
     await expect(app.main.getByRole('button', { name: '1 account unfollowed you' })).toBeVisible();
-});
-
-test('loads an HTML zip together with JSON ones', async ({ app }) => {
-    await app.add(await data.later(), await data.htmlExport());
-
-    await expect(app.main).toContainText('Snapshot of 01/10/2026, compared with 20/09/2026.');
-    await app.show('Mutuals');
-    await expect(app.names).toHaveText(['@anna.demo']);
-    await expect(app.rows).toContainText('Followed since 01/03/2026');
-    await app.show('Snapshots');
-    await expect(app.main.locator('tbody tr')).toHaveText([/01\/10\/2026.*HTML/, /20\/09\/2026.*JSON/]);
 });
 
 test('loads a folder, ignoring what is not an export', async ({ app, page }, testInfo) => {
@@ -74,19 +63,21 @@ test('loads files dropped on the page', async ({ app, page }) => {
 
 test('explains what is wrong with a file', async ({ app, errors }) => {
     await app.add(
+        await data.htmlExport(),
         data.upload('instagram-demo.account-2026-01-01-x.zip', 'not a zip'),
         data.upload('other.json', '{}'),
         data.upload('<b>notes.txt', 'x')
     );
 
     await expect(app.notice.locator('p')).toHaveText([
+        'instagram-demo.account-2026-10-01-html.zip is an export in HTML format, which the app does not read: export again and select JSON as the format.',
         'instagram-demo.account-2026-01-01-x.zip is not a readable zip: try downloading it again.',
         'other.json is not a markers file. For exports, open the zip itself.',
         '<b>notes.txt is neither a zip nor a markers file.'
     ]);
-    await expect(app.notice.locator('em')).toHaveText(['instagram-demo.account-2026-01-01-x.zip', 'other.json', '<b>notes.txt']);
-    // The app writes the reason in the console too.
-    expect(errors.splice(0)).toHaveLength(1);
+    await expect(app.notice.locator('em')).toHaveText(['instagram-demo.account-2026-10-01-html.zip', 'instagram-demo.account-2026-01-01-x.zip', 'other.json', '<b>notes.txt']);
+    // The app writes the reasons in the console too.
+    expect(errors.splice(0)).toHaveLength(2);
 });
 
 test('keeps the snapshots after a reload and does not load them twice', async ({ app }) => {
@@ -100,13 +91,13 @@ test('keeps the snapshots after a reload and does not load them twice', async ({
 });
 
 test('changes snapshot, comparison and account', async ({ app, page }) => {
-    await app.add(await data.earlier(), await data.later(), await data.htmlExport(), await data.otherAccount());
+    await app.add(await data.earlier(), await data.later(), await data.latest(), await data.otherAccount());
 
     // The newest snapshot is open: its account has three.
     await expect(app.main).toContainText('Snapshot of 01/10/2026, compared with 20/09/2026.');
-    await page.getByLabel('Compare with').selectOption('05/09/2026 (json)');
+    await page.getByLabel('Compare with').selectOption('05/09/2026');
     await expect(app.main).toContainText('Snapshot of 01/10/2026, compared with 05/09/2026.');
-    await page.getByLabel('Snapshot', { exact: true }).selectOption('05/09/2026 (json)');
+    await page.getByLabel('Snapshot', { exact: true }).selectOption('05/09/2026');
     await expect(app.main).toContainText('Snapshot of 05/09/2026.');
     await expect(page.getByLabel('Compare with')).toBeDisabled();
     await expect(app.menuItem('Unfollowed you')).toHaveCount(0);

@@ -9,8 +9,6 @@
 
 // --- Snapshots ------------------------------------------------------------
 
-type ExportFormat = 'json' | 'html';
-
 /** Username -> date of the follow or of the request, in seconds. 0 when the export has no date. */
 type AccountMap = Map<string, number>;
 
@@ -39,7 +37,7 @@ type ListName = keyof SnapshotLists;
 /** Lists where the user put the accounts they care about, on Instagram. */
 type CloseList = 'closeFriends' | 'favorites';
 
-/** An export, whatever its format: JSON and HTML give the same shape. Saved in the browser as it is. */
+/** An export. Saved in the browser as it is. */
 interface Snapshot {
     /** Equal for copies of the same export. */
     id: string;
@@ -52,8 +50,6 @@ interface Snapshot {
     time: number;
     /** Export date (YYYY-MM-DD). */
     date: string;
-    /** Missing in the snapshots saved by the first versions: they were all JSON. */
-    format?: ExportFormat;
     fileName: string;
     /** Entries that could not be read. */
     skipped: number;
@@ -80,14 +76,11 @@ interface Audience {
     countries: AudienceShare[];
 }
 
-/**
- * One entry of a list as it is in the JSON exports. The HTML reader gives the same
- * shape: there, a null timestamp is a date that cannot be understood.
- */
+/** One entry of a list, as it is in the exports. */
 interface ExportEntry {
     title?: string;
-    timestamp?: number | null;
-    string_list_data?: { href?: string; value?: string; timestamp?: number | null }[];
+    timestamp?: number;
+    string_list_data?: { href?: string; value?: string; timestamp?: number }[];
     label_values?: LabelValue[];
     /** Only in the insights: label -> value. */
     string_map_data?: Record<string, { value: string }>;
@@ -306,14 +299,6 @@ interface I18nModule {
     t(key: string, params?: MessageParams): string;
 }
 
-interface HtmlReaderModule {
-    readEntries(html: string): ExportEntry[] | null;
-    /** The HTML of each entry, for pages with more than labels. */
-    readBlocks(html: string): string[];
-    /** Values of a page made of labels and values, such as the insights. */
-    readValues(html: string): string[];
-}
-
 interface InteractionKind {
     counts: 'likes' | 'comments';
     /** Where the account is: owner of a post, title of the entry, or in a comment. */
@@ -323,8 +308,8 @@ interface InteractionKind {
 interface InteractionsModule {
     /** What a file of the export has, from its path without extension. Undefined when it is of no use here. */
     kindOf(path: string): InteractionKind | undefined;
-    /** Entries are objects in JSON and pieces of page in HTML. Only `known` accounts are kept. */
-    read(files: (InteractionKind & { entries: (ExportEntry | string)[] })[], known: Set<string>): InteractionMap;
+    /** Only `known` accounts are kept. */
+    read(files: (InteractionKind & { entries: ExportEntry[] })[], known: Set<string>): InteractionMap;
 }
 
 interface AudienceModule {
@@ -348,8 +333,6 @@ interface ParserModule {
 interface AnalysisModule {
     DELETED_PREFIX: string;
     momentOf(snapshot: Snapshot): number;
-    precisionOf(...snapshots: Snapshot[]): number;
-    isLater(timestamp: number, other: number, precision: number): boolean;
     profileUrl(username: string): string;
     renameKey(from: string, to: string): string;
     detectRenames(base: Snapshot, current: Snapshot): Rename[];
@@ -457,7 +440,6 @@ interface PageModule {
 interface ElementsModule {
     ROW_CLASS: string;
     ICONS: Record<View | Filter | FollowList | CloseList, string>;
-    formatOf(snapshot: Snapshot): ExportFormat;
     dayLabel(snapshot: Snapshot): string;
     el<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, className?: string, text?: string): JQuery<HTMLElementTagNameMap[Tag]>;
     withElements(key: string, elements: Record<string, JQuery>, params?: MessageParams): JQuery;
@@ -557,7 +539,6 @@ interface AppModules {
     markersFormat: string;
     theme: ThemeModule;
     i18n: I18nModule;
-    htmlReader: HtmlReaderModule;
     parser: ParserModule;
     analysis: AnalysisModule;
     audience: AudienceModule;
