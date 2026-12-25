@@ -1,5 +1,7 @@
 # Changelog
 
+## 1.0.0-beta3
+
 ## 1.0.0-beta2
 
 - Only JSON exports are read. HTML ones, less precise, are no longer supported: if you open one, a message says to export again choosing JSON. If you have snapshots read from HTML exports, remove them.

@@ -180,7 +180,7 @@ Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies
 Right after a release, prepare the next version on `develop`:
 
 1. Write its number in `VERSION`, and nowhere else.
-2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta2`. The tests fail if the latest entry is not about the version in `VERSION`, or is empty.
+2. Add its entry at the top of `CHANGELOG.md`, with the version alone as the title, such as `## 1.0.0-beta2`. It can stay empty until the first change. The tests fail if the latest entry is not about the version in `VERSION`.
 3. Commit and push: the [Git hook](#generated-files) updates the version shown in the app.
 
 From then on, add to that entry every change that matters to those who use the app. When `develop` is ready:
@@ -188,7 +188,7 @@ From then on, add to that entry every change that matters to those who use the a
 1. Open a pull request from `develop` to `main`. When the tests pass, merge it with a merge commit, not with a squash or a rebase, and keep `develop`: the two branches go on sharing the same history.
 2. Publish the release from `main`, with the content of `VERSION` and a `v` in front as the tag, such as `v1.0.0-beta2`. Leave the description empty: the workflow replaces it.
 
-If the tag is wrong, or the changelog has no entry for the version, the workflow stops before changing the release and the site.
+If the tag is wrong, or the changelog has no entry for the version or an empty one, the workflow stops before changing the release and the site.
 
 ## License
 

@@ -19,7 +19,6 @@ test('js/version.js is up to date', () => {
 
 test('the latest entry of the changelog is about the current version', () => {
     assert.equal(readEntries(changelog)[0]?.version, readVersion(), 'CHANGELOG.md must start with the version in VERSION');
-    assert.doesNotThrow(() => notesOf(readVersion(), changelog));
 });
 
 test('the notes of a release are those of its version only', () => {
