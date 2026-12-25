@@ -76,7 +76,18 @@ test('follows the language of the app', async ({ app }) => {
     await expect(title(guide, 'Apri il tuo primo snapshot')).toBeVisible();
 });
 
+const RELEASES = 'https://github.com/mirko-pagliai/followgraphy/releases';
+
+test('the menu leads to the releases, in a new tab', async ({ app }) => {
+    await app.addSnapshots();
+
+    const link = app.nav.getByRole('link', { name: 'What\'s new' });
+
+    await expect(link).toHaveAttribute('href', RELEASES);
+    await expect(link).toHaveAttribute('target', '_blank');
+});
+
 test('the version leads to the releases', async ({ page, app }) => {
     await expect(app.main).not.toBeEmpty();
-    await expect(page.getByRole('link', { name: /^FollowGraphy \d/ })).toHaveAttribute('href', 'https://github.com/mirko-pagliai/followgraphy/releases');
+    await expect(page.getByRole('link', { name: /^FollowGraphy \d/ })).toHaveAttribute('href', RELEASES);
 });

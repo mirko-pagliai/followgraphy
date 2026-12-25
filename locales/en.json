@@ -29,7 +29,8 @@
     "footer": {
         "license": "MIT license",
         "disclaimer": "Not affiliated with Instagram or Meta",
-        "releases": "What changed in each version"
+        "releases": "What changed in each version",
+        "news": "What's new"
     },
     "section": {
         "situation": "Now",

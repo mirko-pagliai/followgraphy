@@ -9,7 +9,7 @@ Da computer, nel browser:
 1. su Instagram apri il [Centro gestione account](https://accountscenter.instagram.com/);
 2. scegli **Le tue informazioni e autorizzazioni**, poi **Esporta le tue informazioni**, quindi **Crea esportazione**;
 
-   ![Esporta le tue informazioni, con il pulsante Crea esportazione (in inglese)](../img/guide/create-export.png)
+   ![Esporta le tue informazioni, con il pulsante Crea esportazione](../img/guide/create-export-it.png)
 
 3. seleziona il profilo interessato, se ne hai e ne appare più di uno, quindi **Esporta sul dispositivo**;
 4. scegli **Personalizza informazioni**, deseleziona tutte le opzioni, poi seleziona quelle che ti servono tra queste e premi **Salva**:
@@ -20,17 +20,17 @@ Da computer, nel browser:
    - **Interazioni con le storie**, facoltativa: quanti like hai lasciato alle storie di ogni account;
    - **Insight precedenti di Instagram**, facoltativa e solo per gli account professionali: la pagina **Pubblico**, con età, genere, città e Paesi dei tuoi follower, e quanti hanno iniziato e smesso di seguirti in circa 90 giorni.
 
-   La pagina è lunga: **Commenti**, **Mi piace** e **Interazioni con le storie** sono nella prima sezione, le altre due voci più in basso;
+   La pagina è lunga: **Commenti**, **Mi piace** e **Interazioni con le storie** sono in "La tua attività su Instagram", **Follower e persone/Pagine seguite** in "Contatti" e **Insight precedenti di Instagram** in "Informazioni registrate";
 
-   ![Commenti, Mi piace e Interazioni con le storie selezionati (in inglese)](../img/guide/activity.png)
+   ![Commenti, Mi piace e Interazioni con le storie selezionati, in La tua attività su Instagram](../img/guide/activity-it.png)
 
-   ![Follower e persone/Pagine seguite e Insight precedenti di Instagram selezionati (in inglese)](../img/guide/connections-and-insights.png)
+   ![Follower e persone/Pagine seguite selezionato, in Contatti, e Insight precedenti di Instagram, in Informazioni registrate](../img/guide/connections-and-insights-it.png)
 
 5. scegli **Intervallo di date** e seleziona **Sempre** (o comunque l'intervallo di date più ampio disponibile);
 6. scegli **Formato** e seleziona **JSON**;
 7. avvia l'esportazione con **Avvia esportazione**. Quando l'esportazione sarà terminata, riceverai un avviso via email e troverai l'archivio scaricabile nella stessa sezione;
 
-   ![Il riepilogo con Follower e persone/Pagine seguite, Sempre e JSON (in inglese)](../img/guide/confirm-export.png)
+   ![Conferma la tua esportazione, con le voci scelte, Sempre e JSON](../img/guide/confirm-export-it.png)
 
 8. scarica l'archivio in formato zip sul tuo dispositivo, senza decomprimerlo;
 9. premi **Apri file** e seleziona lo zip.

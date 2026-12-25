@@ -105,7 +105,14 @@
         addItem($manage, 'renames', t('renames.title'), data.renames.length);
         addItem($manage, 'snapshots', t('snapshots.title'), accountSnapshots().length);
 
-        addItem(addGroup('').addClass('mt-3'), 'guide', t('guide.title'));
+        const $help = addGroup('').addClass('mt-3');
+        addItem($help, 'guide', t('guide.title'));
+
+        // Not a page of the app: the same address as the version at the bottom.
+        el('a', 'nav-link d-flex align-items-center gap-2')
+            .attr({ href: $('#app-version').attr('href') || '', target: '_blank', rel: 'noopener noreferrer', title: t('footer.releases') })
+            .append(icon('megaphone'), el('span', '', t('footer.news')), icon('box-arrow-up-right').addClass('ms-auto'))
+            .appendTo(el('li', 'nav-item').appendTo($help));
     }
 
     /**

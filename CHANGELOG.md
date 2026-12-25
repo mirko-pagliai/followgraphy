@@ -7,6 +7,8 @@
 - Audience page, for professional accounts: age, gender, cities and countries of your followers, and how many started and stopped following you. It appears when the export also has "Past Instagram insights".
 - A label shows which accounts are among your close friends or favorites on Instagram, so that you do not unfollow them by mistake. For the snapshots you already have, open the same zips again.
 - The first page and the guide say which entry of the export is required ("Followers and following"), and which optional ones you can add.
+- "What's new" in the menu opens the releases on GitHub.
+- The guide in Italian shows Instagram in Italian.
 - The README explains how to use the app online, or download a copy that also works offline.
 - The source code no longer includes the libraries, which are installed with `npm install`. The website and the zip attached to each release still have them.
 - All the snapshots of an account can be removed at once, with an undo. Markers and the zips on your device stay.
