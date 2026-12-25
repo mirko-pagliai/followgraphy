@@ -25,7 +25,7 @@ It is free and open source: anyone can use, study, change and share it, under th
 - **Markers:** whitelist, to unfollow, later, deactivated, plus a free note. "To unfollow" is checked at every new snapshot, and you are warned when a whitelisted account stops following you. You can select several accounts, or all those matching the search and filters, and mark them together.
 - **CSV export:** each list can be saved as a file for Excel and other spreadsheets, with profile link, date, marker and note. It holds all the accounts matching the search and filters.
 - **Username changes:** suggested by the app; once confirmed, the marker moves to the new username.
-- **Languages:** English, Italian, Spanish and Brazilian Portuguese. By default the app follows the browser, or you can force one from the menu. The Italian texts are by Mirko Pagliai, the author; the Spanish and Portuguese ones are translated by Claude, an AI. If you find a mistake or something inconsistent, see [Feedback and support](#feedback-and-support).
+- **Languages:** English, Italian, Spanish, Brazilian Portuguese, German and French. By default the app follows the browser, or you can force one from the menu. The Italian texts are by Mirko Pagliai, the author; the Spanish, Portuguese, German and French ones are translated by Claude, an AI. If you find a mistake or something inconsistent, see [Feedback and support](#feedback-and-support).
 - **Light and dark theme:** the one of your system, or the one you pick.
 
 ![Accounts not following back, with invented data](docs/screenshot-list-en.png)

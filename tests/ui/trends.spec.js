@@ -72,7 +72,7 @@ test.describe('with enough accounts', () => {
     });
 });
 
-for (const [locale, title] of [['en-GB', 'Trends'], ['it-IT', 'Andamento'], ['es-ES', 'Evolución'], ['pt-BR', 'Evolução']]) {
+for (const [locale, title] of [['en-GB', 'Trends'], ['it-IT', 'Andamento'], ['es-ES', 'Evolución'], ['pt-BR', 'Evolução'], ['de-DE', 'Entwicklung'], ['fr-FR', 'Évolution']]) {
     test.describe('the table of the days in ' + locale, () => {
         test.use({ locale: locale, viewport: { width: 320, height: 640 } });
 

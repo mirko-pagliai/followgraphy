@@ -64,6 +64,8 @@ test('detects the language from the browser preferences', () => {
     assert.equal(App.i18n.detect(['es-MX', 'en']), 'es');
     assert.equal(App.i18n.detect(['pt-BR', 'en']), 'pt');
     assert.equal(App.i18n.detect(['pt-PT', 'en']), 'pt');
+    assert.equal(App.i18n.detect(['de-CH', 'en']), 'de');
+    assert.equal(App.i18n.detect(['fr-CA', 'en']), 'fr');
     assert.equal(App.i18n.detect(['ja', 'it']), 'it');
     assert.equal(App.i18n.detect(['ja']), 'en');
     assert.equal(App.i18n.detect(undefined), 'en');
@@ -81,7 +83,7 @@ test('picks plural forms and formats numbers', () => {
 test('has a text for any number, in every language', () => {
     App.i18n.available().forEach(({ code }) => {
         App.i18n.use(code);
-        // A million has a plural form of its own in Italian, Spanish and Portuguese.
+        // A million has a plural form of its own in Italian, Spanish, French and Portuguese.
         [0, 1, 2, 1000000].forEach((count) => {
             const text = App.i18n.t('list.count', { count: count });
 

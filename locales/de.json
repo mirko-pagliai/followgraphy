@@ -1,0 +1,417 @@
+{
+    "language": {
+        "name": "Deutsch",
+        "auto": "Auto"
+    },
+    "action": {
+        "openFiles": "Dateien öffnen",
+        "openFolder": "Ordner öffnen",
+        "exportMarkers": "Markierungen exportieren",
+        "undo": "Rückgängig",
+        "close": "Schließen",
+        "save": "Speichern",
+        "note": "Notiz",
+        "remove": "Entfernen"
+    },
+    "header": {
+        "account": "Konto",
+        "snapshot": "Snapshot",
+        "base": "Vergleichen mit",
+        "noBase": "kein früherer",
+        "language": "Sprache",
+        "darkTheme": "Zum dunklen Design wechseln",
+        "lightTheme": "Zum hellen Design wechseln",
+        "nav": "Listen",
+        "menu": "Listen und Snapshots",
+        "folderInput": "Ordner mit den Snapshots",
+        "filesInput": "Zip- oder Markierungsdateien"
+    },
+    "footer": {
+        "license": "MIT-Lizenz",
+        "disclaimer": "Nicht mit Instagram oder Meta verbunden",
+        "releases": "Was sich in jeder Version geändert hat",
+        "news": "Neuigkeiten"
+    },
+    "section": {
+        "situation": "Aktuell",
+        "changes": "Änderungen",
+        "manage": "Verwalten"
+    },
+    "welcome": {
+        "title": "Öffne deinen ersten Snapshot",
+        "step1": "Exportiere aus Instagram, im JSON-Format:",
+        "required": "Erforderlich: {{followers}}.",
+        "optional": "Optional: {{likes}}, {{comments}}, {{stories}} und, bei professionellen Konten, {{insights}}.",
+        "how": "Die {{guide}} erklärt, wie es geht und wozu die einzelnen Daten dienen.",
+        "followers": "Follower und Gefolgt",
+        "likes": "„Gefällt mir“-Angaben (Likes)",
+        "comments": "Kommentare",
+        "stories": "Story-Interaktionen (Story interactions)",
+        "insights": "Frühere Instagram-Insights (Past Instagram insights)",
+        "step2": "Lade die Zip-Datei auf dein Gerät herunter, ohne sie zu entpacken.",
+        "step3": "Klicke auf {{button}} und wähle die Zip-Datei aus.",
+        "guide": "Anleitung",
+        "privacy": "Du kannst die Zip-Dateien auch hierher ziehen. Der Browser spricht vielleicht von „Hochladen“: {{local}}.",
+        "local": "Die Dateien werden nur gelesen und bleiben auf deinem Gerät"
+    },
+    "guide": {
+        "title": "Anleitung"
+    },
+    "overview": {
+        "title": "Übersicht",
+        "followers": "Follower",
+        "following": "Gefolgt",
+        "unchanged": "unverändert",
+        "alerts": "Zu prüfen",
+        "compared": "Snapshot vom {{date}}, verglichen mit dem vom {{base}}.",
+        "single": "Snapshot vom {{date}}. Öffne einen weiteren, um zu sehen, wer dir nicht mehr folgt."
+    },
+    "alert": {
+        "whitelistLost_one": "{{count}} Konto auf der Whitelist folgt dir nicht mehr",
+        "whitelistLost_other": "{{count}} Konten auf der Whitelist folgen dir nicht mehr",
+        "lost_one": "{{count}} Konto folgt dir nicht mehr",
+        "lost_other": "{{count}} Konten folgen dir nicht mehr",
+        "todo_one": "{{count}} Konto, das dir nicht zurückfolgt, hat noch keine Markierung",
+        "todo_other": "{{count}} Konten, die dir nicht zurückfolgen, haben noch keine Markierung",
+        "pending_one": "{{count}} Markierung „Zu entfolgen“ muss geprüft werden",
+        "pending_other": "{{count}} Markierungen „Zu entfolgen“ müssen geprüft werden",
+        "done_one": "{{count}} Markierung „Zu entfolgen“ ist erledigt",
+        "done_other": "{{count}} Markierungen „Zu entfolgen“ sind erledigt",
+        "renames_one": "{{count}} mögliche Namensänderung zu bestätigen",
+        "renames_other": "{{count}} mögliche Namensänderungen zu bestätigen",
+        "unsaved_one": "{{count}} Änderung an den Markierungen zu exportieren",
+        "unsaved_other": "{{count}} Änderungen an den Markierungen zu exportieren"
+    },
+    "interactions": {
+        "likes_one": "{{count}} Like von dir",
+        "likes_other": "{{count}} Likes von dir",
+        "comments_one": "{{count}} Kommentar von dir",
+        "comments_other": "{{count}} Kommentare von dir"
+    },
+    "audience": {
+        "title": "Zielgruppe",
+        "help": "Alle deine Follower zusammen, laut Instagram. Zeitraum: {{period}}.",
+        "gained": "Folgen dir neu",
+        "lost": "Folgen dir nicht mehr",
+        "women": "Frauen",
+        "men": "Männer",
+        "ages": "Alter",
+        "cities": "Top-Städte",
+        "countries": "Top-Länder",
+        "note": "Zu denen, die dir nicht mehr folgen, zählen auch alle, die zwischen zwei Snapshots gekommen und wieder gegangen sind. Die Listen können sie nicht zeigen. Instagram nennt nur die Gesamtzahl, nicht die Namen.",
+        "empty": "Der Snapshot vom {{date}} enthält keine Insights zur Zielgruppe. Die {{guide}} erklärt, wie du sie mit exportierst.",
+        "guide": "Anleitung"
+    },
+    "trends": {
+        "title": "Entwicklung",
+        "help": "Snapshot vom {{date}}. Womit er verglichen wird, spielt hier keine Rolle.",
+        "notes": "Gut zu wissen",
+        "followBacks": "Wie lange es dauert, bis sie zurückfolgen",
+        "followBacksHelp": "Zeit zwischen deinem Folgen und ihrem, bei den Konten, die dir zurückgefolgt sind.",
+        "days": "Tage",
+        "accounts": "Konten",
+        "reached": "Gesamt",
+        "summary_one": "Von {{count}} Konto ist die Hälfte innerhalb von {{half}} zurückgefolgt und neun von zehn innerhalb von {{most}}.",
+        "summary_other": "Von {{count}} Konten ist die Hälfte innerhalb von {{half}} zurückgefolgt und neun von zehn innerhalb von {{most}}.",
+        "summaryMost_one": "Von {{count}} Konto sind mindestens neun von zehn innerhalb von {{most}} zurückgefolgt.",
+        "summaryMost_other": "Von {{count}} Konten sind mindestens neun von zehn innerhalb von {{most}} zurückgefolgt.",
+        "advice": "Bevor du entscheidest, dass jemand nicht zurückfolgt, kann sich eine Wartezeit von {{days}} lohnen. In „{{list}}“ kannst du sie unter „{{setting}}“ einstellen: Der Wert ist jetzt {{now}}.",
+        "openList": "„{{list}}“ öffnen",
+        "few_one": "Es gibt nur {{count}} Konto: zu wenig für einen Rat.",
+        "few_other": "Es gibt nur {{count}} Konten: zu wenige für einen Rat.",
+        "noFollowBacks": "Kein Konto ist dir zurückgefolgt, oder die Datumsangaben fehlen.",
+        "missing_one": "{{count}} Konto, dem du folgst, folgt dir nicht und wird hier nicht gezählt: Das Diagramm sagt nicht, wie wahrscheinlich es ist, dass jemand zurückfolgt.",
+        "missing_other": "{{count}} Konten, denen du folgst, folgen dir nicht und werden hier nicht gezählt: Das Diagramm sagt nicht, wie wahrscheinlich es ist, dass jemand zurückfolgt.",
+        "theyFirst_one": "{{count}} gegenseitiges Konto wird nicht gezählt, weil es dir zuerst gefolgt ist.",
+        "theyFirst_other": "{{count}} gegenseitige Konten werden nicht gezählt, weil sie dir zuerst gefolgt sind.",
+        "unknownOrder_one": "{{count}} gegenseitiges Konto wird nicht gezählt, weil sich aus den Datumsangaben nicht ergibt, wer zuerst gefolgt ist.",
+        "unknownOrder_other": "{{count}} gegenseitige Konten werden nicht gezählt, weil sich aus den Datumsangaben nicht ergibt, wer zuerst gefolgt ist.",
+        "recent": "Konten, denen du erst seit Kurzem folgst, können noch zurückfolgen: Sind es viele, dauert es in Wirklichkeit länger, als du hier siehst.",
+        "again": "Wenn einer von euch dem anderen entfolgt und später wieder gefolgt ist, zählt nur das letzte Datum.",
+        "newFollowers": "Neue Follower im Zeitverlauf",
+        "newFollowersHelp": "Seit wann dir die Konten folgen, die dir in diesem Snapshot folgen.",
+        "noFollowers": "Keine Follower mit Datum in diesem Snapshot.",
+        "period": "Gruppieren nach",
+        "week": "Woche",
+        "month": "Monat",
+        "chartHelp": "Neue Follower im Zeitverlauf: Mit den Pfeiltasten wechselst du zwischen den Zeiträumen",
+        "newCount_one": "{{count}} neuer Follower",
+        "newCount_other": "{{count}} neue Follower",
+        "partial": "unvollständig",
+        "partialHelp": "Unvollständiger Zeitraum: Der Snapshot ist vom {{date}}.",
+        "earlier_one": "{{count}} Follower folgt dir seit der Zeit vor dem {{date}} und ist nicht im Diagramm.",
+        "earlier_other": "{{count}} Follower folgen dir seit der Zeit vor dem {{date}} und sind nicht im Diagramm.",
+        "table": "Werte in einer Tabelle anzeigen",
+        "gone": "Wer dir gefolgt ist und dann nicht mehr, fehlt hier. Je älter ein Zeitraum ist, desto mehr fehlen: Das Wachstum kann also nur scheinbar sein.",
+        "unknownDate_one": "{{count}} Follower wird nicht gezählt, weil der Export kein Datum dafür enthält.",
+        "unknownDate_other": "{{count}} Follower werden nicht gezählt, weil der Export kein Datum dafür enthält."
+    },
+    "notFollowingBack": {
+        "title": "Folgen nicht zurück",
+        "help": "Konten, denen du folgst und die dir nicht folgen.",
+        "date": "Du folgst seit {{date}}"
+    },
+    "fans": {
+        "title": "Nur sie folgen dir",
+        "help": "Follower, denen du nicht folgst.",
+        "date": "Folgt dir seit {{date}}"
+    },
+    "mutuals": {
+        "title": "Gegenseitig",
+        "help": "Ihr folgt euch gegenseitig.",
+        "date": "Du folgst seit {{date}}"
+    },
+    "pendingRequests": {
+        "title": "Offene Anfragen",
+        "help": "Anfragen, die du gesendet hast und die noch nicht angenommen wurden.",
+        "date": "Anfrage vom {{date}}"
+    },
+    "lostFollowers": {
+        "title": "Folgen nicht mehr",
+        "help": "Sie sind dir im früheren Snapshot gefolgt und tun es nicht mehr. Hier können auch Konten stehen, die deaktiviert wurden oder die du entfernt hast.",
+        "date": "Folgte dir seit {{date}}"
+    },
+    "newFollowers": {
+        "title": "Neue Follower",
+        "help": "Sie sind dir im früheren Snapshot noch nicht gefolgt.",
+        "date": "Folgt dir seit {{date}}"
+    },
+    "returnedFollowers": {
+        "title": "Folgen dir wieder",
+        "help": "Zwischen den beiden Snapshots sind sie dir entfolgt und dann wieder gefolgt.",
+        "date": "Folgt dir wieder seit {{date}}"
+    },
+    "stoppedFollowing": {
+        "title": "Du folgst nicht mehr",
+        "help": "Du bist ihnen im früheren Snapshot gefolgt und tust es nicht mehr.",
+        "date": "Du folgtest seit {{date}}"
+    },
+    "newFollowing": {
+        "title": "Du folgst neu",
+        "help": "Du bist ihnen im früheren Snapshot noch nicht gefolgt.",
+        "date": "Du folgst seit {{date}}"
+    },
+    "markers": {
+        "title": "Markierungen",
+        "help": "Sie gelten nur in dieser App und ändern nichts auf Instagram. „Zu entfolgen“ wird bei jedem neuen Snapshot geprüft.",
+        "date": "Markiert am {{date}}",
+        "of": "Markierungen für @{{username}}",
+        "unsaved_one": "{{count}} Änderung noch nicht exportiert",
+        "unsaved_other": "{{count}} Änderungen noch nicht exportiert",
+        "saved": "Alle Änderungen wurden exportiert"
+    },
+    "clear": {
+        "button": "Alle entfernen",
+        "title": "Alle Markierungen und Notizen gehen verloren",
+        "text": "Du bist dabei, alles zu entfernen, was du für @{{account}} markiert hast, in allen Listen:",
+        "markers_one": "{{count}} Markierung",
+        "markers_other": "{{count}} Markierungen",
+        "notes_one": "{{count}} Notiz",
+        "notes_other": "{{count}} Notizen",
+        "files": "Eine früher exportierte Markierungsdatei zu öffnen, bringt sie nicht zurück.",
+        "undo": "Rückgängig machen kannst du das nur direkt danach, über die Meldung, die dann erscheint. Ist die Meldung weg oder die Seite geschlossen, sind sie endgültig verloren.",
+        "cancel": "Behalten",
+        "confirm": "Alle Markierungen und Notizen entfernen",
+        "done": "Alle Markierungen und Notizen von @{{account}} wurden entfernt.",
+        "undone": "Die Markierungen und Notizen von @{{account}} sind wieder da."
+    },
+    "status": {
+        "all": "Alle",
+        "todo": "Ohne Markierung",
+        "whitelist": "Whitelist",
+        "unfollow": "Zu entfolgen",
+        "later": "Später",
+        "deactivated": "Deaktiviert"
+    },
+    "check": {
+        "waiting": "wartet auf den nächsten Snapshot",
+        "pending": "du folgst noch",
+        "refollowed": "erledigt, dann wieder gefolgt",
+        "renamed": "hat vielleicht den Namen geändert",
+        "unfollowed": "erledigt",
+        "vanished": "Konto verschwunden",
+        "unknown": "du folgst nicht mehr"
+    },
+    "gone": {
+        "unfollowed": "von dir entfolgt",
+        "vanished": "Konto verschwunden",
+        "unknown": "Grund nicht verfügbar"
+    },
+    "badge": {
+        "deleted": "gelöschtes Konto",
+        "maybeVanished": "Konto vielleicht verschwunden",
+        "closeFriends": "enge Freunde",
+        "favorites": "Favoriten"
+    },
+    "note": {
+        "label": "Notiz zu @{{username}}",
+        "edit": "Notiz bearbeiten",
+        "present": "Notiz vorhanden",
+        "saved": "Notiz zu @{{username}} gespeichert."
+    },
+    "list": {
+        "count_one": "{{count}} Konto",
+        "count_other": "{{count}} Konten",
+        "countOf_one": "{{shown}} von {{count}} Konto",
+        "countOf_other": "{{shown}} von {{count}} Konten",
+        "recent_one": "({{count}} ausgeblendet: Du folgst seit weniger als {{days}})",
+        "recent_other": "({{count}} ausgeblendet: Du folgst seit weniger als {{days}})",
+        "days_one": "{{count}} Tag",
+        "days_other": "{{count}} Tagen",
+        "showRecent": "Auch diese anzeigen",
+        "search": "Benutzernamen suchen",
+        "sort": "Sortieren nach",
+        "filter": "Nach Markierung filtern",
+        "minDays": "Mindestens so viele Tage gefolgt",
+        "more": "{{count}} weitere anzeigen",
+        "noMatch": "Kein Konto passt zu diesen Filtern.",
+        "empty": "Keine Konten in dieser Liste."
+    },
+    "csv": {
+        "export": "CSV exportieren",
+        "help": "Alle Konten, die zu Suche und Filtern passen, auch die noch nicht angezeigten",
+        "username": "Benutzername",
+        "profile": "Profil",
+        "followedOn": "Gefolgt am",
+        "requestedOn": "Angefragt am",
+        "markedOn": "Markiert am",
+        "marker": "Markierung",
+        "note": "Notiz",
+        "exported_one": "{{count}} Konto in {{file}} exportiert.",
+        "exported_other": "{{count}} Konten in {{file}} exportiert."
+    },
+    "bulk": {
+        "select": "@{{username}} auswählen",
+        "selectAll": "Alle auswählen ({{shown}})",
+        "notShown_one": "({{count}} noch nicht angezeigt)",
+        "notShown_other": "({{count}} noch nicht angezeigt)",
+        "selected_one": "{{count}} Konto ausgewählt",
+        "selected_other": "{{count}} Konten ausgewählt",
+        "outside_one": "({{count}} gerade nicht in der Liste sichtbar)",
+        "outside_other": "({{count}} gerade nicht in der Liste sichtbar)",
+        "close_one": "({{count}} gehört zu deinen engen Freunden oder Favoriten)",
+        "close_other": "({{count}} gehören zu deinen engen Freunden oder Favoriten)",
+        "actions": "Markierungen für die ausgewählten Konten",
+        "unmark": "Markierung entfernen",
+        "deselect": "Auswahl aufheben",
+        "marked_one": "{{count}} Konto als „{{marker}}“ markiert.",
+        "marked_other": "{{count}} Konten als „{{marker}}“ markiert.",
+        "unmarked_one": "Markierung von {{count}} Konto entfernt.",
+        "unmarked_other": "Markierung von {{count}} Konten entfernt.",
+        "replaced_one": "{{count}} hatte eine andere Markierung, die ersetzt wurde.",
+        "replaced_other": "{{count}} hatten eine andere Markierung, die ersetzt wurde.",
+        "same_one": "{{count}} hatte diese Markierung schon.",
+        "same_other": "{{count}} hatten diese Markierung schon.",
+        "undone_one": "Änderung für {{count}} Konto rückgängig gemacht.",
+        "undone_other": "Änderung für {{count}} Konten rückgängig gemacht."
+    },
+    "history": {
+        "open": "Verlauf dieses Kontos anzeigen",
+        "profile": "@{{username}} auf Instagram öffnen",
+        "instagram": "Auf Instagram öffnen",
+        "title": "Verlauf",
+        "empty": "Dieses Konto ist in keinem deiner Snapshots.",
+        "basis_one": "Auf Basis von {{count}} Snapshot.",
+        "basis_other": "Auf Basis von {{count}} Snapshots.",
+        "help": "Ist der genaue Tag nicht bekannt, siehst du die beiden Snapshots, zwischen denen es passiert ist. Was zwischen zwei Snapshots begonnen und geendet hat, ist nicht zu sehen.",
+        "between": "Zwischen dem {{from}} und dem {{to}}",
+        "by": "Spätestens am {{date}}",
+        "toConfirm": "zu bestätigen",
+        "requested": "Du hast eine Anfrage gesendet",
+        "renamed": "Benutzername von @{{from}} zu @{{to}} geändert",
+        "followers": {
+            "yes": "Folgt dir",
+            "no": "Folgt dir nicht",
+            "started": "Folgt dir seitdem",
+            "restarted": "Folgt dir wieder",
+            "stopped": "Folgt dir nicht mehr",
+            "missing": "Aus deinen Followern verschwunden",
+            "reappeared": "Mit demselben Datum wieder unter deinen Followern: Das Konto war wahrscheinlich deaktiviert"
+        },
+        "following": {
+            "yes": "Du folgst",
+            "no": "Du folgst nicht",
+            "started": "Du folgst seitdem",
+            "restarted": "Du folgst wieder",
+            "stopped": "Du folgst nicht mehr",
+            "missing": "Aus den Konten verschwunden, denen du folgst",
+            "reappeared": "Mit demselben Datum wieder unter den Konten, denen du folgst: Das Konto war wahrscheinlich deaktiviert"
+        }
+    },
+    "sort": {
+        "newest": "Neueste zuerst",
+        "oldest": "Älteste zuerst",
+        "name": "A-Z",
+        "interactions": "Meiste Interaktionen"
+    },
+    "renames": {
+        "title": "Namensänderungen",
+        "help": "Ein verschwundener und ein neuer Benutzername haben auf die Sekunde genau dasselbe Datum: Höchstwahrscheinlich ist es dasselbe Konto. Solange du das nicht ausschließt, zählen sie weder als verloren noch als neu.",
+        "seen": "Gesehen im Snapshot vom {{date}}",
+        "confirm": "Bestätigen",
+        "reject": "Nicht dasselbe",
+        "reset": "Auswahl zurücknehmen",
+        "confirmed": "bestätigt",
+        "rejected": "nicht dasselbe Konto",
+        "confirmDone": "Bestätigt: Eine vorhandene Markierung gilt jetzt für den neuen Benutzernamen.",
+        "rejectDone": "Die beiden Benutzernamen gelten jetzt als verschiedene Konten.",
+        "resetDone": "Auswahl zurückgenommen.",
+        "empty": "Keine Namensänderungen gefunden."
+    },
+    "snapshots": {
+        "title": "Snapshots",
+        "help": "Bewahre die Zip-Dateien auf, die du von Instagram heruntergeladen hast: Wenn der Browser seine Daten löscht, öffne sie einfach noch einmal.",
+        "date": "Datum",
+        "file": "Datei",
+        "remove": "Snapshot vom {{date}} entfernen",
+        "removed": "Snapshot vom {{date}} entfernt.",
+        "confirmRemove": "Den Snapshot vom {{date}} aus der App entfernen?\n\nDie Zip-Datei auf deinem Gerät bleibt unberührt: Wenn du sie wieder öffnest, ist der Snapshot wieder da."
+    },
+    "removeAll": {
+        "button": "Alle entfernen",
+        "title": "Alle Snapshots werden aus der App entfernt",
+        "text_one": "Du bist dabei, {{count}} Snapshot von @{{account}} aus den in diesem Browser gespeicherten Daten zu entfernen.",
+        "text_other": "Du bist dabei, {{count}} Snapshots von @{{account}} aus den in diesem Browser gespeicherten Daten zu entfernen.",
+        "files": "Die Zip-Dateien auf deinem Gerät bleiben unberührt: Wenn du sie wieder öffnest, sind die Snapshots wieder da.",
+        "markers": "Markierungen und Notizen bleiben gespeichert: Du findest sie wieder, sobald du einen Snapshot dieses Kontos öffnest.",
+        "undo": "Du kannst das direkt danach rückgängig machen, über die Meldung, die dann erscheint.",
+        "cancel": "Behalten",
+        "confirm": "Alle Snapshots entfernen",
+        "done": "Alle Snapshots von @{{account}} wurden entfernt.",
+        "undone": "Die Snapshots von @{{account}} sind wieder da."
+    },
+    "import": {
+        "added_one": "{{count}} neuer Snapshot gelesen.",
+        "added_other": "{{count}} neue Snapshots gelesen.",
+        "known_one": "{{count}} Snapshot war schon da.",
+        "known_other": "{{count}} Snapshots waren schon da.",
+        "markers": "Aus der Markierungsdatei gelesene Änderungen: {{count}}.",
+        "markersKnown": "Die Markierungen waren schon aktuell.",
+        "ignored_one": "{{count}} Zip-Datei ignoriert, weil ihr Name nicht mit „instagram-“ beginnt.",
+        "ignored_other": "{{count}} Zip-Dateien ignoriert, weil ihre Namen nicht mit „instagram-“ beginnen.",
+        "nothing": "Keine Snapshots gefunden. Benötigt werden die von Instagram heruntergeladenen Zip-Dateien.",
+        "skipped_one": "{{file}}: {{count}} Eintrag konnte nicht gelesen werden.",
+        "skipped_other": "{{file}}: {{count}} Einträge konnten nicht gelesen werden.",
+        "notMarkers": "{{file}} ist keine Markierungsdatei. Bei Exporten öffne direkt die Zip-Datei.",
+        "notSupported": "{{file}} ist weder eine Zip- noch eine Markierungsdatei."
+    },
+    "error": {
+        "unknownList": "{{file}} enthält eine Liste in einem unbekannten Format.",
+        "tooLarge": "{{file}} ist zu groß: Exportiere nur die Daten, die in der Anleitung stehen.",
+        "badZip": "{{file}} ist keine lesbare Zip-Datei: Versuche, sie noch einmal herunterzuladen.",
+        "badJson": "{{file}} enthält eine beschädigte Datei ({{entry}}).",
+        "html": "{{file}} ist ein Export im HTML-Format, das die App nicht liest: Exportiere noch einmal und wähle JSON als Format.",
+        "noLists": "{{file}} enthält die Listen der Follower und der gefolgten Konten nicht: Exportiere noch einmal und wähle auch „Follower und Gefolgt“ aus, das erforderlich ist.",
+        "newerMarkers": "{{file}} wurde mit einer neueren Version der App erstellt.",
+        "generic": "{{file}}: Lesen oder Speichern nicht möglich."
+    },
+    "notice": {
+        "reading": "Dateien werden gelesen…",
+        "undone": "Änderung für @{{username}} rückgängig gemacht.",
+        "marked": "@{{username}}: „{{marker}}“.",
+        "unmarked": "Markierung „{{marker}}“ von @{{username}} entfernt.",
+        "exported": "Markierungsdatei erstellt: Bewahre sie zusammen mit den Zip-Dateien auf, die du von Instagram heruntergeladen hast.",
+        "failure": "Etwas ist schiefgelaufen: {{message}}",
+        "notPersistent": "Der Browser erlaubt es nicht, Daten zu speichern: Snapshots und Markierungen gehen verloren, wenn du die Seite schließt. Exportiere die Markierungen, bevor du gehst."
+    }
+}

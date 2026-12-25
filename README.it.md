@@ -25,7 +25,7 @@ Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip
 - **Marcatori:** whitelist, da unfolloware, più tardi, disattivato e una nota libera. "Da unfolloware" viene controllato a ogni nuovo snapshot e l'app ti avvisa se un account in whitelist smette di seguirti. Puoi selezionare più account, o tutti quelli che corrispondono a ricerca e filtri, e marcarli insieme.
 - **Esportazione in CSV:** ogni elenco si può salvare in un file per Excel e altri fogli di calcolo, con link al profilo, data, marcatore e nota. Contiene tutti gli account che corrispondono a ricerca e filtri.
 - **Cambi di nome:** l'app li propone; se confermi, il marcatore passa al nuovo nome.
-- **Lingue:** inglese, italiano, spagnolo e portoghese brasiliano. Di norma l'app segue il browser, oppure puoi forzarne una dal menu. I testi in italiano sono di Mirko Pagliai, l'autore; quelli in spagnolo e portoghese sono tradotti da Claude, un'intelligenza artificiale. Se trovi errori o incongruenze, vedi [Segnalazioni e proposte](#segnalazioni-e-proposte).
+- **Lingue:** inglese, italiano, spagnolo, portoghese brasiliano, tedesco e francese. Di norma l'app segue il browser, oppure puoi forzarne una dal menu. I testi in italiano sono di Mirko Pagliai, l'autore; quelli in spagnolo, portoghese, tedesco e francese sono tradotti da Claude, un'intelligenza artificiale. Se trovi errori o incongruenze, vedi [Segnalazioni e proposte](#segnalazioni-e-proposte).
 - **Tema chiaro e scuro:** quello del sistema, oppure quello che scegli.
 
 ![Account che non ricambiano, con dati inventati](docs/screenshot-list-it.png)
