@@ -17,6 +17,22 @@ test('every file used by index.html is bundled', () => {
     files.forEach((name) => assert.ok(fs.existsSync(path.join(root, name)), name));
 });
 
+test('the preview of the link has an image of the declared size', () => {
+    const contentOf = (property) => read('index.html').match(new RegExp('<meta property="' + property + '" content="([^"]+)"'))[1];
+    const site = contentOf('og:url');
+    const address = contentOf('og:image');
+
+    assert.ok(address.startsWith(site), address);
+
+    // Width and height are in the header of every PNG file.
+    const image = fs.readFileSync(path.join(root, address.slice(site.length)));
+
+    assert.equal(image.readUInt32BE(16), Number(contentOf('og:image:width')));
+    assert.equal(image.readUInt32BE(20), Number(contentOf('og:image:height')));
+    // WhatsApp asks for less than 600 KB.
+    assert.ok(image.length < 600 * 1024, String(image.length));
+});
+
 test('the preloaded font has the same address as in the styles', () => {
     const [, address] = read('lib/bootstrap-icons/bootstrap-icons.min.css').match(/url\("([^"]+\.woff2[^"]*)"\)/);
 
