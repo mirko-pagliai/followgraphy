@@ -377,7 +377,7 @@
         "undone": "Change undone for @{{username}}.",
         "marked": "@{{username}}: \"{{marker}}\".",
         "unmarked": "Marker \"{{marker}}\" removed from @{{username}}.",
-        "exported": "Markers file created: move it to the \"snapshots\" folder, next to the zips.",
+        "exported": "Markers file created: keep it together with the zips you downloaded from Instagram.",
         "failure": "Something went wrong: {{message}}",
         "notPersistent": "The browser does not allow saving data: snapshots and markers will be lost when you close the page. Export the markers before leaving."
     }

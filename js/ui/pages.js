@@ -9,7 +9,7 @@
     const { state, accountSnapshots, loaded, compute, checkOf, matchesFilter } = App.page;
     const { ROW_CLASS, ICONS, formatOf, dayLabel, el, icon, button, badge, heading, isDeleted } = App.elements;
     const { notify, reportFailure } = App.notices;
-    const { go } = App.navigation;
+    const { go, opensView } = App.navigation;
     const { CHECK_TONES, confirmClearMarkers } = App.marking;
     const { renderList } = App.list;
     const { exportMarkers, removeSnapshot, confirmRemoveSnapshots } = App.files;
@@ -26,7 +26,7 @@
 
     /** @type {PagesModule['renderWelcome']} */
     function renderWelcome($main) {
-        const $guide = el('a', '', t('welcome.guide')).attr('href', '#guide');
+        const $guide = opensView(el('a', '', t('welcome.guide')).attr('href', '#guide'), 'guide');
         const $steps = el('ol', 'mb-4').append(
             el('li', 'mb-2').append(withElements('welcome.step1', { guide: $guide })),
             el('li', 'mb-2', t('welcome.step2')),

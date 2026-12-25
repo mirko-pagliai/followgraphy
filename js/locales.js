@@ -304,7 +304,7 @@
         "notice.undone": "Change undone for @{{username}}.",
         "notice.marked": "@{{username}}: \"{{marker}}\".",
         "notice.unmarked": "Marker \"{{marker}}\" removed from @{{username}}.",
-        "notice.exported": "Markers file created: move it to the \"snapshots\" folder, next to the zips.",
+        "notice.exported": "Markers file created: keep it together with the zips you downloaded from Instagram.",
         "notice.failure": "Something went wrong: {{message}}",
         "notice.notPersistent": "The browser does not allow saving data: snapshots and markers will be lost when you close the page. Export the markers before leaving."
     });
@@ -611,7 +611,7 @@
         "notice.undone": "Modifica annullata per @{{username}}.",
         "notice.marked": "@{{username}}: \"{{marker}}\".",
         "notice.unmarked": "Marcatore \"{{marker}}\" tolto da @{{username}}.",
-        "notice.exported": "File dei marcatori creato: spostalo nella cartella \"snapshots\", accanto agli zip.",
+        "notice.exported": "File dei marcatori creato: conservalo insieme agli zip scaricati da Instagram.",
         "notice.failure": "Operazione non riuscita: {{message}}",
         "notice.notPersistent": "Il browser non permette di salvare i dati: snapshot e marcatori andranno persi alla chiusura. Esporta i marcatori prima di uscire."
     });

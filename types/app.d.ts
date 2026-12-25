@@ -430,6 +430,7 @@ interface NavigationModule {
     /** Draws the view named in the address, after it changed. */
     openAddress(): void;
     go(view: View): void;
+    opensView($link: JQuery, view: View): JQuery;
 }
 
 interface MarkingModule {

@@ -4,6 +4,8 @@
 
 - The README explains how to use the app online, or download a copy that also works offline.
 - All the snapshots of an account can be removed at once, with an undo. Markers and the zips on your device stay.
+- After exporting the markers, the message says to keep the file with your zips, without naming a folder that only the downloaded copy has.
+- The guide always opens from its link on the first page.
 
 ## 1.0.0-beta1
 

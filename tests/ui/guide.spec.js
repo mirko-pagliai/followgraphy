@@ -61,6 +61,19 @@ test('follows the language of the app', async ({ app, page }) => {
     await expect(title(app, 'Carica il tuo primo snapshot')).toBeVisible();
 });
 
+test('opens even when the page is drawn again right after the click', async ({ app, page }) => {
+    // Both in the same task, before the browser announces the new address.
+    await page.evaluate(() => {
+        const language = document.querySelector('#language');
+
+        document.querySelector('#main a[href="#guide"]').click();
+        language.value = 'it';
+        language.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await expect(title(app, 'Guida')).toBeVisible();
+    await expect(page).toHaveURL(/#guide$/);
+});
+
 test('the version leads to the releases', async ({ page, app }) => {
     await expect(app.main).not.toBeEmpty();
     await expect(page.getByRole('link', { name: /^FollowGraphy \d/ })).toHaveAttribute('href', 'https://github.com/mirko-pagliai/followgraphy/releases');

@@ -7,7 +7,7 @@
     const { AUTO, PAGE_SIZE, state, compute } = App.page;
     const { el } = App.elements;
     const { reportFailure } = App.notices;
-    const { viewInAddress, setView, toggleMenu, showSection, openAddress, go } = App.navigation;
+    const { viewInAddress, setView, toggleMenu, showSection, openAddress, opensView } = App.navigation;
     const { importFiles } = App.files;
     const { useLanguage, renderTheme, renderLanguage, render } = App.layout;
 
@@ -51,13 +51,7 @@
         pick('#folder-input', true);
         pick('#files-input', false);
 
-        // The link also works on its own, for example to open the app in a new tab.
-        $('#home').on('click', (/** @type {JQuery.ClickEvent} */ event) => {
-            if (!event.ctrlKey && !event.metaKey && !event.shiftKey) {
-                event.preventDefault();
-                go('overview');
-            }
-        });
+        opensView($('#home'), 'overview');
         window.addEventListener('languagechange', () => {
             useLanguage(state.language);
             render();

@@ -377,7 +377,7 @@
         "undone": "Modifica annullata per @{{username}}.",
         "marked": "@{{username}}: \"{{marker}}\".",
         "unmarked": "Marcatore \"{{marker}}\" tolto da @{{username}}.",
-        "exported": "File dei marcatori creato: spostalo nella cartella \"snapshots\", accanto agli zip.",
+        "exported": "File dei marcatori creato: conservalo insieme agli zip scaricati da Instagram.",
         "failure": "Operazione non riuscita: {{message}}",
         "notPersistent": "Il browser non permette di salvare i dati: snapshot e marcatori andranno persi alla chiusura. Esporta i marcatori prima di uscire."
     }
