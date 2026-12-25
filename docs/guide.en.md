@@ -30,7 +30,7 @@ From a computer, in the browser:
 6. Choose **Format** and select **JSON**.
 7. Press **Start export**. When the export is ready, you will get an email and find the archive to download in the same section.
 
-   ![Confirm your export, with Followers and following, All time and JSON](../img/guide/confirm-export.png)
+   ![Confirm your export, with the chosen entries, All time and JSON](../img/guide/confirm-export.png)
 
 8. Download the zip archive to your device, without unzipping it.
 9. Press **Open files** and select the zip.

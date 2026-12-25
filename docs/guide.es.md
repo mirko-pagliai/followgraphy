@@ -32,7 +32,7 @@ Desde una computadora, en el navegador:
 6. Elige **Formato** y selecciona **JSON**.
 7. Pulsa **Iniciar exportación**. Cuando la exportación esté lista, recibirás un correo y encontrarás el archivo para descargar en la misma sección.
 
-   ![Confirmación de la exportación, con Seguidores y seguidos, Desde el principio y JSON (Instagram en inglés)](../img/guide/confirm-export.png)
+   ![Confirmación de la exportación, con los datos elegidos, Desde el principio y JSON (Instagram en inglés)](../img/guide/confirm-export.png)
 
 8. Descarga el archivo zip en tu dispositivo, sin descomprimirlo.
 9. Pulsa **Abrir archivos** y selecciona el zip.
