@@ -8,6 +8,7 @@
 - The guide opens in a new tab from its link on the first page, so that the steps stay in sight.
 - File names are in italics in every message, in the list of snapshots and in the guide.
 - "Open files" and "Open folder" replace "Add files" and "Load folder": nothing was ever uploaded, and now the words say so too.
+- Clearer icons for pending requests, accounts that followed you again, deactivated accounts and the "Open files" button.
 
 ## 1.0.0-beta1
 
