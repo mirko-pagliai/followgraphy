@@ -4,6 +4,7 @@
 
 - The first page says what the app does, and so does the title of the browser tab, in every language. Search engines can read both.
 - On the website each language has its own address, such as `it.html`, so that search engines can find it. Links to all of them are at the bottom of the page.
+- The README is also in Spanish, Brazilian Portuguese, German and French, translated by Claude, an AI. Corrections are welcome.
 
 ## 1.0.0-beta4
 

@@ -1,6 +1,6 @@
 # <img src="img/icon.svg" width="40" height="40" alt="" align="absmiddle"> FollowGraphy
 
-*[Read in English](README.md)*
+[English](README.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip di "Esporta le tue informazioni".
 

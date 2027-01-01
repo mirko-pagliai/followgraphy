@@ -83,6 +83,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `tools/build-locales.js` | Checks the translations and writes `js/locales.js` |
 | `js/locales.js` | Generated translations, the ones the app loads: do not edit |
 | `tools/build-site.js` | Writes the pages of the website for each language, such as `it.html`, at every release |
+| `README.*.md` | Translations of the README, one file per language |
 | `docs/guide.*.md` | The guide shown in the app, one file per language |
 | `img/guide/` | Images of the guide |
 | `tools/build-guide.js` | Checks the guide and writes `js/guide.js` |
@@ -170,6 +171,8 @@ Translate only the texts, not their names on the left, and keep the parts in dou
 Texts that depend on a number have one entry for each plural form, such as `account_one` and `account_other`. Use the forms [your language needs](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html), adding or removing `_zero`, `_one`, `_two`, `_few` and `_many`; `_other` is always required.
 
 The tests also check that `js/locales.js` is up to date and that every text used in the code exists in `en.json`.
+
+The README is translated too, in `README.*.md`. When you change `README.md`, change the others as well. A new language also goes in the line of links at the top of each of them.
 
 ## Pages of the website
 

@@ -1,6 +1,6 @@
 # <img src="img/icon.svg" width="40" height="40" alt="" align="absmiddle"> FollowGraphy
 
-*[Leggi in italiano](README.it.md)*
+**English** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 See how your Instagram followers change over time, using the zip files you get from Instagram's "Export your information".
 
