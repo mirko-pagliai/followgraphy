@@ -37,6 +37,12 @@
         "changes": "Changements",
         "manage": "Gestion"
     },
+    "app": {
+        "title": "{{name}} : vos followers Instagram au fil du temps",
+        "about": "Découvrez qui ne vous suit plus sur Instagram, qui ne vous suit pas en retour et comment vos followers évoluent au fil du temps. Gratuit et sans votre mot de passe : {{name}} lit uniquement les fichiers que vous exportez depuis Instagram.",
+        "summary": "Gratuit et privé : découvrez qui ne vous suit plus. Vos données restent sur votre appareil.",
+        "noscript": "Cette app a besoin de JavaScript."
+    },
     "welcome": {
         "title": "Ouvrez votre premier instantané",
         "step1": "Exportez depuis Instagram, au format JSON :",

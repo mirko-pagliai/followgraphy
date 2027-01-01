@@ -44,6 +44,7 @@
         );
 
         $main.append(el('section', 'welcome mx-auto my-4').append(
+            el('p', 'lead mb-4', t('app.about', { name: App.name })),
             el('h2', 'h3 mb-3', t('welcome.title')),
             $steps,
             button(t('action.openFiles'), 'btn btn-primary', 'file-earmark-zip').on('click', () => $('#files-input').trigger('click')),

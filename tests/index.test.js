@@ -4,6 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { readLocales } = require('../tools/build-locales.js');
+const { translate } = require('../tools/build-site.js');
 
 const root = path.join(__dirname, '..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
@@ -17,8 +19,15 @@ test('every file used by index.html is bundled', () => {
     files.forEach((name) => assert.ok(fs.existsSync(path.join(root, name)), name));
 });
 
+test('the texts in index.html are the English ones of the app', () => {
+    const { messages } = readLocales().find(({ code }) => code === 'en');
+    const page = read('index.html');
+
+    assert.equal(translate(page, messages), page);
+});
+
 test('the preview of the link has an image of the declared size', () => {
-    const contentOf = (property) => read('index.html').match(new RegExp('<meta property="' + property + '" content="([^"]+)"'))[1];
+    const contentOf = (property) => read('index.html').match(new RegExp('<meta property="' + property + '"[^>]* content="([^"]+)"'))[1];
     const site = contentOf('og:url');
     const address = contentOf('og:image');
 

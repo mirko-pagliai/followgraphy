@@ -37,6 +37,12 @@
         "changes": "Mudanças",
         "manage": "Gerenciar"
     },
+    "app": {
+        "title": "{{name}}: seus seguidores do Instagram ao longo do tempo",
+        "about": "Descubra quem deixou de seguir você no Instagram, quem não segue você de volta e como seus seguidores mudam com o tempo. Grátis e sem a sua senha: o {{name}} só lê os arquivos que você exporta do Instagram.",
+        "summary": "Grátis e privado: descubra quem deixou de seguir você. Seus dados não saem do seu dispositivo.",
+        "noscript": "Este app precisa de JavaScript."
+    },
     "welcome": {
         "title": "Abra seu primeiro snapshot",
         "step1": "Exporte do Instagram, em formato JSON:",

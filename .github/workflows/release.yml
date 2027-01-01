@@ -1,7 +1,8 @@
 name: Release
 
 # When a release is published on GitHub, writes its description from CHANGELOG.md,
-# attaches the zip of the app to it and puts the same files online with GitHub Pages.
+# attaches the zip of the app to it and puts the same files online with GitHub Pages,
+# with one page for each language.
 # Pushes to main change nothing.
 on:
   release:
@@ -42,6 +43,10 @@ jobs:
         run: |
           mkdir -p build/followgraphy
           cp -r index.html css img js lib snapshots LICENSE CHANGELOG.md build/followgraphy/
+      - name: Add the pages of each language to the site
+        run: |
+          cp -r build/followgraphy build/site
+          node tools/build-site.js build/site
       - name: Write the description of the release and attach the zip
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,7 +57,7 @@ jobs:
           gh release upload "$TAG" "build/followgraphy-$TAG.zip" --clobber
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: build/followgraphy
+          path: build/site
 
   deploy:
     needs: package

@@ -34,7 +34,7 @@ Mostra come cambiano nel tempo i tuoi follower di Instagram, a partire dagli zip
 
 ## Per iniziare
 
-**Apri [*FollowGraphy*](https://mirko-pagliai.github.io/followgraphy/)** e segui i passi sulla pagina. La [guida](docs/guide.it.md), che trovi anche lì, mostra come esportare i dati da Instagram. **Scegli il formato JSON:** è l'unico che l'app legge.
+**Apri [*FollowGraphy*](https://mirko-pagliai.github.io/followgraphy/it.html)** e segui i passi sulla pagina. La [guida](docs/guide.it.md), che trovi anche lì, mostra come esportare i dati da Instagram. **Scegli il formato JSON:** è l'unico che l'app legge.
 
 L'unica voce obbligatoria dell'esportazione è **Follower e persone/Pagine seguite**. Le altre sono [facoltative](docs/guide.it.md#apri-il-tuo-primo-snapshot): se mancano, semplicemente non vedi le parti che dipendono da loro.
 

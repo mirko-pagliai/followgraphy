@@ -37,6 +37,12 @@
         "changes": "Cambiamenti",
         "manage": "Gestione"
     },
+    "app": {
+        "title": "{{name}}: i tuoi follower di Instagram nel tempo",
+        "about": "Scopri chi ha smesso di seguirti su Instagram, chi non ricambia e come cambiano i tuoi follower nel tempo. Gratis e senza la tua password: {{name}} legge solo i file che esporti da Instagram.",
+        "summary": "Gratis e privata: scopri chi ha smesso di seguirti. I dati restano sul tuo dispositivo.",
+        "noscript": "Questa app ha bisogno di JavaScript."
+    },
     "welcome": {
         "title": "Apri il tuo primo snapshot",
         "step1": "Esporta da Instagram, in formato JSON:",

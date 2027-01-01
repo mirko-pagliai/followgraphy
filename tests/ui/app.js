@@ -28,7 +28,8 @@ class AppPage {
     }
 
     async ready() {
-        await base.expect(this.main).not.toBeEmpty();
+        // Until the app starts, the page only has a description without headings.
+        await base.expect(this.main.getByRole('heading').first()).toBeVisible();
     }
 
     async reload() {
@@ -114,4 +115,4 @@ const test = base.test.extend({
     }
 });
 
-module.exports = { test, expect: base.expect, AppPage };
+module.exports = { test, expect: base.expect, AppPage, APP_URL };

@@ -37,6 +37,12 @@
         "changes": "Änderungen",
         "manage": "Verwalten"
     },
+    "app": {
+        "title": "{{name}}: deine Instagram-Follower im Zeitverlauf",
+        "about": "Finde heraus, wer dir auf Instagram entfolgt ist, wer dir nicht zurückfolgt und wie sich deine Follower mit der Zeit verändern. Kostenlos und ohne dein Passwort: {{name}} liest nur die Dateien, die du aus Instagram exportierst.",
+        "summary": "Kostenlos und privat: Finde heraus, wer dir entfolgt ist. Deine Daten bleiben auf deinem Gerät.",
+        "noscript": "Diese App benötigt JavaScript."
+    },
     "welcome": {
         "title": "Öffne deinen ersten Snapshot",
         "step1": "Exportiere aus Instagram, im JSON-Format:",

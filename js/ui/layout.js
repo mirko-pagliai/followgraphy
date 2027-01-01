@@ -116,15 +116,17 @@
     }
 
     /**
-     * A given language, or the one preferred in the browser.
+     * A given language, or the one of the page on the website, such as it.html, or the
+     * one preferred in the browser.
      *
      * @type {LayoutModule['useLanguage']}
      */
     function useLanguage(choice) {
         const isKnown = App.i18n.available().some((item) => item.code === choice);
+        const { pageLanguage } = document.documentElement.dataset;
 
         state.language = isKnown ? choice : AUTO;
-        App.i18n.use(isKnown ? choice : App.i18n.detect(navigator.languages), navigator.languages);
+        App.i18n.use(isKnown ? choice : pageLanguage || App.i18n.detect(navigator.languages), navigator.languages);
     }
 
     /**
@@ -151,7 +153,7 @@
         $('#app-version').attr('title', t('footer.releases'));
         renderTheme();
         $('[data-i18n]').each((/** @type {number} */ index, /** @type {HTMLElement} */ element) => {
-            element.textContent = t(element.dataset.i18n || '');
+            element.textContent = t(element.dataset.i18n || '', { name: App.name });
         });
         $('[data-i18n-label]').each((/** @type {number} */ index, /** @type {HTMLElement} */ element) => {
             element.setAttribute('aria-label', t(element.dataset.i18nLabel || ''));

@@ -6,13 +6,14 @@
     <!-- No network access at all: data can never leave this computer. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="no-referrer">
-    <title>FollowGraphy</title>
-    <meta name="description" content="Free and private: see who unfollowed you. Your data stays on your device.">
+    <!-- "data-i18n" and the like name the text in locales/: the app translates it, and so do the pages of the website for each language. -->
+    <title data-i18n="app.title">FollowGraphy: your Instagram followers over time</title>
+    <meta name="description" data-i18n-content="app.about" content="See who unfollowed you on Instagram, who does not follow you back and how your followers change over time. Free, and without your password: FollowGraphy only reads the files you export from Instagram.">
     <!-- Preview of the link in chats and social networks: they read it from the website, the app never loads these addresses. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FollowGraphy">
-    <meta property="og:title" content="FollowGraphy: your Instagram followers over time">
-    <meta property="og:description" content="Free and private: see who unfollowed you. Your data stays on your device.">
+    <meta property="og:title" data-i18n-content="app.title" content="FollowGraphy: your Instagram followers over time">
+    <meta property="og:description" data-i18n-content="app.summary" content="Free and private: see who unfollowed you. Your data stays on your device.">
     <meta property="og:url" content="https://mirko-pagliai.github.io/followgraphy/">
     <meta property="og:image" content="https://mirko-pagliai.github.io/followgraphy/img/link-preview.png">
     <meta property="og:image:type" content="image/png">
@@ -83,7 +84,12 @@
                 <nav id="nav" data-i18n-label="header.nav" aria-label="Lists"></nav>
             </div>
         </div>
-        <main class="flex-grow-1" id="main" tabindex="-1"></main>
+        <main class="flex-grow-1" id="main" tabindex="-1">
+            <!-- What the app is, also for who does not run the scripts. The first page repeats it in the same place. -->
+            <section class="welcome mx-auto my-4">
+                <p class="lead mb-4" data-i18n="app.about">See who unfollowed you on Instagram, who does not follow you back and how your followers change over time. Free, and without your password: FollowGraphy only reads the files you export from Instagram.</p>
+            </section>
+        </main>
     </div>
 
     <footer class="bg-body-tertiary border-top py-3">
@@ -94,7 +100,7 @@
         </div>
     </footer>
 
-    <noscript><p class="container-xxl">This app needs JavaScript.</p></noscript>
+    <noscript><p class="container-xxl" data-i18n="app.noscript">This app needs JavaScript.</p></noscript>
 
     <!-- With "defer" they download together, and run in this order. -->
     <script defer src="lib/jquery/jquery.slim.min.js"></script>
