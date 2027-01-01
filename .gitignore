@@ -8,6 +8,7 @@ followgraphy-*.csv
 /.idea/
 /node_modules/
 /lib/
+/build/
 /test-results/
 
 # Patches to apply: never commit them

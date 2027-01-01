@@ -30,7 +30,7 @@ test('every message used by the app exists in en.json', () => {
         .join('\n');
     const keys = [
         ...[...scripts.matchAll(/'([a-zA-Z]+\.[a-zA-Z0-9]+)'/g)].map((match) => match[1]),
-        ...[...read('index.html').matchAll(/data-i18n(?:-label)?="([^"]+)"/g)].map((match) => match[1])
+        ...[...read('index.html').matchAll(/data-i18n(?:-label|-content)?="([^"]+)"/g)].map((match) => match[1])
     ];
     // Keys completed at run time, such as t('status.' + status).
     const groups = [...scripts.matchAll(/\bt\('([a-zA-Z]+\.)' \+/g)].map((match) => match[1]);

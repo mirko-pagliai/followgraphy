@@ -37,6 +37,12 @@
         "changes": "Cambios",
         "manage": "Gestión"
     },
+    "app": {
+        "title": "{{name}}: tus seguidores de Instagram a lo largo del tiempo",
+        "about": "Descubre quién ha dejado de seguirte en Instagram, quién no te sigue de vuelta y cómo cambian tus seguidores con el tiempo. Gratis y sin tu contraseña: {{name}} solo lee los archivos que exportas de Instagram.",
+        "summary": "Gratis y privada: descubre quién ha dejado de seguirte. Tus datos no salen de tu dispositivo.",
+        "noscript": "Esta app necesita JavaScript."
+    },
     "welcome": {
         "title": "Abre tu primera instantánea",
         "step1": "Exporta desde Instagram, en formato JSON:",

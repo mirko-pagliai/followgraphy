@@ -2,6 +2,9 @@
 
 ## 1.0.0-beta5
 
+- The first page says what the app does, and so does the title of the browser tab, in every language. Search engines can read both.
+- On the website each language has its own address, such as `it.html`, so that search engines can find it. Links to all of them are at the bottom of the page.
+
 ## 1.0.0-beta4
 
 - The CSV file of "You no longer follow" also has the day you stopped following each account, when the export has it.

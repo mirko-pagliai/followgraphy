@@ -37,6 +37,12 @@
         "changes": "Changes",
         "manage": "Manage"
     },
+    "app": {
+        "title": "{{name}}: your Instagram followers over time",
+        "about": "See who unfollowed you on Instagram, who does not follow you back and how your followers change over time. Free, and without your password: {{name}} only reads the files you export from Instagram.",
+        "summary": "Free and private: see who unfollowed you. Your data stays on your device.",
+        "noscript": "This app needs JavaScript."
+    },
     "welcome": {
         "title": "Open your first snapshot",
         "step1": "Export from Instagram, in JSON format:",

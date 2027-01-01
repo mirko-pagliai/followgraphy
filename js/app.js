@@ -18,6 +18,22 @@
         render();
     }
 
+    /** @param {string} value */
+    function chooseLanguage(value) {
+        // On the website each language has its page: the address follows, without loading anything.
+        if ($('#languages').length) {
+            const page = $('#languages a[hreflang="' + value + '"]').attr('href') || './';
+
+            delete document.documentElement.dataset.pageLanguage;
+            window.history.replaceState(null, '', page + window.location.hash);
+        }
+
+        useLanguage(value);
+        App.storage.putAll('settings', [{ name: 'language', value: value }]).catch(reportFailure);
+        clearNotice();
+        render();
+    }
+
     function bindEvents() {
         /**
          * @param {string} selector
@@ -64,11 +80,13 @@
         });
         $('#theme').on('click', () => App.theme.toggle());
         App.theme.onChange(renderTheme);
-        onChoice('#language', (value) => {
-            useLanguage(value);
-            App.storage.putAll('settings', [{ name: 'language', value: value }]).catch(reportFailure);
-            clearNotice();
-            render();
+        onChoice('#language', chooseLanguage);
+        // Only on the website. They are links for search engines and new tabs: here the page is enough.
+        $('#languages').on('click', 'a', (/** @type {JQuery.ClickEvent} */ event) => {
+            if (!event.ctrlKey && !event.metaKey && !event.shiftKey) {
+                event.preventDefault();
+                chooseLanguage(event.currentTarget.hreflang);
+            }
         });
         onChoice('#account', (value) => select({ account: value, currentId: null, baseId: null }));
         onChoice('#current', (value) => select({ currentId: value, baseId: null }));
@@ -87,7 +105,6 @@
 
     async function start() {
         useLanguage(AUTO);
-        document.title = App.name;
         $('#app-name').text(App.name);
         $('#app-version').text(App.name + ' ' + App.version);
         el('option').val(AUTO).appendTo('#language');

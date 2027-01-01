@@ -82,6 +82,7 @@ GitHub runs all the tests, ESLint and the type check on pull requests, on `main`
 | `locales/` | Translations, one JSON file per language |
 | `tools/build-locales.js` | Checks the translations and writes `js/locales.js` |
 | `js/locales.js` | Generated translations, the ones the app loads: do not edit |
+| `tools/build-site.js` | Writes the pages of the website for each language, such as `it.html`, at every release |
 | `docs/guide.*.md` | The guide shown in the app, one file per language |
 | `img/guide/` | Images of the guide |
 | `tools/build-guide.js` | Checks the guide and writes `js/guide.js` |
@@ -170,13 +171,29 @@ Texts that depend on a number have one entry for each plural form, such as `acco
 
 The tests also check that `js/locales.js` is up to date and that every text used in the code exists in `en.json`.
 
+## Pages of the website
+
+Search engines need an address for each language, with its texts already in the page. At every release, `tools/build-site.js` makes them from `index.html` and the translations: `index.html` for English and for who has no better match, then `it.html`, `es.html` and so on. A new language gets its page by itself. They are only on the website: neither the repository nor the zip has them.
+
+In `index.html`, `data-i18n` names the text of an element, `data-i18n-label` the one of its `aria-label`, and `data-i18n-content` the one of its `content`. What is written there must be the English text: the tests check it.
+
+To see the pages, run `npm install`, then:
+
+```
+mkdir -p build/site
+cp -r index.html css img js lib build/site/
+node tools/build-site.js build/site
+```
+
+and open a page in `build/site`. Git ignores that folder.
+
 ## Releases
 
 For transparency and insight into our release cycle and to maintain backward compatibility, *FollowGraphy* will be maintained under the [Semantic Versioning guidelines](https://semver.org).
 
 Here, backward compatibility means that a new version keeps working with the data saved in the browser and with the markers files exported by the earlier ones. A change that breaks this needs a new major version.
 
-Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, [libraries](#libraries) included, and puts the same files online with GitHub Pages. Pushes to `main` do not change the site.
+Publishing a release on GitHub starts `.github/workflows/release.yml`. It copies what `CHANGELOG.md` says about that version into the description of the release, attaches a zip with only the files of the app, [libraries](#libraries) included, and puts the same files online with GitHub Pages, with [one page for each language](#pages-of-the-website). Pushes to `main` do not change the site.
 
 Right after a release, prepare the next version on `develop`:
 

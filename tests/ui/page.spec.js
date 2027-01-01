@@ -1,6 +1,6 @@
 'use strict';
 
-const { test, expect } = require('./app.js');
+const { test, expect, APP_URL } = require('./app.js');
 
 test('changes language and remembers it', async ({ app, page }) => {
     await app.addSnapshots();
@@ -18,9 +18,22 @@ test.describe('in an Italian browser', () => {
     test.use({ locale: 'it-IT' });
 
     test('starts in Italian', async ({ page, app }) => {
-        await expect(app.main).not.toBeEmpty();
+        await app.ready();
         await expect(page.locator('html')).toHaveAttribute('lang', 'it');
         await expect(page.locator('#language')).toHaveValue('auto');
+        await expect(page).toHaveTitle('FollowGraphy: i tuoi follower di Instagram nel tempo');
+        await expect(app.main).toContainText('Scopri chi ha smesso di seguirti su Instagram');
+    });
+});
+
+test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('the page says what the app does', async ({ page }) => {
+        await page.goto(APP_URL);
+        await expect(page).toHaveTitle('FollowGraphy: your Instagram followers over time');
+        await expect(page.locator('#main')).toContainText('See who unfollowed you on Instagram');
+        await expect(page.locator('#missing-libraries')).toBeHidden();
     });
 });
 
@@ -54,7 +67,7 @@ test.describe('in a Portuguese browser', () => {
     test.use({ locale: 'pt-PT' });
 
     test('starts in Portuguese, the Brazilian one', async ({ page, app }) => {
-        await expect(app.main).not.toBeEmpty();
+        await app.ready();
         await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
         await expect(page.getByRole('button', { name: 'Abrir pasta' })).toBeVisible();
     });
@@ -110,7 +123,7 @@ test.describe('on a small screen', () => {
 test('without the libraries, tells how to get the app', async ({ page, app }) => {
     const message = page.locator('#missing-libraries');
 
-    await expect(app.main).not.toBeEmpty();
+    await app.ready();
     await expect(message).toBeHidden();
 
     // As in a copy of the repository without npm install.
